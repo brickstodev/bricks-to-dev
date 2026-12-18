@@ -1,0 +1,8 @@
+# Lo genera pnpm: nunca se edita a mano
+pnpm-lock.yaml
+# Skills de terceros instaladas con skills-lock.json
+.agents/
+# Configuración local y de los editores
+.claude/settings.local.json
+.idea/
+.vscode/

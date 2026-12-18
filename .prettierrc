@@ -1,12 +1,10 @@
 {
-  "printWidth": 100,
   "singleQuote": true,
+  "printWidth": 200,
   "overrides": [
     {
-      "files": "*.html",
-      "options": {
-        "parser": "angular"
-      }
+      "files": "*.md",
+      "options": { "proseWrap": "never", "printWidth": 9999 }
     }
   ]
 }
