@@ -12,6 +12,30 @@ Página web y blog de noticias de Alex Brito de las Cuevas (BricksToDev): perfil
 - `src/app/app.html` — plantilla placeholder de Angular CLI, pendiente de sustituir.
 - `public/` — assets estáticos copiados tal cual al build.
 
+### Estructura de carpetas (por funcionalidad, guía de estilo de Angular)
+
+```
+src/styles.scss              # solo importa src/styles/
+src/styles/                  # _themes.scss (variables CSS claro/oscuro), _reset.scss, _typography.scss
+src/app/
+├─ app.*                     # raíz: encabezado + <router-outlet> + pie
+├─ layout/                   # lo que se ve en todas las páginas: header/, footer/
+├─ theme/                    # theme.ts (servicio claro/oscuro, sin interfaz) + theme-toggle/
+└─ features/                 # una carpeta por página o sección del sitio
+   ├─ home/                  # portada: home.* (ruta '') + una carpeta por sección (hero/…)
+   ├─ blog/                  # blog-list/, blog-post/, post.ts (tipo y funciones)
+   ├─ projects/              # apps, sistemas y webs
+   ├─ achievements/          # logros y certificados
+   └─ contact/
+```
+
+1. Carpetas por funcionalidad, nunca por tipo de código (nada de `components/` ni `services/`).
+2. Una carpeta por componente con `nombre.ts/.html/.scss/.spec.ts`; el test junto al código.
+3. La lógica va en archivos propios sin DOM (`theme.ts`, `post.ts`), no en el componente.
+4. Cada página se carga con `loadComponent` en `app.routes.ts`.
+5. Las carpetas ya existen, cada una con un `README.md` que dice qué va dentro; los archivos de código llegan solo con su spec. `shared/` no existe hasta que algo lo usen 2+ funcionalidades.
+6. El encabezado y el pie van en `layout/` y se colocan en `app.html`, no dentro de `features/home/`.
+
 ## Comandos
 
 ```bash

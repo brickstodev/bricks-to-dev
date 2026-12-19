@@ -1,1 +1,4 @@
-/* You can add global styles to this file, and also import other style files */
+// Estilos globales. Orden: primero normalizar, después colores y por último tipografía.
+@use 'styles/reset';
+@use 'styles/themes';
+@use 'styles/typography';
