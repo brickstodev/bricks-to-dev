@@ -1,7 +1,9 @@
 import { Location, ViewportScroller } from '@angular/common';
-import { afterNextRender, Component, computed, DestroyRef, ElementRef, inject, model, Signal, viewChild } from '@angular/core';
+import { afterNextRender, Component, computed, DestroyRef, ElementRef, inject, model, ModelSignal, Signal, viewChild } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Event, isActive, Router, RouterLink, Scroll } from '@angular/router';
 import { SuiThemeToggleComponent } from '@brickstodev/smooth-ui';
+import { filter, SubscriptionLike } from 'rxjs';
 
 @Component({
   imports: [RouterLink, SuiThemeToggleComponent],
@@ -11,57 +13,101 @@ import { SuiThemeToggleComponent } from '@brickstodev/smooth-ui';
   templateUrl: './header.component.html',
 })
 export class HeaderComponent {
-  readonly menuOpen = model(false);
-
-  protected readonly navLinks = [
-    { label: 'Proyectos', path: '/proyectos' },
-    { label: 'Blog', path: '/blog' },
-    { label: 'Sobre mí', path: '/sobre-mi' },
-    { label: 'Ahora', path: '/ahora' },
-  ] as const;
-  protected readonly menuButtonLabel: Signal<string> = computed(() => (this.menuOpen() ? 'Cerrar menú' : 'Abrir menú'));
-  protected readonly menuOpenAttr: Signal<'' | null> = computed(() => (this.menuOpen() ? '' : null));
-
   private readonly _menuButton: Signal<ElementRef<HTMLButtonElement>> = viewChild.required<ElementRef<HTMLButtonElement>>('menuButton');
   private readonly _viewportScroller: ViewportScroller = inject(ViewportScroller);
   private readonly _location: Location = inject(Location);
   private readonly _router: Router = inject(Router);
+  private readonly _destroyRef: DestroyRef = inject(DestroyRef);
   private _historyPushed = false;
   private _scrollBeforeMenu: [number, number] | null = null;
   private _scrollToRestore: [number, number] | null = null;
   private readonly _isHome: Signal<boolean> = isActive('/', this._router, { paths: 'exact', queryParams: 'exact', fragment: 'ignored', matrixParams: 'ignored' });
+  protected readonly NAV_LINKS: readonly { label: string; path: string }[] = [
+    { label: 'Proyectos', path: '/projects' },
+    { label: 'Blog', path: '/blog' },
+    { label: 'Sobre mí', path: '/about-me' },
+    { label: 'Ahora', path: '/in-progress' },
+  ];
+  readonly menuOpen: ModelSignal<boolean> = model<boolean>(false);
+  protected readonly menuButtonLabel: Signal<string> = computed(() => (this.menuOpen() ? 'Cerrar menú' : 'Abrir menú'));
+  protected readonly menuOpenAttr: Signal<'' | null> = computed(() => (this.menuOpen() ? '' : null));
 
   constructor() {
-    const destroyRef: DestroyRef = inject(DestroyRef);
-    const popState = this._location.subscribe(() => {
+    /**
+     * Closes the menu when the user goes back in history and keeps the scroll position to restore.
+     * Location.subscribe is not an Observable, so it is unsubscribed manually on destroy.
+     */
+    const popState: SubscriptionLike = this._location.subscribe(() => {
       if (this.menuOpen()) this._scrollToRestore = this._scrollBeforeMenu;
       this._closeNow();
     });
-    const scroll = this._router.events.subscribe((event: Event) => {
-      const position: [number, number] | null = this._scrollToRestore;
-      if (!(event instanceof Scroll) || !position) return;
-      this._scrollToRestore = null;
-      queueMicrotask(() => this._viewportScroller.scrollToPosition(position));
-    });
-    destroyRef.onDestroy(() => {
-      popState.unsubscribe();
-      scroll.unsubscribe();
-    });
 
+    this._destroyRef.onDestroy(() => popState.unsubscribe());
+
+    /**
+     * After the router's own scroll on a Scroll event, restores the position saved before opening the menu.
+     */
+    this._router.events
+      .pipe(
+        filter((event: Event): event is Scroll => event instanceof Scroll),
+        takeUntilDestroyed(this._destroyRef),
+      )
+      .subscribe(() => {
+        const position: [number, number] | null = this._scrollToRestore;
+        if (!position) return;
+        this._scrollToRestore = null;
+        queueMicrotask(() => this._viewportScroller.scrollToPosition(position));
+      });
+
+    /**
+     * Browser only: closes the menu when the viewport reaches the desktop breakpoint (1024 px).
+     */
     afterNextRender(() => {
       try {
         const wide: MediaQueryList = matchMedia('(min-width: 1024px)');
         const onChange: (event: { matches: boolean }) => void = (event: { matches: boolean }) => {
           if (event.matches) this._closeMenu();
         };
+
         wide.addEventListener('change', onChange);
-        destroyRef.onDestroy(() => wide.removeEventListener('change', onChange));
+
+        this._destroyRef.onDestroy(() => wide.removeEventListener('change', onChange));
       } catch {
         return;
       }
     });
   }
 
+  /**
+   * Closes the menu. If it added a history entry, goes back to remove it,
+   * and the popstate listener finishes closing it.
+   */
+  private _closeMenu(): void {
+    if (!this._historyPushed) {
+      this._closeNow();
+      return;
+    }
+
+    this._historyPushed = false;
+    this._location.back();
+  }
+
+  /**
+   * Closes the menu right away and returns focus to the menu button.
+   * Does nothing if the menu is already closed.
+   */
+  private _closeNow(): void {
+    if (!this.menuOpen()) return;
+
+    this._historyPushed = false;
+    this.menuOpen.set(false);
+    this._menuButton().nativeElement.focus();
+  }
+
+  /**
+   * Closes the menu like any navigation and, when already on the home page,
+   * scrolls to the top because the router does not navigate.
+   */
   protected onLogoClick(): void {
     this.onNavigate('/');
 
@@ -70,6 +116,10 @@ export class HeaderComponent {
     }
   }
 
+  /**
+   * Opens or closes the menu. On open, saves the scroll position and adds a
+   * history entry with the same URL so the back button closes the menu.
+   */
   protected toggleMenu(): void {
     if (this.menuOpen()) {
       this._closeMenu();
@@ -82,12 +132,22 @@ export class HeaderComponent {
     this._historyPushed = true;
   }
 
+  /**
+   * Closes the menu with the Escape key.
+   */
   protected onEscape(): void {
     if (this.menuOpen()) this._closeMenu();
   }
 
+  /**
+   * Handles a link chosen while the menu is open. Linking to the current page
+   * just closes the menu; otherwise the navigation replaces the menu history
+   * entry (replaceUrl), so it is not undone.
+   * @param url URL of the chosen link, compared with the current one.
+   */
   protected onNavigate(url: string): void {
     this._scrollBeforeMenu = null;
+
     if (this._router.url === url) {
       this._closeMenu();
       return;
@@ -95,23 +155,5 @@ export class HeaderComponent {
 
     this._historyPushed = false;
     this.menuOpen.set(false);
-  }
-
-  private _closeMenu(): void {
-    if (!this._historyPushed) {
-      this._closeNow();
-      return;
-    }
-
-    this._historyPushed = false;
-    this._location.back();
-  }
-
-  private _closeNow(): void {
-    if (!this.menuOpen()) return;
-
-    this._historyPushed = false;
-    this.menuOpen.set(false);
-    this._menuButton().nativeElement.focus();
   }
 }

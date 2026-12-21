@@ -51,7 +51,7 @@ describe('AppComponent', () => {
     await navigate('/');
     expect(main().hasAttribute('inert')).toBe(false);
 
-    (element.querySelector('button[aria-controls="menu-movil"]') as HTMLButtonElement).click();
+    (element.querySelector('button[aria-controls="menu-mobile"]') as HTMLButtonElement).click();
     await fixture.whenStable();
     expect(main().hasAttribute('inert')).toBe(true);
   });

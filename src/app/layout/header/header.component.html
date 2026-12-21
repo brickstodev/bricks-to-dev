@@ -1,39 +1,13 @@
 <header>
-  <a class="logo" routerLink="/" [replaceUrl]="menuOpen()" aria-label="BricksTo.dev, ir a la portada" (click)="onLogoClick()">
-    <svg class="monogram" width="36" height="36" viewBox="0 0 36 36" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-      <path d="M12.78 3.6H5.94C5.44294 3.6 5.04 4.00294 5.04 4.5V7.74C5.04 8.23706 5.44294 8.64 5.94 8.64H12.78C13.2771 8.64 13.68 8.23706 13.68 7.74V4.5C13.68 4.00294 13.2771 3.6 12.78 3.6Z" />
-      <path d="M21.6 3.6H17.28C16.0871 3.6 15.12 4.56706 15.12 5.76V6.48C15.12 7.67293 16.0871 8.64 17.28 8.64H21.6C22.7929 8.64 23.76 7.67293 23.76 6.48V5.76C23.76 4.56706 22.7929 3.6 21.6 3.6Z" />
-      <path
-        d="M12.06 10.08H5.94C5.44294 10.08 5.04 10.4829 5.04 10.98V14.22C5.04 14.7171 5.44294 15.12 5.94 15.12H12.06C12.5571 15.12 12.96 14.7171 12.96 14.22V10.98C12.96 10.4829 12.5571 10.08 12.06 10.08Z"
-      />
-      <path
-        d="M26.64 10.08H23.76C22.5671 10.08 21.6 11.0471 21.6 12.24V12.96C21.6 14.1529 22.5671 15.12 23.76 15.12H26.64C27.8329 15.12 28.8 14.1529 28.8 12.96V12.24C28.8 11.0471 27.8329 10.08 26.64 10.08Z"
-      />
-      <path d="M8.46 16.56H5.94C5.44294 16.56 5.04 16.9629 5.04 17.46V20.7C5.04 21.1971 5.44294 21.6 5.94 21.6H8.46C8.95706 21.6 9.36 21.1971 9.36 20.7V17.46C9.36 16.9629 8.95706 16.56 8.46 16.56Z" />
-      <path
-        class="brick"
-        d="M25.02 16.56H11.7C11.2029 16.56 10.8 16.9629 10.8 17.46V20.7C10.8 21.1971 11.2029 21.6 11.7 21.6H25.02C25.5171 21.6 25.92 21.1971 25.92 20.7V17.46C25.92 16.9629 25.5171 16.56 25.02 16.56Z"
-      />
-      <path
-        d="M12.06 23.04H5.94C5.44294 23.04 5.04 23.4429 5.04 23.94V27.18C5.04 27.6771 5.44294 28.08 5.94 28.08H12.06C12.5571 28.08 12.96 27.6771 12.96 27.18V23.94C12.96 23.4429 12.5571 23.04 12.06 23.04Z"
-      />
-      <path
-        d="M28.8 23.04H24.48C23.2871 23.04 22.32 24.0071 22.32 25.2V25.92C22.32 27.1129 23.2871 28.08 24.48 28.08H28.8C29.9929 28.08 30.96 27.1129 30.96 25.92V25.2C30.96 24.0071 29.9929 23.04 28.8 23.04Z"
-      />
-      <path
-        d="M15.66 29.52H5.94C5.44294 29.52 5.04 29.9229 5.04 30.42V33.66C5.04 34.1571 5.44294 34.56 5.94 34.56H15.66C16.1571 34.56 16.56 34.1571 16.56 33.66V30.42C16.56 29.9229 16.1571 29.52 15.66 29.52Z"
-      />
-      <path
-        d="M27.36 29.52H20.16C18.9671 29.52 18 30.4871 18 31.68V32.4C18 33.5929 18.9671 34.56 20.16 34.56H27.36C28.5529 34.56 29.52 33.5929 29.52 32.4V31.68C29.52 30.4871 28.5529 29.52 27.36 29.52Z"
-      />
-    </svg>
+  <a (click)="onLogoClick()" [replaceUrl]="menuOpen()" aria-label="BricksTo.dev, ir a la portada" class="logo" routerLink="/">
+    <span aria-hidden="true" class="monogram"></span>
     <span class="wordmark">BricksTo<span class="dev">.dev</span></span>
   </a>
 
   <div class="actions">
     <nav aria-label="Principal">
       <ul role="list">
-        @for (link of navLinks; track link.path) {
+        @for (link of NAV_LINKS; track link.path) {
           <li>
             <a [routerLink]="link.path">{{ link.label }}</a>
           </li>
@@ -41,18 +15,18 @@
       </ul>
     </nav>
 
-    <sui-theme-toggle switchToLightLabel="Activar tema claro" switchToDarkLabel="Activar tema oscuro" />
+    <sui-theme-toggle switchToDarkLabel="Activar tema oscuro" switchToLightLabel="Activar tema claro" />
 
-    <a class="talk text-label" routerLink="/" fragment="contacto">Hablemos</a>
+    <a class="talk text-label" fragment="contacto" routerLink="/">Hablemos</a>
 
-    <button #menuButton class="menu-button" type="button" aria-controls="menu-movil" [attr.aria-expanded]="menuOpen()" [attr.aria-label]="menuButtonLabel()" (click)="toggleMenu()">
+    <button #menuButton (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()" [attr.aria-label]="menuButtonLabel()" aria-controls="menu-mobile" class="menu-button" type="button">
       @if (menuOpen()) {
-        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-          <path d="M5.5 5.5L16.5 16.5M16.5 5.5L5.5 16.5" stroke="currentColor" stroke-width="1.83333" stroke-linecap="round" />
+        <svg aria-hidden="true" fill="none" focusable="false" height="22" viewBox="0 0 22 22" width="22" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5.5 5.5L16.5 16.5M16.5 5.5L5.5 16.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.83333" />
         </svg>
       } @else {
-        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-          <path d="M3.66667 6.41667H18.3333M3.66667 11H18.3333M3.66667 15.5833H18.3333" stroke="currentColor" stroke-width="1.83333" stroke-linecap="round" />
+        <svg aria-hidden="true" fill="none" focusable="false" height="22" viewBox="0 0 22 22" width="22" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3.66667 6.41667H18.3333M3.66667 11H18.3333M3.66667 15.5833H18.3333" stroke="currentColor" stroke-linecap="round" stroke-width="1.83333" />
         </svg>
       }
     </button>
@@ -60,14 +34,14 @@
 </header>
 
 @if (menuOpen()) {
-  <div id="menu-movil">
+  <div id="menu-mobile">
     <nav aria-label="Menú">
       <ul role="list">
-        @for (link of navLinks; track link.path) {
+        @for (link of NAV_LINKS; track link.path) {
           <li>
-            <a [routerLink]="link.path" replaceUrl (click)="onNavigate(link.path)">
+            <a (click)="onNavigate(link.path)" [replaceUrl]="true" [routerLink]="link.path">
               {{ link.label }}
-              <span class="arrow" aria-hidden="true">→</span>
+              <span aria-hidden="true" class="arrow">→</span>
             </a>
           </li>
         }
@@ -75,7 +49,7 @@
     </nav>
 
     <div class="menu-footer">
-      <a class="menu-talk text-label" routerLink="/" fragment="contacto" replaceUrl (click)="onNavigate('/#contacto')">Hablemos</a>
+      <a (click)="onNavigate('/#contacto')" [replaceUrl]="true" class="menu-talk text-label" fragment="contacto" routerLink="/">Hablemos</a>
     </div>
   </div>
 }

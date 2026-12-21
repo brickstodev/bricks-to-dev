@@ -50,7 +50,7 @@ describe('HeaderComponent', () => {
 
   it('should link the logo to the home page', () => {
     expect(logo().getAttribute('href')).toBe('/');
-    expect(logo().querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+    expect(logo().querySelector('.monogram')?.getAttribute('aria-hidden')).toBe('true');
   });
 
   it('should scroll to the top when the logo is clicked on the home page', async () => {
@@ -68,10 +68,10 @@ describe('HeaderComponent', () => {
   it('should list the main navigation links', () => {
     const links = Array.from(element.querySelectorAll('nav[aria-label="Principal"] a'));
     expect(links.map((link) => [link.textContent?.trim(), link.getAttribute('href')])).toEqual([
-      ['Proyectos', '/proyectos'],
+      ['Proyectos', '/projects'],
       ['Blog', '/blog'],
-      ['Sobre mí', '/sobre-mi'],
-      ['Ahora', '/ahora'],
+      ['Sobre mí', '/about-me'],
+      ['Ahora', '/in-progress'],
     ]);
   });
 
@@ -96,7 +96,7 @@ describe('HeaderComponent', () => {
   });
 
   it('should render a closed menu button', () => {
-    const button = element.querySelector('button[aria-controls="menu-movil"]') as HTMLButtonElement;
+    const button = element.querySelector('button[aria-controls="menu-mobile"]') as HTMLButtonElement;
     expect(button.type).toBe('button');
     expect(button.getAttribute('aria-expanded')).toBe('false');
     expect(button.getAttribute('aria-label')).toBe('Abrir menú');
@@ -105,8 +105,8 @@ describe('HeaderComponent', () => {
     expect(icon?.getAttribute('focusable')).toBe('false');
   });
 
-  const menuButton = (): HTMLButtonElement => element.querySelector('button[aria-controls="menu-movil"]') as HTMLButtonElement;
-  const menu = (): HTMLElement | null => element.querySelector('#menu-movil');
+  const menuButton = (): HTMLButtonElement => element.querySelector('button[aria-controls="menu-mobile"]') as HTMLButtonElement;
+  const menu = (): HTMLElement | null => element.querySelector('#menu-mobile');
 
   const openMenu = async (): Promise<HTMLElement> => {
     menuButton().click();
@@ -120,10 +120,10 @@ describe('HeaderComponent', () => {
 
     const links = Array.from(opened.querySelectorAll('nav[aria-label="Menú"] a'));
     expect(links.map((link) => [link.textContent?.replace('→', '').trim(), link.getAttribute('href')])).toEqual([
-      ['Proyectos', '/proyectos'],
+      ['Proyectos', '/projects'],
       ['Blog', '/blog'],
-      ['Sobre mí', '/sobre-mi'],
-      ['Ahora', '/ahora'],
+      ['Sobre mí', '/about-me'],
+      ['Ahora', '/in-progress'],
     ]);
     expect(opened.querySelector('button, [role="switch"], sui-theme-toggle, app-theme-toggle')).toBeNull();
     const talk = Array.from(opened.querySelectorAll('a')).find((link) => link.textContent?.trim() === 'Hablemos');
@@ -343,7 +343,7 @@ describe('HeaderComponent with in-memory scrolling', () => {
     await appRef.whenStable();
     await new Promise((resolve) => setTimeout(resolve, 50));
   };
-  const menuButton = (): HTMLButtonElement => host.querySelector('button[aria-controls="menu-movil"]') as HTMLButtonElement;
+  const menuButton = (): HTMLButtonElement => host.querySelector('button[aria-controls="menu-mobile"]') as HTMLButtonElement;
 
   it.each([
     ['the close button', () => menuButton().click()],
@@ -360,7 +360,7 @@ describe('HeaderComponent with in-memory scrolling', () => {
   it('should not restore the scroll position when a menu link points to the current page', async () => {
     menuButton().click();
     await settle();
-    (host.querySelector('#menu-movil a[href="/blog"]') as HTMLAnchorElement).click();
+    (host.querySelector('#menu-mobile a[href="/blog"]') as HTMLAnchorElement).click();
     await settle();
 
     expect(scrollToPosition).toHaveBeenCalledWith([0, 0]);
