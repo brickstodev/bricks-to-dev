@@ -1,0 +1,1 @@
+# core — lo que se reutiliza en 2 o más sitios y no es de uso particular de un solo componente: `types/`, `interfaces/`, `constants/`, `services/` y componentes compartidos por más de una funcionalidad o componente (`components/`).

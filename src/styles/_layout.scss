@@ -1,0 +1,15 @@
+:root {
+  --header-height: 69px;
+
+  @media (min-width: 1024px) {
+    --header-height: 77px;
+  }
+}
+
+html {
+  scroll-padding-top: var(--header-height);
+}
+
+html:has(app-header[data-menu-open]) {
+  overflow: hidden;
+}

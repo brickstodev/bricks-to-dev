@@ -1,4 +1,4 @@
-// Estilos globales. Orden: primero normalizar, después colores y por último tipografía.
 @use 'styles/reset';
 @use 'styles/themes';
 @use 'styles/typography';
+@use 'styles/layout';

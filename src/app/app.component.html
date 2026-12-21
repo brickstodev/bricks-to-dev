@@ -1,0 +1,4 @@
+<app-header [(menuOpen)]="menuOpen" />
+<main #main id="contenido" tabindex="-1" [attr.inert]="contentInert()">
+  <router-outlet />
+</main>

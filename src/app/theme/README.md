@@ -1,1 +1,1 @@
-# theme — lógica del tema claro/oscuro sin interfaz (`theme.ts` + `theme.spec.ts`): preferencia del sistema y elección del usuario.
+# theme — tema claro/oscuro sobre `SuiThemeService` de smooth-ui: `constants/` (clave `sui-theme` y colores de `theme-color`), `utils/` (reglas puras) y `services/` (`ThemeService`, que añade `theme-color` y seguir al sistema).

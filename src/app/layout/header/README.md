@@ -1,1 +1,1 @@
-# header — encabezado del sitio (`header.ts/.html/.scss/.spec.ts`). Llega con la spec `001-encabezado`.
+# header — encabezado del sitio (`app/layout/header/header.component.ts`). Llega con la spec `001-encabezado`.
