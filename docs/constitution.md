@@ -5,4 +5,4 @@
 3. **Lógica separada de la interfaz.** Las reglas y transformaciones de datos viven en funciones o servicios TypeScript que no tocan el DOM; las plantillas solo leen signals y llaman a métodos, sin cálculos.
 4. **Todo comportamiento tiene test.** Cada requisito funcional tiene al menos un test con Vitest + TestBed, sin librerías extra; una tarea no se cierra sin `pnpm test` en verde.
 5. **Datos protegidos.** Nada de secretos, `.env`, emails ni teléfonos en el repo sin confirmación del dueño; no se guarda ni se envía a terceros ningún dato de visitantes sin su consentimiento explícito. Excepción: las preferencias que el visitante elige expresamente (como el tema) pueden guardarse solo en su navegador.
-6. **Idioma.** Código, identificadores, tests y commits en inglés; textos visibles de la web, comentarios y documentos `.md` en español.
+6. **Idioma.** Código, identificadores, comentarios, tests y commits en inglés; textos visibles de la web y documentos `.md` en español.

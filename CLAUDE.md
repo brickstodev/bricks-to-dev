@@ -19,9 +19,9 @@ src/styles.scss              # solo importa src/styles/
 src/styles/                  # _themes.scss (variables CSS claro/oscuro), _reset.scss, _typography.scss
 src/app/
 ├─ app.component.*           # raíz: encabezado + <router-outlet> + pie
+├─ theme/                    # tema claro/oscuro (hoy lo lleva SuiThemeService de smooth-ui; carpeta vacía)
 ├─ layout/                   # lo que se ve en todas las páginas: header/, footer/
 ├─ core/                     # lo reutilizado en 2+ sitios: types/, interfaces/, constants/, services/, components/
-├─ theme/                    # tema claro/oscuro: types/, constants/, utils/, services/ + theme-toggle/
 └─ features/                 # una carpeta por página o sección del sitio
    ├─ home/                  # portada: home.* (ruta '') + una carpeta por sección (hero/…)
    ├─ blog/                  # blog-list/, blog-post/, types/, utils/
@@ -34,7 +34,7 @@ src/app/
 2. `core/` guarda todo lo que se usa en 2 o más sitios y no es de uso particular de un solo componente: types, interfaces, constants, services y componentes compartidos por más de una funcionalidad o componente (`core/components/`). Lo que solo usa una funcionalidad se queda dentro de ella.
 3. Nombres: los componentes con sufijo `.component`, con su carpeta y `nombre.component.ts/.html/.scss/.spec.ts` (`header.component.ts`, clase `HeaderComponent`); el resto con sufijo de tipo: `.types.ts`, `.interface.ts`, `.constants.ts`, `.utils.ts`, `.service.ts`. El test va junto al código con `.spec.ts`.
 4. La lógica va en archivos propios sin DOM (`*.utils.ts`), no en el componente. Cada página se carga con `loadComponent` en `app.routes.ts`.
-5. Las carpetas ya existen, cada una con un `README.md` que dice qué va dentro (salvo las subcarpetas por tipo dentro de una funcionalidad: `types/`, `constants/`, `utils/`, `services/`…); los archivos de código llegan solo con su spec.
+5. Las carpetas ya existen (algunas vacías) y no llevan `README.md`; los archivos de código llegan solo con su spec.
 6. El encabezado y el pie van en `layout/` y se colocan en `app.component.html`, no dentro de `features/home/`.
 
 ## Comandos
@@ -53,11 +53,15 @@ ESLint se configura en `eslint.config.js` (flat config); no cambies sus reglas s
 
 ## Convenciones
 
-- Código e identificadores en **inglés**; textos visibles de la web y comentarios en **español**.
+- Código, identificadores y comentarios en **inglés**; textos visibles de la web en **español**.
 - Al terminar todas las tareas de una spec, se eliminan **todos** los comentarios del código (`.ts`, `.html`, `.scss`, `src/index.html`), sea cual sea su contenido, salvo los bloques de documentación `/* … */` o `/** … */` de varias líneas (con `*` al inicio de cada línea), que se conservan. Lo que haga falta recordar va a la spec, al plan o a `MEMORY.md`.
 - Prefijo de selector `app-`. Componentes en `nombre.component.ts/.html/.scss/.spec.ts` con clase `NombreComponent`; el resto de archivos, con su sufijo de tipo (regla 3 de la estructura).
 - Signals (`input()`, `output()`, `model()`, `computed()`), `inject()`, control flow `@if/@for/@switch`, `host: {}`.
 - No escribir `standalone: true` ni `changeDetection: OnPush` (son el valor por defecto).
+- Constantes de valor fijo en `UPPER_SNAKE_CASE` (`NAV_LINKS`, `THEME_COLOR`), también como propiedades de clase; las que se calculan (`computed()` o derivadas de otros valores) en `camelCase` (`menuButtonLabel`).
+- Tipar los datos siempre que sea posible: propiedades, variables, parámetros y retornos con su tipo explícito (`Signal<string>`, `Record<SUI_THEME, string>`…), sin `any`.
+- Cada método o función lleva un bloque `/** … */` de varias líneas, breve y explicativo, con `@param` para cada parámetro.
+- SCSS en notación anidada siempre que sea posible (hijos, `&::after`, `&:hover`, `@media` dentro del selector).
 - Formato según `.prettierrc` (200 columnas, comillas simples; los `.md` sin cortar líneas).
 - Archivo de referencia de componente: `src/app/layout/header/header.component.ts`.
 
