@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bricks-to-dev",
+  "main": "./dist/bricks-to-dev/server/server.mjs",
+  "compatibility_date": "2026-12-21",
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist/bricks-to-dev/browser",
+  },
+  "routes": [{ "pattern": "bricksto.dev", "custom_domain": true }],
+  "observability": {
+    "enabled": true,
+  },
+}

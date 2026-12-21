@@ -4,9 +4,9 @@ Página web y blog de noticias de Alex Brito de las Cuevas (BricksToDev): perfil
 
 ## Stack y estructura
 
-- Angular 22.3 standalone + zoneless, SSR con `@angular/ssr` + Express 5, TypeScript 6.0, Vitest 5 (jsdom), SCSS, Prettier. Gestor de paquetes: **pnpm**.
+- Angular 22.3 standalone + zoneless, SSR con `@angular/ssr` en Cloudflare Workers (`wrangler.jsonc`, sin Express), TypeScript 6.0, Vitest 5 (jsdom), SCSS, Prettier. Gestor de paquetes: **pnpm**.
 - **No es un workspace Nx.** Las instrucciones de `~/Trabajo/CLAUDE.md` sobre Nx, `smooth-ui`, `--sui-*` y NgRx no aplican aquí; sí aplican sus reglas generales de Angular v22 (signals, control flow, accesibilidad, legacy prohibido).
-- `src/server.ts` — servidor Express de SSR. Aquí irían endpoints `/api/*` si hicieran falta.
+- `src/server.ts` — handler `fetch` del Worker con `AngularAppEngine` (plataforma `neutral`: nada de APIs de Node). `allowedHosts`: `localhost`, `bricksto.dev` y `*.workers.dev`.
 - `src/app/app.routes.server.ts` — modo de render por ruta: la portada se prerenderiza y `**` se sirve por SSR con 404.
 - `src/app/app.routes.ts` — rutas del navegador: portada y "no encontrada" para el resto.
 - `src/app/app.component.html` — raíz: encabezado y `<main>` con el `<router-outlet>`.
@@ -43,7 +43,8 @@ src/app/
 pnpm start                            # ng serve (desarrollo, http://localhost:4200)
 pnpm build                            # build de producción (browser + server)
 pnpm test                             # Vitest vía @angular/build:unit-test
-pnpm serve:ssr:bricks-to-dev          # sirve el build SSR (http://localhost:4000)
+pnpm preview                          # build + Worker en local con wrangler dev (http://localhost:8787)
+pnpm run deploy                       # build + wrangler deploy (normalmente lo hace Workers Builds al hacer push a main)
 pnpm lint                             # ESLint (angular-eslint, incluye reglas de accesibilidad)
 pnpm exec prettier --check .          # formato
 pnpm exec tsc -p tsconfig.app.json --noEmit   # typecheck

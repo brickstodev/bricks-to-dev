@@ -43,3 +43,6 @@ MEMORY.md
 # System files
 .DS_Store
 Thumbs.db
+
+# Cloudflare Wrangler
+.wrangler/

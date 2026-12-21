@@ -7,7 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:bricks-to-dev": "node dist/bricks-to-dev/server/server.mjs",
+    "preview": "pnpm build && wrangler dev",
+    "deploy": "pnpm build && wrangler deploy",
     "lint": "ng lint"
   },
   "private": true,
@@ -22,7 +23,6 @@
     "@angular/router": "^22.3.0",
     "@angular/ssr": "^22.3.2",
     "@brickstodev/smooth-ui": "^0.3.0",
-    "express": "^5.1.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
@@ -32,7 +32,6 @@
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.0",
     "@eslint/js": "^10.0.1",
-    "@types/express": "^5.0.1",
     "@types/node": "^22.12.0",
     "angular-eslint": "22.8.0",
     "eslint": "^10.14.0",
@@ -41,6 +40,8 @@
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",
     "typescript-eslint": "8.72.2",
-    "vitest": "^5.0.0"
+    "vitest": "^5.0.0",
+    "wrangler": "^4.176.0",
+    "xhr2": "^0.2.1"
   }
 }
