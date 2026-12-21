@@ -21,16 +21,16 @@ Lee docs/constitution.md, CLAUDE.md, MEMORY.md, la skill sdd (.claude/skills/sdd
 
 - Parte de la spec aprobada. Si su `Status` no es `approved`, o sigue teniendo una pregunta abierta que el usuario eligió resolver, para y dilo. Las preguntas abiertas que el usuario dejó para más adelante no bloquean el plan.
 - Genera plan.md con las secciones de la skill sdd: archivos y la responsabilidad de cada uno, API pública (inputs, outputs, tipos exportados), estado y lo que se deriva de él, dónde viven los efectos secundarios del navegador, plantilla y accesibilidad, decisiones con su alternativa descartada, y la estrategia de tests con Vitest y TestBed, incluido lo que queda para validar en un navegador.
-- Todo debe respetar la constitución y cubrir cada FR. Indica qué FR cubre cada parte.
+- Todo debe respetar la constitución y cubrir cada requisito, sin códigos ni referencias cruzadas (ver "Legibilidad" en la skill sdd).
 
 ## Si te piden las tareas
 
-- Parte del plan aprobado. Genera tasks.md con el formato de la skill sdd: casillas, en orden de dependencia, cada tarea con sus FR y una línea "Hecho cuando:" verificable.
+- Parte del plan aprobado. Genera tasks.md con el formato de la skill sdd: casillas, en orden de dependencia, cada tarea con un título corto y su "Hecho cuando:" verificable, sin códigos.
 - Como máximo 20-30 min por tarea. Si hay más de 10, propón dividir la spec.
 
 ## Si te piden un cambio
 
-Actualiza primero spec.md (FR nuevo en EARS + casos límite) y devuelve el diff. No toques plan.md ni tasks.md hasta que te lo pidan.
+Actualiza primero spec.md (requisito nuevo o cambiado en EARS + casos límite, sin códigos) y devuelve el diff. No toques plan.md ni tasks.md hasta que te lo pidan.
 
 ## Memoria del proyecto
 

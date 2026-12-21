@@ -7,34 +7,35 @@ Página web y blog de noticias de Alex Brito de las Cuevas (BricksToDev): perfil
 - Angular 22.3 standalone + zoneless, SSR con `@angular/ssr` + Express 5, TypeScript 6.0, Vitest 5 (jsdom), SCSS, Prettier. Gestor de paquetes: **pnpm**.
 - **No es un workspace Nx.** Las instrucciones de `~/Trabajo/CLAUDE.md` sobre Nx, `smooth-ui`, `--sui-*` y NgRx no aplican aquí; sí aplican sus reglas generales de Angular v22 (signals, control flow, accesibilidad, legacy prohibido).
 - `src/server.ts` — servidor Express de SSR. Aquí irían endpoints `/api/*` si hicieran falta.
-- `src/app/app.routes.server.ts` — modo de render por ruta. Hoy todo es `RenderMode.Prerender` (`**`).
-- `src/app/app.routes.ts` — rutas del navegador (vacías por ahora).
-- `src/app/app.html` — plantilla placeholder de Angular CLI, pendiente de sustituir.
+- `src/app/app.routes.server.ts` — modo de render por ruta: la portada se prerenderiza y `**` se sirve por SSR con 404.
+- `src/app/app.routes.ts` — rutas del navegador: portada y "no encontrada" para el resto.
+- `src/app/app.component.html` — raíz: encabezado y `<main>` con el `<router-outlet>`.
 - `public/` — assets estáticos copiados tal cual al build.
 
-### Estructura de carpetas (por funcionalidad, guía de estilo de Angular)
+### Estructura de carpetas
 
 ```
 src/styles.scss              # solo importa src/styles/
 src/styles/                  # _themes.scss (variables CSS claro/oscuro), _reset.scss, _typography.scss
 src/app/
-├─ app.*                     # raíz: encabezado + <router-outlet> + pie
+├─ app.component.*           # raíz: encabezado + <router-outlet> + pie
 ├─ layout/                   # lo que se ve en todas las páginas: header/, footer/
-├─ theme/                    # theme.ts (servicio claro/oscuro, sin interfaz) + theme-toggle/
+├─ core/                     # lo reutilizado en 2+ sitios: types/, interfaces/, constants/, services/, components/
+├─ theme/                    # tema claro/oscuro: types/, constants/, utils/, services/ + theme-toggle/
 └─ features/                 # una carpeta por página o sección del sitio
    ├─ home/                  # portada: home.* (ruta '') + una carpeta por sección (hero/…)
-   ├─ blog/                  # blog-list/, blog-post/, post.ts (tipo y funciones)
+   ├─ blog/                  # blog-list/, blog-post/, types/, utils/
    ├─ projects/              # apps, sistemas y webs
    ├─ achievements/          # logros y certificados
    └─ contact/
 ```
 
-1. Carpetas por funcionalidad, nunca por tipo de código (nada de `components/` ni `services/`).
-2. Una carpeta por componente con `nombre.ts/.html/.scss/.spec.ts`; el test junto al código.
-3. La lógica va en archivos propios sin DOM (`theme.ts`, `post.ts`), no en el componente.
-4. Cada página se carga con `loadComponent` en `app.routes.ts`.
-5. Las carpetas ya existen, cada una con un `README.md` que dice qué va dentro; los archivos de código llegan solo con su spec. `shared/` no existe hasta que algo lo usen 2+ funcionalidades.
-6. El encabezado y el pie van en `layout/` y se colocan en `app.html`, no dentro de `features/home/`.
+1. Primer nivel por funcionalidad (`core/`, `layout/`, `theme/`, `features/*`). Dentro de cada una, subcarpetas por tipo de archivo cuando haga falta: `types/`, `interfaces/`, `constants/`, `utils/`, `services/` y una carpeta por componente.
+2. `core/` guarda todo lo que se usa en 2 o más sitios y no es de uso particular de un solo componente: types, interfaces, constants, services y componentes compartidos por más de una funcionalidad o componente (`core/components/`). Lo que solo usa una funcionalidad se queda dentro de ella.
+3. Nombres: los componentes con sufijo `.component`, con su carpeta y `nombre.component.ts/.html/.scss/.spec.ts` (`header.component.ts`, clase `HeaderComponent`); el resto con sufijo de tipo: `.types.ts`, `.interface.ts`, `.constants.ts`, `.utils.ts`, `.service.ts`. El test va junto al código con `.spec.ts`.
+4. La lógica va en archivos propios sin DOM (`*.utils.ts`), no en el componente. Cada página se carga con `loadComponent` en `app.routes.ts`.
+5. Las carpetas ya existen, cada una con un `README.md` que dice qué va dentro (salvo las subcarpetas por tipo dentro de una funcionalidad: `types/`, `constants/`, `utils/`, `services/`…); los archivos de código llegan solo con su spec.
+6. El encabezado y el pie van en `layout/` y se colocan en `app.component.html`, no dentro de `features/home/`.
 
 ## Comandos
 
@@ -53,17 +54,17 @@ ESLint se configura en `eslint.config.js` (flat config); no cambies sus reglas s
 ## Convenciones
 
 - Código e identificadores en **inglés**; textos visibles de la web y comentarios en **español**.
-- Prefijo de selector `app-`. Archivos `nombre.ts/.html/.scss/.spec.ts` (estilo CLI v22, sin sufijo `.component`).
+- Al terminar todas las tareas de una spec, se eliminan **todos** los comentarios del código (`.ts`, `.html`, `.scss`, `src/index.html`), sea cual sea su contenido, salvo los bloques de documentación `/* … */` o `/** … */` de varias líneas (con `*` al inicio de cada línea), que se conservan. Lo que haga falta recordar va a la spec, al plan o a `MEMORY.md`.
+- Prefijo de selector `app-`. Componentes en `nombre.component.ts/.html/.scss/.spec.ts` con clase `NombreComponent`; el resto de archivos, con su sufijo de tipo (regla 3 de la estructura).
 - Signals (`input()`, `output()`, `model()`, `computed()`), `inject()`, control flow `@if/@for/@switch`, `host: {}`.
 - No escribir `standalone: true` ni `changeDetection: OnPush` (son el valor por defecto).
 - Formato según `.prettierrc` (200 columnas, comillas simples; los `.md` sin cortar líneas).
-- Archivo de referencia de componente: `src/app/app.ts` (hasta que exista uno de feature mejor).
+- Archivo de referencia de componente: `src/app/layout/header/header.component.ts`.
 
 ## Reglas de dominio / trampas conocidas
 
 - **SSR/prerender**: nada de `window`, `document`, `localStorage` ni `new Date()`/`Math.random()` en render; usar `afterNextRender` o comprobar plataforma. El prerender corre en Node durante el build.
 - Rutas con parámetros (p. ej. `/blog/:slug`) necesitan `getPrerenderParams` en `app.routes.server.ts` o cambiar su `renderMode`; si no, el build falla.
-- `app.spec.ts` espera el `<h1>` "Hello, bricks-to-dev" del placeholder: al cambiar `app.html`, actualiza el test.
 - Datos personales y de contacto son públicos en la web, pero nunca metas emails/teléfonos en el código sin confirmarlo.
 - Presupuestos de build: inicial 500 kB (warn) / 1 MB (error); estilos por componente 4 kB / 8 kB.
 
@@ -85,7 +86,7 @@ ESLint se configura en `eslint.config.js` (flat config); no cambies sus reglas s
 2. `pnpm lint` sin errores.
 3. `pnpm build` sin errores ni avisos de presupuesto nuevos (valida también el prerender).
 4. `pnpm exec prettier --check .` limpio.
-5. Para cambios de UI: revisar en `pnpm start` y comprobar accesibilidad (AXE sin violaciones, WCAG AA).
+5. Para cambios de UI: revisar en `pnpm start` y comprobar accesibilidad (AXE sin violaciones, WCAG 2.2 AA).
 
 ## Memoria
 

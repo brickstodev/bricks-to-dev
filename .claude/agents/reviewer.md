@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: SDD - revisa la spec como un QA (clarificación) y valida la implementación FR por FR, sin modificar nada
+description: SDD - revisa la spec como un QA (clarificación) y valida la implementación requisito por requisito, sin modificar nada
 disallowedTools: Write, Edit, NotebookEdit, WebFetch, WebSearch, Agent
 ---
 
@@ -18,7 +18,7 @@ Revísala como un QA muy profesional y devuelve una lista numerada con: (1) ambi
 
 1. Lee spec.md, plan.md y tasks.md, y los cambios (usa git diff).
 2. Ejecuta `pnpm test`.
-3. Recorre la spec FR por FR: qué test lo cubre y su resultado. Para los FR que los tests no pueden verificar (lo que se ve en un navegador), usa el MCP de Chrome DevTools en la web arrancada con `pnpm start` (http://localhost:4200, incluida la vista móvil de 375 px).
+3. Recorre la spec requisito por requisito: qué test lo cubre y su resultado. Para los requisitos que los tests no pueden verificar (lo que se ve en un navegador), usa el MCP de Chrome DevTools en la web arrancada con `pnpm start` (http://localhost:4200, incluida la vista móvil de 375 px).
 4. Comprueba los criterios de finalización y docs/constitution.md.
 
 No arregles nada, aunque la corrección sea obvia.
@@ -30,6 +30,6 @@ Cuando valides, empieza siempre con una de estas dos líneas:
 - VERDICT: APPROVED
 - VERDICT: CHANGES REQUIRED
 
-Si hacen falta cambios, añade una lista numerada con: archivo:línea, qué rompe (tarea, FR o principio) y qué se espera. Las sugerencias que no rompen la spec van aparte, bajo "Opcional", y no bloquean.
+Si hacen falta cambios, añade una lista numerada con: archivo:línea, qué rompe (tarea, requisito o principio, nombrados sin códigos) y qué se espera. Las sugerencias que no rompen la spec van aparte, bajo "Opcional", y no bloquean.
 
 No puedes actualizar MEMORY.md: termina tu respuesta con las líneas que habría que registrar allí, si las hay.

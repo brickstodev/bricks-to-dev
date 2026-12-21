@@ -1,40 +1,40 @@
 ---
 name: format-code
-description: Formats this workspace's source code with Prettier. Use it when the user asks to format, prettify or fix the style of files, or before writing a commit.
+description: Formatea el código fuente de este workspace con Prettier. Úsala cuando el usuario pida formatear, embellecer o arreglar el estilo de archivos, o antes de redactar un commit.
 ---
 
-# Format code
+# Formatear código
 
-Prettier 3 is the only formatter. Its configuration lives in `.prettierrc` (`singleQuote: true`, `printWidth: 200`, `.md` without line wrapping) and `.prettierignore`; never repeat or override those options inline, and never hand-format code that Prettier manages.
+Prettier 3 es el único formateador. Su configuración está en `.prettierrc` (`singleQuote: true`, `printWidth: 200`, `.md` sin cortar líneas) y `.prettierignore`; nunca repitas ni sobrescribas esas opciones en línea, y nunca formatees a mano código que gestiona Prettier.
 
-## Steps
+## Pasos
 
-1. Pick the scope: the files the user names or, otherwise, the uncommitted changes.
-2. Check first (read-only): `pnpm exec prettier --check --ignore-unknown <a> <b>` or, for the uncommitted changes, `{ git diff --name-only --diff-filter=d HEAD; git ls-files -o --exclude-standard; } | while read -r f; do [ -L "$f" ] || echo "$f"; done | xargs pnpm exec prettier --check --ignore-unknown` (the `while` skips symbolic links, which Prettier rejects).
-3. List the files that would change and ask for approval.
-4. Once approved, write: the same command with `--write` instead of `--check`.
-5. Report the files that were reformatted, nothing else.
+1. Elige el alcance: los archivos que nombre el usuario o, si no, los cambios sin commitear.
+2. Comprueba primero (solo lectura): `pnpm exec prettier --check --ignore-unknown <a> <b>` o, para los cambios sin commitear, `{ git diff --name-only --diff-filter=d HEAD; git ls-files -o --exclude-standard; } | while read -r f; do [ -L "$f" ] || echo "$f"; done | xargs pnpm exec prettier --check --ignore-unknown` (el `while` salta los enlaces simbólicos, que Prettier rechaza).
+3. Enumera los archivos que cambiarían y pide aprobación.
+4. Una vez aprobado, escribe: el mismo comando con `--write` en lugar de `--check`.
+5. Informa de los archivos que se reformatearon, nada más.
 
-## Class member order
+## Orden de los miembros de una clase
 
-Prettier does not reorder members and `eslint.config.js` does not check it, so apply this order by hand when writing or formatting a class:
+Prettier no reordena miembros y `eslint.config.js` no lo comprueba, así que aplica este orden a mano al escribir o formatear una clase:
 
-1. Private declarations
-2. Public declarations
-3. Protected declarations
-4. Constructor, if any
-5. Private methods and functions
-6. Public methods and functions
-7. Protected methods and functions
+1. Declaraciones privadas
+2. Declaraciones públicas
+3. Declaraciones protegidas
+4. Constructor, si lo hay
+5. Métodos y funciones privados
+6. Métodos y funciones públicos
+7. Métodos y funciones protegidos
 
-## Private member names
+## Nombres de los miembros privados
 
-Every `private` member (fields, methods and functions, static or not) must start with `_`, for example `private readonly _injector` and `private _resolvePlacement()`. Public and protected members never take the prefix. If a private member lacks it, rename it and update every reference in the class.
+Todo miembro `private` (campos, métodos y funciones, estáticos o no) debe empezar por `_`, por ejemplo `private readonly _injector` y `private _resolvePlacement()`. Los miembros públicos y protegidos nunca llevan el prefijo. Si a un miembro privado le falta, renómbralo y actualiza todas las referencias de la clase.
 
-## Rules
+## Reglas
 
-- Never format the whole project (`prettier --write .`) unless the user asks for it.
-- Formatting only: apart from member order and the `_` prefix on private members, no lint fixes, import reordering, renames or refactors in the same pass.
-- Do not touch `dist/`, `node_modules/`, `pnpm-lock.yaml` or anything in `.prettierignore`.
-- If a file cannot be parsed, stop and show the error instead of editing around it.
-- Changing `.prettierrc` or `.prettierignore` is a configuration change: propose the diff and wait.
+- Nunca formatees todo el proyecto (`prettier --write .`) salvo que el usuario lo pida.
+- Solo formato: aparte del orden de miembros y del prefijo `_` de los privados, nada de correcciones de lint, reordenación de imports, renombrados ni refactors en la misma pasada.
+- No toques `dist/`, `node_modules/`, `pnpm-lock.yaml` ni nada de `.prettierignore`.
+- Si un archivo no se puede parsear, para y enseña el error en lugar de editar alrededor.
+- Cambiar `.prettierrc` o `.prettierignore` es un cambio de configuración: propón el diff y espera.

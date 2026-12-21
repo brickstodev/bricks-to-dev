@@ -1,95 +1,103 @@
 ---
 name: sdd
-description: Use it whenever you work with Spec-Driven Development in this project (docs/constitution.md or any file inside specs/) - drafting, reviewing or changing specs, plans and tasks, or implementing and validating a spec's tasks.
+description: Úsala siempre que trabajes con Spec-Driven Development en este proyecto (docs/constitution.md o cualquier archivo dentro de specs/) - redactar, revisar o cambiar specs, planes y tareas, o implementar y validar tareas de una spec.
 ---
 
 # Spec-Driven Development (SDD)
 
-## Flow
+## Flujo
 
-Constitution → Spec → Clarification → Plan → Tasks → Implementation → Validation → Change.
+Constitución → Spec → Clarificación → Plan → Tareas → Implementación → Validación → Cambio.
 
-- Read `docs/constitution.md` before any phase; nothing may contradict it.
-- Never move to the next phase without the user's explicit approval.
-- The spec rules: if something is not in the spec, it is not implemented. If a decision is missing, stop and ask.
-- A requirements change goes first into the spec, then into the plan and tasks, and last into the code.
-- Each spec lives in its own folder: `specs/NNN-name/` with `spec.md`, `plan.md` and `tasks.md`.
-- If the feature already exists in `src/app/`, the spec records how it behaves today. Gaps go under "Open questions" as suggested changes. Once the spec is approved, ask the user which open questions to resolve (each becomes a FR change) and whether to cover the FRs that have no tests; with that answer the flow continues through Plan, Tasks, Implementation and Validation. If the user picks none, the flow stops after Clarification.
-- At the end of each phase, update `MEMORY.md`.
+- Lee `docs/constitution.md` antes de cualquier fase; nada puede contradecirla.
+- Nunca pases a la siguiente fase sin la aprobación explícita del usuario.
+- Cada fase la ejecuta su agente (ver "Agentes y comandos"): nunca hagas el trabajo de una fase directamente en la conversación principal. Pasa al agente las respuestas y decisiones del usuario.
+- La spec manda: si algo no está en la spec, no se implementa. Si falta una decisión, para y pregunta.
+- Un cambio de requisitos se hace primero en la spec, después en el plan y las tareas, y por último en el código.
+- Cada spec vive en su propia carpeta: `specs/NNN-nombre/` con `spec.md`, `plan.md` y `tasks.md`.
+- Si la funcionalidad ya existe en `src/app/`, la spec recoge cómo se comporta hoy. Los huecos van en "Preguntas abiertas" como cambios sugeridos. Cuando la spec esté aprobada, pregunta al usuario qué preguntas abiertas resolver (cada una se convierte en un cambio de requisito) y si quiere cubrir los requisitos sin tests; con esa respuesta el flujo sigue por Plan, Tareas, Implementación y Validación. Si el usuario no elige ninguna, el flujo para tras la Clarificación.
+- Al terminar cada fase, actualiza `MEMORY.md`.
 
-## Agents and commands
+## Agentes y comandos
 
-Each phase belongs to one agent in `.claude/agents/`; the `/sdd-*` command runs that phase by hand. `coordinator` runs the whole flow, delegating to the other three and stopping for approval between phases.
+Cada fase pertenece a un agente de `.claude/agents/`; el comando `/sdd-*` ejecuta esa fase a mano. `coordinator` lleva el flujo completo, delega en los otros tres y para a pedir aprobación entre fases.
 
-| Phase          | Agent         | Command             | Limits                                                          |
-| -------------- | ------------- | ------------------- | --------------------------------------------------------------- |
-| Constitution   | —             | `/sdd-constitution` | Proposes only; writes after approval.                           |
-| Spec           | `planner`     | `/sdd-spec`         | Writes only in `specs/` and `MEMORY.md`.                        |
-| Clarification  | `reviewer`    | `/sdd-clarify`      | Detects only; never edits files.                                |
-| Plan           | `planner`     | `/sdd-plan`         | Needs `Status: approved`.                                       |
-| Tasks          | `planner`     | `/sdd-tasks`        | Needs an approved plan.                                         |
-| Implementation | `implementer` | `/sdd-implement`    | ONE task per call, tests first.                                 |
-| Validation     | `reviewer`    | `/sdd-validate`     | Starts with `VERDICT: APPROVED` or `VERDICT: CHANGES REQUIRED`. |
-| Change         | `planner`     | `/sdd-change`       | Spec first; plan and tasks only when asked.                     |
+| Fase           | Agente        | Comando             | Límites                                                        |
+| -------------- | ------------- | ------------------- | -------------------------------------------------------------- |
+| Constitución   | —             | `/sdd-constitution` | Solo propone; escribe tras la aprobación.                      |
+| Spec           | `planner`     | `/sdd-spec`         | Solo escribe en `specs/` y `MEMORY.md`.                        |
+| Clarificación  | `reviewer`    | `/sdd-clarify`      | Solo detecta; nunca edita archivos.                            |
+| Plan           | `planner`     | `/sdd-plan`         | Necesita `Status: approved`.                                   |
+| Tareas         | `planner`     | `/sdd-tasks`        | Necesita un plan aprobado.                                     |
+| Implementación | `implementer` | `/sdd-implement`    | UNA tarea por llamada, primero los tests.                      |
+| Validación     | `reviewer`    | `/sdd-validate`     | Empieza con `VERDICT: APPROVED` o `VERDICT: CHANGES REQUIRED`. |
+| Cambio         | `planner`     | `/sdd-change`       | Primero la spec; el plan y las tareas solo cuando se pida.     |
 
-- `/sdd-status` says which phase a spec is in and the next command to run.
-- A small change that does not deserve a spec goes through `/feature`, not this flow.
-- Subagents do not see the conversation: pass them the phase, the user's request and decisions, the spec folder and the rules to read (`CLAUDE.md`, `MEMORY.md`, `docs/constitution.md`).
-- `reviewer` cannot edit `MEMORY.md`: it returns the lines to record and `planner` writes them.
+- `/sdd-status` dice en qué fase está una spec y el siguiente comando que hay que ejecutar.
+- Un cambio pequeño que no merece una spec va por `/feature`, no por este flujo.
+- Los subagentes no ven la conversación: pásales la fase, la petición y las decisiones del usuario, la carpeta de la spec y las reglas que deben leer (`CLAUDE.md`, `MEMORY.md`, `docs/constitution.md`).
+- `reviewer` no puede editar `MEMORY.md`: devuelve las líneas que hay que registrar y las escribe `planner`.
 
-## Language
+## Idioma
 
-The `.md` documents (specs, plans, tasks, `MEMORY.md`, constitution) are written in Spanish; the template headings, the EARS keywords and the task format below stay in English, as written. Code, identifiers, test names and commit messages are in English. The `Status:` line and its values (`draft`, `approved`, `implemented`) and the `[NEEDS CLARIFICATION]` marker stay as they are, because agents read them.
+Todo archivo que genera el flujo SDD (constitución, `spec.md`, `plan.md`, `tasks.md`, `MEMORY.md`) se escribe entero en español, incluidos sus encabezados, las palabras EARS y el formato de las tareas, tal como aparecen en las plantillas de abajo. El código, los identificadores, los nombres de los tests y los mensajes de commit van en inglés. La línea `Status:` y sus valores (`draft`, `approved`, `implemented`) y la marca `[NEEDS CLARIFICATION]` se mantienen tal cual, porque los agentes los leen.
 
-## Spec template (spec.md)
+## Legibilidad (spec, plan y tareas)
+
+- Se escriben para que se lean de corrido: frases cortas y resumidas, sin relleno.
+- Sin códigos ni referencias cruzadas: nada de `FR-3`, `NFR-1`, `US-2`, `T5`, "caso límite 2" o "principio 1". Si hace falta remitir a algo, se nombra por lo que es ("el requisito del menú móvil", "la tarea del botón de tema", "la regla de datos de la constitución").
+- Nada de historiales de cambios, notas de quién aprobó qué ni comentarios del proceso dentro de los documentos: eso va en `MEMORY.md` o en el commit.
+
+## Plantilla de la spec (spec.md)
 
 ```
-# Spec NNN — <Name>
+# Spec NNN — <Nombre>
 Status: draft | approved | implemented
-## Context and goal
-## Users
-## User stories
-- US-1. As a <role>, I want <action> so that <benefit>.
-## Definitions (only if some terms can be read in more than one way)
-## Functional requirements
-## Non-functional requirements
-## Edge cases
-## Out of scope
-## Completion criteria
-## Open questions
-- [NEEDS CLARIFICATION] <question>
+## Contexto y objetivo
+## Usuarios
+## Historias de usuario
+- Como <rol>, quiero <acción> para <beneficio>.
+## Definiciones (solo si hay términos que se puedan interpretar de varias formas)
+## Requisitos funcionales
+## Requisitos no funcionales
+## Casos límite
+## Fuera de alcance
+## Criterios de finalización
+## Preguntas abiertas
+- [NEEDS CLARIFICATION] <pregunta>
 ```
 
-The spec describes the WHAT and the WHY. No stack, architecture or file names.
+La spec describe el QUÉ y el PORQUÉ. Sin stack, arquitectura ni nombres de archivos.
 
-A spec is about 100 lines: at most 5 user stories, 10 FRs, 4 NFRs, 5 edge cases, 5 out-of-scope items and 6 completion criteria, each in one or two lines. Edge cases and out-of-scope items cover only what the change touches or what a reader would expect from it. Behaviour the change leaves untouched, and how something will be verified, stay out of the spec. If it does not fit, propose splitting the spec.
+Una spec tiene unas 60 líneas: como máximo 5 historias de usuario, 10 requisitos funcionales, 4 no funcionales, 5 casos límite, 5 puntos fuera de alcance y 6 criterios de finalización, cada uno en una línea. Los casos límite y lo que queda fuera de alcance cubren solo lo que toca el cambio o lo que un lector esperaría de él. El comportamiento que el cambio deja como está, y cómo se va a verificar algo, quedan fuera de la spec. Si no cabe, propón dividir la spec.
 
-## Requirements in EARS
+## Requisitos en EARS
 
-- FR-x: WHEN <event>, THE SYSTEM SHALL <response>.
-- FR-x: IF <unwanted condition>, THEN THE SYSTEM SHALL <response>.
-- FR-x: WHILE <state>, THE SYSTEM SHALL <response>.
-- FR-x: THE SYSTEM SHALL <permanent behaviour>.
+- CUANDO <evento>, EL SISTEMA <respuesta>.
+- SI <condición no deseada>, ENTONCES EL SISTEMA <respuesta>.
+- MIENTRAS <estado>, EL SISTEMA <respuesta>.
+- EL SISTEMA <comportamiento permanente>.
 
-Every FR must be verifiable: no "fast", "intense" or "nice" without a measurable criterion.
+Cada requisito va en una lista sin numerar ni códigos y debe ser verificable: nada de "rápido", "intenso" o "bonito" sin un criterio medible.
 
 ## Plan (plan.md)
 
-Files and responsibilities · Public API (inputs, outputs, exported types) · State and what is derived from it · Where browser side effects live (SSR/prerender safe) · Template and accessibility · Decisions justified with the discarded alternative · Test strategy with Vitest and TestBed, and what is left to validate in a browser. State which FRs each part covers.
+Secciones: Archivos y responsabilidades · API pública (inputs, outputs, tipos exportados) · Estado y derivados · Efectos secundarios del navegador (seguros con SSR y prerender) · Plantilla y accesibilidad · Decisiones justificadas con su alternativa descartada · Estrategia de tests con Vitest y TestBed, y lo que queda para validar en un navegador. Cada sección, breve; sin códigos de requisitos: si hace falta, se nombra el comportamiento.
 
-## Tasks (tasks.md)
+## Tareas (tasks.md)
 
 ```
-- [ ] **Tn. <Description>.** FR-x, FR-y
-- Done when: <verifiable check>.
+- [ ] **<Descripción corta>.** Hecho cuando: <comprobación verificable en una frase>.
 ```
 
-At most 20-30 min per task, in dependency order. If there are more than 10, propose splitting the spec.
+Como máximo 20-30 min por tarea, en orden de dependencia. Si hay más de 10, propón dividir la spec.
 
-## Implementation
+## Implementación
 
-One task at a time: tests first (red), then the code, `pnpm test` green, tick the task and stop.
+Una tarea cada vez: primero los tests (rojo), después el código, `pnpm test` en verde, marca la tarea y para.
 
-## Validation
+Cuando estén terminadas todas las tareas de la spec, antes de la Validación, elimina todos los comentarios del código que haya tocado la spec (`.ts`, `.html`, `.scss`, `src/index.html`). Única excepción: los bloques de documentación `/* … */` o `/** … */` de varias líneas (con `*` al inicio de cada línea) se conservan. Si algún comentario guardaba información útil (por ejemplo, valores duplicados que hay que mantener a mano), pásala antes a `MEMORY.md` o al plan.
 
-`pnpm test` green, `pnpm lint` clean, `pnpm build` with no errors or new budget warnings, `pnpm exec prettier --check .` clean, and for UI changes a check in `pnpm start` with no AXE violations (WCAG AA).
+## Validación
+
+`pnpm test` en verde, `pnpm lint` limpio, `pnpm build` sin errores ni avisos de presupuesto nuevos, `pnpm exec prettier --check .` limpio y, para cambios de UI, una revisión en `pnpm start` sin violaciones de AXE (WCAG AA).

@@ -28,7 +28,7 @@ Corrige SOLO los puntos de la lista que te den, primero los tests, y vuelve a ej
 
 Devuelve:
 
-1. Tarea completada y los FR que cubre.
+1. Tarea completada y los requisitos que cubre, nombrados por lo que hacen.
 2. Archivos modificados.
 3. Salida de `pnpm test` (y de la verificación completa, si la ejecutaste).
 4. Cualquier decisión que el plan no cubría.
