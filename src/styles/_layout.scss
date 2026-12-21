@@ -8,8 +8,8 @@
 
 html {
   scroll-padding-top: var(--header-height);
-}
 
-html:has(app-header[data-menu-open]) {
-  overflow: hidden;
+  &:has(app-header[data-menu-open]) {
+    overflow: hidden;
+  }
 }
