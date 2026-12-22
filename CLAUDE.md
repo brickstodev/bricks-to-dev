@@ -62,7 +62,7 @@ ESLint se configura en `eslint.config.js` (flat config); no cambies sus reglas s
 - Constantes de valor fijo en `UPPER_SNAKE_CASE` (`NAV_LINKS`, `THEME_COLOR`), también como propiedades de clase; las que se calculan (`computed()` o derivadas de otros valores) en `camelCase` (`menuButtonLabel`).
 - Tipar los datos siempre que sea posible: propiedades, variables, parámetros y retornos con su tipo explícito (`Signal<string>`, `Record<SUI_THEME, string>`…), sin `any`.
 - Cada método o función lleva un bloque `/** … */` de varias líneas, breve y explicativo, con `@param` para cada parámetro.
-- SCSS en notación anidada siempre que sea posible (hijos, `&::after`, `&:hover`, `@media` dentro del selector).
+- SCSS en notación anidada siempre que sea posible (hijos, `&.clase`, `&::after`, `&:hover`, `@media` dentro del selector): un único selector raíz por bloque, salvo `:host`, que va siempre aparte como bloque propio.
 - Formato según `.prettierrc` (200 columnas, comillas simples; los `.md` sin cortar líneas).
 - Archivo de referencia de componente: `src/app/layout/header/header.component.ts`.
 
