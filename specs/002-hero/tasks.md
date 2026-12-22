@@ -1,0 +1,14 @@
+# Tareas 002 — Hero
+
+Cada tarea empieza por sus tests (en rojo) y termina con `pnpm test` en verde.
+
+- [x] **Lista de redes en `core/`.** Hecho cuando: el test de `SOCIAL_LINKS` comprueba GitHub y LinkedIn, en ese orden y con sus URL exactas, y la interfaz `SocialLink` tipa la constante.
+- [x] **Componente de la fila de redes.** Hecho cuando: los tests de `SocialLinksComponent` comprueban los dos enlaces en orden con `href`, `target="_blank"` y `rel="noopener noreferrer"`, sus nombres "GitHub (abre en una pestaña nueva)" y "LinkedIn (abre en una pestaña nueva)", que no hay `<img>`, `<script>` ni `<iframe>` y que `linkClick` emite el evento del clic.
+- [x] **Regla del clic normal.** Hecho cuando: los tests de `isPlainClick` en `layout/header/utils/` dan verdadero con el botón principal sin modificadores y falso con el botón central, Ctrl, Cmd, Mayús y Alt.
+- [x] **Contenido del Hero.** Hecho cuando: los tests de `HeroComponent` comprueban la etiqueta con el punto oculto, un solo `<h1>` con sus dos partes, la intro con el nombre en `<strong>`, los dos botones como enlaces que navegan a `/projects` y `/blog` sin la flecha en su nombre y la fila de redes.
+- [x] **Terminal del Hero.** Hecho cuando: los tests comprueban la barra con "~/bricksto", las seis líneas en orden, la última con el cursor, y que todo queda oculto al lector salvo la lista de las tres obras.
+- [x] **Portada con `loadComponent`.** Hecho cuando: los tests comprueban que la ruta `''` carga `HomeComponent`, que muestra el Hero con un solo `<h1>` en la portada, y `pnpm build` prerenderiza la portada con el texto del Hero en el HTML.
+- [x] **Estilos y maquetación del Hero.** Hecho cuando: los tests con `document.styleSheets` comprueban que no hay `animation` y que la rejilla de dos columnas solo aparece desde 1024 px, y el Hero coincide con Figma a 390 y 1440 px en ambos temas con sus estilos por debajo de 4 kB en `pnpm build`.
+- [x] **Redes en el menú móvil y su cierre.** Hecho cuando: los tests del encabezado comprueban las redes en el pie del menú, en orden, y que un clic normal cierra el menú con un solo `Location.back()`, devuelve el foco al botón y restaura la posición, mientras que con Ctrl, Cmd, Mayús, Alt o el botón central el menú y el historial no cambian.
+- [x] **Estilos del pie del menú móvil.** Hecho cuando: un test con `document.styleSheets` comprueba que el pie conserva `margin-top: auto` y que las redes del menú usan 13 px con 16 px de separación, el menú coincide con Figma a ±2 px a 390 px en los dos temas y los estilos del encabezado no pasan de 4 kB.
+- [x] **Quitar comentarios.** Hecho cuando: los archivos `.ts`, `.html` y `.scss` que ha tocado la spec no tienen comentarios salvo los bloques `/** … */` de varias líneas, y `pnpm test`, `pnpm lint`, `pnpm build` y `pnpm exec prettier --check .` pasan limpios.

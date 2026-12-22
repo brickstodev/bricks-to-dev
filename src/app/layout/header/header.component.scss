@@ -180,5 +180,10 @@ header {
       text-align: center;
       text-decoration: none;
     }
+
+    app-social-links {
+      --social-links-font-size: 0.8125rem;
+      --social-links-gap: 8px 16px;
+    }
   }
 }

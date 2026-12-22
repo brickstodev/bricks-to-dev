@@ -4,9 +4,11 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Event, isActive, Router, RouterLink, Scroll } from '@angular/router';
 import { SuiThemeToggleComponent } from '@brickstodev/smooth-ui';
 import { filter, SubscriptionLike } from 'rxjs';
+import { SocialLinksComponent } from '../../core/components/social-links/social-links.component';
+import { isPlainClick } from './utils/link-click.utils';
 
 @Component({
-  imports: [RouterLink, SuiThemeToggleComponent],
+  imports: [RouterLink, SocialLinksComponent, SuiThemeToggleComponent],
   selector: 'app-header',
   host: { '[attr.data-menu-open]': 'menuOpenAttr()', '(document:keydown.escape)': 'onEscape()' },
   styleUrl: './header.component.scss',
@@ -137,6 +139,15 @@ export class HeaderComponent {
    */
   protected onEscape(): void {
     if (this.menuOpen()) this._closeMenu();
+  }
+
+  /**
+   * Closes the menu on a plain click of a social link, which opens in a new tab,
+   * keeping the scroll position because the page does not change.
+   * @param event The click event of the social link.
+   */
+  protected onSocialLinkClick(event: MouseEvent): void {
+    if (this.menuOpen() && isPlainClick(event)) this._closeMenu();
   }
 
   /**

@@ -4,6 +4,7 @@ import { ApplicationRef, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Event, NavigationSkipped, provideRouter, Router, withInMemoryScrolling } from '@angular/router';
 import { SUI_THEME, SuiThemeService } from '@brickstodev/smooth-ui';
+import { SOCIAL_LINKS } from '../../core/constants/social-links.constants';
 import { HeaderComponent } from './header.component';
 
 describe('HeaderComponent', () => {
@@ -284,6 +285,68 @@ describe('HeaderComponent', () => {
     expect(location.getState()).not.toEqual({ menu: true });
   });
 
+  const socialLink = (opened: HTMLElement, label: string): HTMLAnchorElement =>
+    Array.from(opened.querySelectorAll<HTMLAnchorElement>('.menu-footer app-social-links a')).find((link) => link.textContent?.trim().startsWith(label)) as HTMLAnchorElement;
+
+  it('should show the social links in order after "Hablemos" in the mobile menu footer', async () => {
+    const opened = await openMenu();
+    const footer = opened.querySelector('.menu-footer') as HTMLElement;
+
+    expect(Array.from(footer.children).map((child) => child.tagName.toLowerCase())).toEqual(['a', 'app-social-links']);
+    expect(footer.firstElementChild?.classList.contains('menu-talk')).toBe(true);
+    const links = Array.from(footer.querySelectorAll('app-social-links a'));
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(SOCIAL_LINKS.map((link) => link.url));
+    expect(links.map((link) => link.textContent?.split('(')[0].trim())).toEqual(['GitHub', 'LinkedIn']);
+  });
+
+  it('should close the menu with a single history back and focus the menu button on a plain social link click', async () => {
+    await router.navigateByUrl('/blog');
+    const opened = await openMenu();
+    const back = vi.spyOn(location, 'back');
+    const navigate = vi.spyOn(router, 'navigateByUrl');
+    const focus = vi.spyOn(menuButton(), 'focus');
+    socialLink(opened, 'GitHub').click();
+    await fixture.whenStable();
+
+    expect(back).toHaveBeenCalledTimes(1);
+    expect(menu()).toBeNull();
+    expect(location.path()).toBe('/blog');
+    expect(location.getState()).not.toEqual({ menu: true });
+    expect(navigate).not.toHaveBeenCalled();
+    expect(focus).toHaveBeenCalled();
+  });
+
+  it.each([
+    ['Ctrl', { ctrlKey: true }],
+    ['Cmd', { metaKey: true }],
+    ['Shift', { shiftKey: true }],
+    ['Alt', { altKey: true }],
+    ['the middle button', { button: 1 }],
+  ])('should keep the menu and its history entry on a social link click with %s', async (_how: string, init: MouseEventInit) => {
+    await router.navigateByUrl('/blog');
+    const opened = await openMenu();
+    const back = vi.spyOn(location, 'back');
+    socialLink(opened, 'LinkedIn').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, ...init }));
+    await fixture.whenStable();
+
+    expect(back).not.toHaveBeenCalled();
+    expect(menu()).not.toBeNull();
+    expect(fixture.componentInstance.menuOpen()).toBe(true);
+    expect(location.getState()).toEqual({ menu: true });
+  });
+
+  it('should keep the mobile menu footer at the bottom and size its social links like Figma', () => {
+    const rules = Array.from(document.styleSheets)
+      .flatMap((sheet) => Array.from(sheet.cssRules))
+      .filter((rule): rule is CSSStyleRule => rule instanceof CSSStyleRule);
+    const footer = rules.find((rule) => /\.menu-footer(\[[^\]]+\])?$/.test(rule.selectorText));
+    const socialLinks = rules.find((rule) => /\.menu-footer(\[[^\]]+\])? app-social-links/.test(rule.selectorText));
+
+    expect(footer?.style.marginTop).toBe('auto');
+    expect(socialLinks?.style.getPropertyValue('--social-links-font-size').trim()).toBe('0.8125rem');
+    expect(socialLinks?.style.getPropertyValue('--social-links-gap').trim()).toBe('8px 16px');
+  });
+
   it('should close the menu when the window grows to 1024 px', async () => {
     await openMenu();
     onWideChange?.({ matches: false });
@@ -352,6 +415,15 @@ describe('HeaderComponent with in-memory scrolling', () => {
     menuButton().click();
     await settle();
     close();
+    await settle();
+
+    expect(scrollToPosition).toHaveBeenLastCalledWith([0, 600]);
+  });
+
+  it('should restore the scroll position when a social link closes the menu', async () => {
+    menuButton().click();
+    await settle();
+    (host.querySelector('#menu-mobile app-social-links a') as HTMLAnchorElement).click();
     await settle();
 
     expect(scrollToPosition).toHaveBeenLastCalledWith([0, 600]);

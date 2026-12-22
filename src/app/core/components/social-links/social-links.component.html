@@ -1,0 +1,10 @@
+<ul role="list">
+  @for (link of SOCIAL_LINKS; track link.url) {
+    <li>
+      <a (click)="linkClick.emit($event)" [href]="link.url" rel="noopener noreferrer" target="_blank">
+        {{ link.label }}
+        <span class="visually-hidden"> (abre en una pestaña nueva)</span>
+      </a>
+    </li>
+  }
+</ul>

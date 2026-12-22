@@ -1,0 +1,15 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { HomeComponent } from './home.component';
+
+describe('HomeComponent', () => {
+  it('should render the hero with a single h1', async () => {
+    TestBed.configureTestingModule({ imports: [HomeComponent], providers: [provideRouter([])] });
+    const fixture: ComponentFixture<HomeComponent> = TestBed.createComponent(HomeComponent);
+    await fixture.whenStable();
+    const element: HTMLElement = fixture.nativeElement;
+
+    expect(element.querySelector('app-hero')).not.toBeNull();
+    expect(element.querySelectorAll('h1').length).toBe(1);
+  });
+});

@@ -50,6 +50,7 @@
 
     <div class="menu-footer">
       <a (click)="onNavigate('/#contacto')" [replaceUrl]="true" class="menu-talk text-label" fragment="contacto" routerLink="/">Hablemos</a>
+      <app-social-links (linkClick)="onSocialLinkClick($event)" />
     </div>
   </div>
 }

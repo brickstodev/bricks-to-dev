@@ -1,9 +1,10 @@
 import { provideLocationMocks } from '@angular/common/testing';
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter, Router, Routes } from '@angular/router';
+import { provideRouter, Route, Router, Routes } from '@angular/router';
 import { AppComponent } from './app.component';
 import { routes } from './app.routes';
+import { HomeComponent } from './features/home/home.component';
 
 @Component({ template: '<section id="contacto" tabindex="-1">Contacto</section>' })
 class ContactStub {}
@@ -44,6 +45,21 @@ describe('AppComponent', () => {
       expect(main().getAttribute('tabindex')).toBe('-1');
       expect(main().querySelector('router-outlet')).not.toBeNull();
     }
+  });
+
+  it('should load the home page on the empty route', async () => {
+    const route: Route | undefined = routes.find((candidate: Route) => candidate.path === '');
+    const component: unknown = await route?.loadComponent?.();
+
+    expect(component).toBe(HomeComponent);
+  });
+
+  it('should show the hero with a single h1 on the home page', async () => {
+    await setup(routes);
+    await navigate('/');
+
+    expect(main().querySelector('app-home app-hero')).not.toBeNull();
+    expect(element.querySelectorAll('h1').length).toBe(1);
   });
 
   it('should make the main content inert while the menu is open', async () => {
