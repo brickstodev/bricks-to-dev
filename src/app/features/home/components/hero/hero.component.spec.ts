@@ -173,5 +173,14 @@ describe('HeroComponent', () => {
       expect(children.slice(-3)).toEqual(['actions', 'app-social-links', 'terminal']);
       expect(Array.from(section().querySelectorAll('*')).flatMap((child: Element) => mediaSetting(child, 'order'))).toEqual([]);
     });
+
+    it('should take its side margin only from the shared page gutter', () => {
+      const media: (string | null)[] = rulesFor(section()).map(({ media }: ScopedRule) => media);
+
+      expect(mediaSetting(section(), 'padding-inline', 'var(--page-gutter)')).toEqual([null]);
+      expect(mediaSetting(section(), 'padding-inline')).toEqual([null]);
+      expect(media).not.toContain('(max-width: 359px)');
+      expect(rulesFor(section()).filter(({ rule }: ScopedRule) => /clamp/.test(rule.style.cssText))).toEqual([]);
+    });
   });
 });

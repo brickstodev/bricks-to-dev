@@ -11,7 +11,7 @@ Se crean (cada uno con su test `.spec.ts` al lado):
 - `src/app/core/components/social-links/social-links.component.*`: `SocialLinksComponent` (`app-social-links`), la fila de redes: lista de enlaces externos con pestaña nueva, sin `Referer` y con el aviso para el lector. La usan el Hero y el encabezado, por eso va en `core/components/`.
 - `src/app/layout/header/utils/link-click.utils.ts`: `isPlainClick`, la regla de si un clic es normal (botón principal sin Ctrl, Cmd, Mayús ni Alt). Solo la usa el encabezado, así que va dentro de él.
 - `src/app/features/home/home.component.*`: `HomeComponent` (`app-home`), la portada; por ahora solo coloca el Hero.
-- `src/app/features/home/hero/hero.component.*`: `HeroComponent` (`app-hero`): etiqueta de disponibilidad, titular, intro, los dos botones, la fila de redes y la terminal, con su maquetación en una o dos columnas.
+- `app/features/home/components/hero`: `HeroComponent` (`app-hero`): etiqueta de disponibilidad, titular, intro, los dos botones, la fila de redes y la terminal, con su maquetación en una o dos columnas.
 
 Cambian:
 

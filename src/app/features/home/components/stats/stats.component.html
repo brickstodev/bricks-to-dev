@@ -1,0 +1,7 @@
+<ul aria-label="Cifras" role="list">
+  @for (stat of STATS; track stat.label) {
+    <li>
+      <app-stat-card [label]="stat.label" [screenReaderText]="stat.screenReaderText" [value]="stat.value" />
+    </li>
+  }
+</ul>

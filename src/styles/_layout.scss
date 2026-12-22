@@ -1,8 +1,14 @@
 :root {
   --header-height: 69px;
+  --page-gutter: 1.5rem;
+
+  @media (max-width: 359px) {
+    --page-gutter: 1rem;
+  }
 
   @media (min-width: 1024px) {
     --header-height: 77px;
+    --page-gutter: clamp(1.5rem, (100vw - 1136px) / 2, 152px);
   }
 }
 

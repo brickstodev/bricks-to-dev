@@ -3,13 +3,21 @@ import { provideRouter } from '@angular/router';
 import { HomeComponent } from './home.component';
 
 describe('HomeComponent', () => {
-  it('should render the hero with a single h1', async () => {
+  let element: HTMLElement;
+
+  beforeEach(async () => {
     TestBed.configureTestingModule({ imports: [HomeComponent], providers: [provideRouter([])] });
     const fixture: ComponentFixture<HomeComponent> = TestBed.createComponent(HomeComponent);
     await fixture.whenStable();
-    const element: HTMLElement = fixture.nativeElement;
+    element = fixture.nativeElement;
+  });
 
+  it('should render the hero with a single h1', () => {
     expect(element.querySelector('app-hero')).not.toBeNull();
     expect(element.querySelectorAll('h1').length).toBe(1);
+  });
+
+  it('should render the stats right after the hero', () => {
+    expect(element.querySelector('app-hero')?.nextElementSibling?.tagName).toBe('APP-STATS');
   });
 });

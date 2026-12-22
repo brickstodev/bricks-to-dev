@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { SocialLinksComponent } from '../../../core/components/social-links/social-links.component';
+import { SocialLinksComponent } from '../../../../core/components/social-links/social-links.component';
 
 @Component({
   imports: [RouterLink, SocialLinksComponent],
