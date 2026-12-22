@@ -5,10 +5,15 @@
   "compatibility_date": "2026-12-21",
   "assets": {
     "binding": "ASSETS",
-    "directory": "./dist/bricks-to-dev/browser",
+    "directory": "./dist/bricks-to-dev/browser"
   },
-  "routes": [{ "pattern": "bricksto.dev", "custom_domain": true }],
+  "routes": [
+    {
+      "pattern": "bricksto.dev",
+      "custom_domain": true
+    }
+  ],
   "observability": {
-    "enabled": true,
-  },
+    "enabled": true
+  }
 }

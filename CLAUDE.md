@@ -63,6 +63,7 @@ ESLint se configura en `eslint.config.js` (flat config); no cambies sus reglas s
 - Tipar los datos siempre que sea posible: propiedades, variables, parámetros y retornos con su tipo explícito (`Signal<string>`, `Record<SUI_THEME, string>`…), sin `any`.
 - Cada método o función lleva un bloque `/** … */` de varias líneas, breve y explicativo, con `@param` para cada parámetro.
 - SCSS en notación anidada siempre que sea posible (hijos, `&.clase`, `&::after`, `&:hover`, `@media` dentro del selector): un único selector raíz por bloque, salvo `:host`, que va siempre aparte como bloque propio.
+- HTML: una línea en blanco entre bloques hermanos (elementos del mismo nivel), para leerlo mejor; entre dos hermanos de una sola línea no se deja, solo cuando al menos uno de los dos ocupa varias líneas o es un componente (`<app-…>`, `<sui-…>`).
 - Formato según `.prettierrc` (200 columnas, comillas simples; los `.md` sin cortar líneas).
 - Archivo de referencia de componente: `src/app/layout/header/header.component.ts`.
 
