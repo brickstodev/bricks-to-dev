@@ -3,6 +3,14 @@ import { Stat } from '../../interfaces/stat.interface';
 import { STATS } from '../../constants/stats.constants';
 import { StatsComponent } from './stats.component';
 
+/**
+ * Builds test figures with distinct labels, values and screen reader sentences.
+ * @param count The number of figures to build.
+ */
+function createStats(count: number): Stat[] {
+  return Array.from({ length: count }, (_: unknown, index: number): Stat => ({ value: `${index + 1}`, label: `test label ${index + 1}`, screenReaderText: `${index + 1} test label ${index + 1}` }));
+}
+
 describe('StatsComponent', () => {
   let fixture: ComponentFixture<StatsComponent>;
   let element: HTMLElement;
@@ -21,14 +29,27 @@ describe('StatsComponent', () => {
     expect(lists[0].getAttribute('aria-label')).toBe('Cifras');
   });
 
-  it('renders one list item with a stat card per stat, in the order of STATS', () => {
+  it('renders three list items with a stat card each, in the order of STATS', () => {
     const items: HTMLLIElement[] = Array.from(element.querySelectorAll<HTMLLIElement>('ul > li'));
 
-    expect(items.length).toBe(2);
-    expect(items.map((item: HTMLLIElement) => item.querySelectorAll(':scope > app-stat-card').length)).toEqual([1, 1]);
+    expect(items.length).toBe(3);
+    expect(items.map((item: HTMLLIElement) => item.querySelectorAll(':scope > app-stat-card').length)).toEqual([1, 1, 1]);
     expect(items.map((item: HTMLLIElement) => item.querySelector('.value')?.textContent?.trim())).toEqual(STATS.map((stat: Stat) => stat.value));
     expect(items.map((item: HTMLLIElement) => item.querySelector('.label')?.textContent?.trim())).toEqual(STATS.map((stat: Stat) => stat.label));
     expect(items.map((item: HTMLLIElement) => item.querySelector('.visually-hidden')?.textContent?.trim())).toEqual(STATS.map((stat: Stat) => stat.screenReaderText));
+  });
+
+  it.each([1, 2, 4, 5, 9])('renders %i list items with a stat card each, in order, when STATS has that many figures', async (count: number) => {
+    const stats: Stat[] = createStats(count);
+    const otherFixture: ComponentFixture<StatsComponent> = TestBed.createComponent(StatsComponent);
+    Object.assign(otherFixture.componentInstance, { STATS: stats });
+    await otherFixture.whenStable();
+    const items: HTMLLIElement[] = Array.from((otherFixture.nativeElement as HTMLElement).querySelectorAll<HTMLLIElement>('ul > li'));
+
+    expect(items.length).toBe(count);
+    expect(items.map((item: HTMLLIElement) => item.querySelectorAll(':scope > app-stat-card').length)).toEqual(stats.map(() => 1));
+    expect(items.map((item: HTMLLIElement) => item.querySelector('.label')?.textContent?.trim())).toEqual(stats.map((stat: Stat) => stat.label));
+    expect(items.map((item: HTMLLIElement) => item.querySelector('.value')?.textContent?.trim())).toEqual(stats.map((stat: Stat) => stat.value));
   });
 
   it('has no headings or sections', () => {
@@ -75,7 +96,7 @@ describe('StatsComponent', () => {
     expect(gaps.filter(({ media }: { media: string | null }) => media !== '(min-width: 1024px)')).toEqual([{ gap: '12px', media: null }]);
   });
 
-  it('lays the cards out in two equal columns, 16 px apart, only inside the desktop media query', () => {
+  it('lays up to four cards per row automatically, 16 px apart, only inside the desktop media query', () => {
     /**
      * Collects the media query, columns and gap of each style rule that matches an element and sets `grid-template-columns`, or `null` outside any media query.
      * @param target The element the rules must match.
@@ -91,6 +112,6 @@ describe('StatsComponent', () => {
     const list: Element = element.querySelector('ul') as Element;
     const layouts: { columns: string; gap: string; media: string | null }[] = Array.from(document.styleSheets).flatMap((sheet: CSSStyleSheet) => collect(list, sheet.cssRules, null));
 
-    expect(layouts).toEqual([{ columns: 'repeat(2, minmax(0px, 1fr))', gap: '16px', media: '(min-width: 1024px)' }]);
+    expect(layouts).toEqual([{ columns: 'repeat(auto-fit, minmax(calc(25% - 13px), 1fr))', gap: '16px', media: '(min-width: 1024px)' }]);
   });
 });
