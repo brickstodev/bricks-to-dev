@@ -1,0 +1,154 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { StackBrick } from '../../interfaces/stack-column.interface';
+import { StackColumnComponent } from './stack-column.component';
+
+describe('StackColumnComponent', () => {
+  const BRICKS: readonly StackBrick[] = [
+    { text: 'Angular', type: 'solid' },
+    { text: 'TypeScript', type: 'accent' },
+    { text: '[tu stack]', type: 'hollow' },
+  ];
+
+  let fixture: ComponentFixture<StackColumnComponent>;
+  let element: HTMLElement;
+
+  /**
+   * Sets both inputs of the column and waits for it to render.
+   *
+   * @param name Column name without the trailing slash.
+   * @param bricks Bricks to render in order.
+   */
+  async function render(name: string, bricks: readonly StackBrick[]): Promise<void> {
+    fixture.componentRef.setInput('name', name);
+    fixture.componentRef.setInput('bricks', bricks);
+    await fixture.whenStable();
+  }
+
+  /**
+   * Returns the rendered bricks as text and class pairs.
+   */
+  function renderedBricks(): { text: string; className: string }[] {
+    return Array.from(element.querySelectorAll('ul > li')).map((li: Element) => ({ text: li.textContent?.trim() ?? '', className: li.className }));
+  }
+
+  /**
+   * Collects the values a property takes in the rules that match an element, split by media query.
+   *
+   * @param target The element the rules must match.
+   * @param property The CSS property to read.
+   */
+  function declared(target: Element, property: string): { outside: string[]; desktop: string[] } {
+    const result: { outside: string[]; desktop: string[] } = { outside: [], desktop: [] };
+    /**
+     * Walks the rules, recording the property of the matching ones.
+     *
+     * @param rules The rules to search.
+     * @param inDesktop Whether the rules are inside the desktop media query.
+     */
+    const walk = (rules: CSSRuleList, inDesktop: boolean): void => {
+      for (const rule of Array.from(rules)) {
+        if (rule instanceof CSSMediaRule) walk(rule.cssRules, rule.conditionText.includes('min-width: 1024px'));
+        else if (rule instanceof CSSStyleRule && target.matches(rule.selectorText)) {
+          const value: string = rule.style.getPropertyValue(property);
+          if (value !== '') (inDesktop ? result.desktop : result.outside).push(value);
+        }
+      }
+    };
+    Array.from(document.styleSheets).forEach((sheet: CSSStyleSheet) => walk(sheet.cssRules, false));
+    return result;
+  }
+
+  beforeEach(async () => {
+    fixture = TestBed.createComponent(StackColumnComponent);
+    element = fixture.nativeElement;
+    await render('front', BRICKS);
+  });
+
+  it('renders the visible name with the slash inside an element hidden from screen readers', () => {
+    const hidden: HTMLElement | null = element.querySelector('[aria-hidden="true"]');
+
+    expect(hidden?.textContent?.trim()).toBe('front/');
+  });
+
+  it('renders a list labelled with the name without the slash', () => {
+    const list: HTMLUListElement | null = element.querySelector('ul');
+
+    expect(list?.getAttribute('role')).toBe('list');
+    expect(list?.getAttribute('aria-label')).toBe('front');
+    expect(list?.closest('[aria-hidden="true"]')).toBeNull();
+  });
+
+  it('renders one list item per brick with its exact text and its type class', () => {
+    expect(renderedBricks()).toEqual([
+      { text: 'Angular', className: 'solid' },
+      { text: 'TypeScript', className: 'accent' },
+      { text: '[tu stack]', className: 'hollow' },
+    ]);
+  });
+
+  it('updates the rendered content when the inputs change', async () => {
+    await render('back', [
+      { text: 'Node', type: 'accent' },
+      { text: 'Node', type: 'solid' },
+    ]);
+
+    expect(element.querySelector('[aria-hidden="true"]')?.textContent?.trim()).toBe('back/');
+    expect(element.querySelector('ul')?.getAttribute('aria-label')).toBe('back');
+    expect(renderedBricks()).toEqual([
+      { text: 'Node', className: 'accent' },
+      { text: 'Node', className: 'solid' },
+    ]);
+  });
+
+  it('has no links nor focusable elements', () => {
+    expect(element.querySelectorAll('a, button, input, select, textarea, [tabindex]').length).toBe(0);
+  });
+  it('lays out the column as a flex column with 8 px gaps, 10 px from 1024 px', () => {
+    const list: Element = element.querySelector('ul') as Element;
+
+    expect(declared(element, 'display').outside).toEqual(['flex']);
+    expect(declared(element, 'flex-direction').outside).toEqual(['column']);
+    expect(declared(element, 'gap')).toEqual({ outside: ['8px'], desktop: ['10px'] });
+    expect(declared(list, 'gap')).toEqual({ outside: ['8px'], desktop: ['10px'] });
+  });
+
+  it('shows the name in monospace at 12 px, 13 px from 1024 px', () => {
+    const name: Element = element.querySelector('.name') as Element;
+
+    expect(declared(name, 'font-family').outside[0]).toContain('var(--font-mono)');
+    expect(declared(name, 'font-size')).toEqual({ outside: ['0.75rem'], desktop: ['0.8125rem'] });
+    expect(declared(name, 'color').outside).toEqual(['var(--color-text-muted)']);
+  });
+
+  it('gives every brick a 40 px minimum height, 6 px radius, weight 600 and 12/16 px side padding', () => {
+    const brick: Element = element.querySelector('li') as Element;
+
+    expect(declared(brick, 'min-height').outside).toEqual(['40px']);
+    expect(declared(brick, 'border-radius').outside).toEqual(['6px']);
+    expect(declared(brick, 'font-weight').outside).toEqual(['600']);
+    expect(declared(brick, 'font-size')).toEqual({ outside: ['0.875rem'], desktop: ['1rem'] });
+    expect(declared(brick, 'padding-inline')).toEqual({ outside: ['12px'], desktop: ['16px'] });
+  });
+
+  it('indents even bricks 16 px, 24 px from 1024 px, and leaves odd ones flush', () => {
+    const [odd, even]: Element[] = Array.from(element.querySelectorAll('li'));
+
+    expect(declared(even, 'margin-left')).toEqual({ outside: ['16px'], desktop: ['24px'] });
+    expect(declared(odd, 'margin-left')).toEqual({ outside: [], desktop: [] });
+  });
+
+  it('draws the hollow brick with a dashed emphasis border', () => {
+    const hollow: Element = element.querySelector('li.hollow') as Element;
+
+    expect(declared(hollow, 'border-style').outside).toContain('dashed');
+    expect(declared(hollow, 'border-color').outside).toContain('var(--color-border-emphasis)');
+  });
+
+  it('has no hover rules', () => {
+    const selectors: string[] = Array.from(document.styleSheets).flatMap((sheet: CSSStyleSheet) =>
+      Array.from(sheet.cssRules).flatMap((rule: CSSRule): string[] => (rule instanceof CSSMediaRule ? Array.from(rule.cssRules) : [rule]).map((inner: CSSRule) => inner.cssText)),
+    );
+
+    expect(selectors.filter((text: string) => text.includes(':hover'))).toEqual([]);
+  });
+});

@@ -1,0 +1,10 @@
+<section aria-labelledby="stack-title">
+  <p class="eyebrow">01 · Stack</p>
+  <h2 id="stack-title">Los ladrillos con los que construyo</h2>
+
+  <div class="wall">
+    @for (column of columns; track column.name) {
+      <app-stack-column [bricks]="column.bricks" [name]="column.name" />
+    }
+  </div>
+</section>

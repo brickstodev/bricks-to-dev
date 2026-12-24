@@ -1,0 +1,7 @@
+<p class="name" aria-hidden="true">{{ name() }}/</p>
+
+<ul role="list" [attr.aria-label]="name()">
+  @for (brick of bricks(); track $index) {
+    <li [class]="brick.type">{{ brick.text }}</li>
+  }
+</ul>

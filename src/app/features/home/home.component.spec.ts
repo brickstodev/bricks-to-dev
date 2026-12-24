@@ -20,4 +20,9 @@ describe('HomeComponent', () => {
   it('should render the stats right after the hero', () => {
     expect(element.querySelector('app-hero')?.nextElementSibling?.tagName).toBe('APP-STATS');
   });
+
+  it('should render the stack right after the stats keeping a single h1', () => {
+    expect(element.querySelector('app-stats')?.nextElementSibling?.tagName).toBe('APP-STACK');
+    expect(element.querySelectorAll('h1').length).toBe(1);
+  });
 });
