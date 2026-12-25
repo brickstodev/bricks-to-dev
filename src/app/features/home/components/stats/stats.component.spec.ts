@@ -29,11 +29,11 @@ describe('StatsComponent', () => {
     expect(lists[0].getAttribute('aria-label')).toBe('Cifras');
   });
 
-  it('renders three list items with a stat card each, in the order of STATS', () => {
+  it('renders one list item with a stat card for each entry of STATS, in order', () => {
     const items: HTMLLIElement[] = Array.from(element.querySelectorAll<HTMLLIElement>('ul > li'));
 
-    expect(items.length).toBe(3);
-    expect(items.map((item: HTMLLIElement) => item.querySelectorAll(':scope > app-stat-card').length)).toEqual([1, 1, 1]);
+    expect(items.length).toBe(STATS.length);
+    expect(items.map((item: HTMLLIElement) => item.querySelectorAll(':scope > app-stat-card').length)).toEqual(STATS.map(() => 1));
     expect(items.map((item: HTMLLIElement) => item.querySelector('.value')?.textContent?.trim())).toEqual(STATS.map((stat: Stat) => stat.value));
     expect(items.map((item: HTMLLIElement) => item.querySelector('.label')?.textContent?.trim())).toEqual(STATS.map((stat: Stat) => stat.label));
     expect(items.map((item: HTMLLIElement) => item.querySelector('.visually-hidden')?.textContent?.trim())).toEqual(STATS.map((stat: Stat) => stat.screenReaderText));

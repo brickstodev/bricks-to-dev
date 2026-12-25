@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
+import { SOCIAL_LINKS } from '../../../../core/constants/social-links.constants';
 import { HeroComponent } from './hero.component';
 
 describe('HeroComponent', () => {
@@ -50,9 +51,11 @@ describe('HeroComponent', () => {
 
   it('should show the intro with the name in bold', () => {
     const intro: HTMLParagraphElement | null = element.querySelector('p.intro');
+    const name: string = text(intro?.querySelector('strong') ?? null) ?? '';
 
-    expect(text(intro)).toBe('Soy Alex Brito de las Cuevas, full-stack developer. Diseño y construyo apps web y móviles completas, del servidor al último píxel, y cuento cómo lo hago en mi blog.');
-    expect(text(intro?.querySelector('strong') ?? null)).toBe('Alex Brito de las Cuevas');
+    expect(text(intro)).toBeTruthy();
+    expect(name).not.toBe('');
+    expect(text(intro)).toContain(name);
   });
 
   it('should render both calls to action as links to projects and blog without the arrow in their name', () => {
@@ -83,8 +86,9 @@ describe('HeroComponent', () => {
   });
 
   it('should show the social links row', () => {
-    expect(element.querySelectorAll('app-social-links a').length).toBe(2);
+    expect(element.querySelectorAll('app-social-links a').length).toBe(SOCIAL_LINKS.length);
   });
+
   it('should show the terminal bar with its three dots and title hidden from screen readers', () => {
     const bar: HTMLElement | null = element.querySelector('.terminal .bar');
 

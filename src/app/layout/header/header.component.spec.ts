@@ -296,7 +296,7 @@ describe('HeaderComponent', () => {
     expect(footer.firstElementChild?.classList.contains('menu-talk')).toBe(true);
     const links = Array.from(footer.querySelectorAll('app-social-links a'));
     expect(links.map((link) => link.getAttribute('href'))).toEqual(SOCIAL_LINKS.map((link) => link.url));
-    expect(links.map((link) => link.textContent?.split('(')[0].trim())).toEqual(['GitHub', 'LinkedIn']);
+    expect(links.map((link) => link.textContent?.split('(')[0].trim())).toEqual(SOCIAL_LINKS.map((link) => link.label));
   });
 
   it('should close the menu with a single history back and focus the menu button on a plain social link click', async () => {
@@ -305,7 +305,7 @@ describe('HeaderComponent', () => {
     const back = vi.spyOn(location, 'back');
     const navigate = vi.spyOn(router, 'navigateByUrl');
     const focus = vi.spyOn(menuButton(), 'focus');
-    socialLink(opened, 'GitHub').click();
+    socialLink(opened, SOCIAL_LINKS[0].label).click();
     await fixture.whenStable();
 
     expect(back).toHaveBeenCalledTimes(1);
@@ -326,7 +326,7 @@ describe('HeaderComponent', () => {
     await router.navigateByUrl('/blog');
     const opened = await openMenu();
     const back = vi.spyOn(location, 'back');
-    socialLink(opened, 'LinkedIn').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, ...init }));
+    socialLink(opened, SOCIAL_LINKS[SOCIAL_LINKS.length - 1].label).dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, ...init }));
     await fixture.whenStable();
 
     expect(back).not.toHaveBeenCalled();

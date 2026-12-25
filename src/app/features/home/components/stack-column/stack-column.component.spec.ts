@@ -103,6 +103,7 @@ describe('StackColumnComponent', () => {
   it('has no links nor focusable elements', () => {
     expect(element.querySelectorAll('a, button, input, select, textarea, [tabindex]').length).toBe(0);
   });
+
   it('lays out the column as a flex column with 8 px gaps, 10 px from 1024 px', () => {
     const list: Element = element.querySelector('ul') as Element;
 

@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { SOCIAL_LINKS } from '../../constants/social-links.constants';
+import { SocialLink } from '../../interfaces/social-link.interface';
 import { SocialLinksComponent } from './social-links.component';
 
 describe('SocialLinksComponent', () => {
@@ -13,8 +15,8 @@ describe('SocialLinksComponent', () => {
     links = Array.from(element.querySelectorAll<HTMLAnchorElement>('a'));
   });
 
-  it('renders GitHub and LinkedIn in order with their URLs', () => {
-    expect(links.map((link: HTMLAnchorElement) => link.getAttribute('href'))).toEqual(['https://github.com/brickstodev', 'https://www.linkedin.com/in/alex-brito-de-las-cuevas/']);
+  it('renders every SOCIAL_LINKS entry in order with its URL', () => {
+    expect(links.map((link: HTMLAnchorElement) => link.getAttribute('href'))).toEqual(SOCIAL_LINKS.map((link: SocialLink) => link.url));
   });
 
   it('opens each link in a new tab without sending the referrer', () => {
@@ -25,11 +27,11 @@ describe('SocialLinksComponent', () => {
   });
 
   it('names each link with its new tab warning', () => {
-    expect(links.map((link: HTMLAnchorElement) => link.textContent?.replace(/\s+/g, ' ').trim())).toEqual(['GitHub (abre en una pestaña nueva)', 'LinkedIn (abre en una pestaña nueva)']);
+    expect(links.map((link: HTMLAnchorElement) => link.textContent?.replace(/\s+/g, ' ').trim())).toEqual(SOCIAL_LINKS.map((link: SocialLink) => `${link.label} (abre en una pestaña nueva)`));
   });
 
   it('renders the links inside a list', () => {
-    expect(element.querySelector('ul[role="list"]')?.querySelectorAll('li > a').length).toBe(2);
+    expect(element.querySelector('ul[role="list"]')?.querySelectorAll('li > a').length).toBe(SOCIAL_LINKS.length);
   });
 
   it('loads no images, scripts or iframes', () => {
@@ -42,7 +44,7 @@ describe('SocialLinksComponent', () => {
     const click: MouseEvent = new MouseEvent('click', { bubbles: true, cancelable: true });
     click.preventDefault();
 
-    links[1].dispatchEvent(click);
+    links[0].dispatchEvent(click);
 
     expect(emitted).toEqual([click]);
   });

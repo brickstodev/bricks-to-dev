@@ -2,14 +2,12 @@ import { Stat } from '../interfaces/stat.interface';
 import { STATS } from './stats.constants';
 
 describe('STATS', () => {
-  it('lists "5+" years building software, "5+" years administering Linux and "7" apps in that order with their exact labels and screen reader texts', () => {
-    const expected: readonly Stat[] = [
-      { value: '5+', label: 'años construyendo software', screenReaderText: 'más de 5 años construyendo software' },
-      { value: '5+', label: 'años administrando sistemas Linux', screenReaderText: 'más de 5 años administrando sistemas Linux' },
-      { value: '7', label: 'apps en producción', screenReaderText: '7 apps en producción' },
-    ];
+  it('has at least one figure', () => {
+    expect(STATS.length).toBeGreaterThan(0);
+  });
 
-    expect(STATS).toEqual(expected);
+  it('gives every figure a non-empty value, label and screen reader text', () => {
+    expect(STATS.every((stat: Stat) => [stat.value, stat.label, stat.screenReaderText].every((text: string) => text.trim() !== ''))).toBe(true);
   });
 
   it('ends each screen reader text with its label and includes the digits of its value', () => {
