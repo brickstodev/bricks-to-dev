@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { StackColumn } from '../../interfaces/stack-column.interface';
+import { StackBrick, StackColumn } from '../../interfaces/stack-column.interface';
 import { STACK_COLUMNS } from '../../constants/stack.constants';
 import { getVisibleStackColumns } from '../../utils/stack.utils';
 import { StackComponent } from './stack.component';
@@ -73,8 +73,18 @@ describe('StackComponent', () => {
     expect(columnNames(element)).toEqual(visible.map((column: StackColumn) => column.name));
   });
 
-  it('has no h1, images, scripts or iframes', () => {
-    expect(element.querySelectorAll('h1, img, script, iframe').length).toBe(0);
+  it('has no h1, scripts or iframes', () => {
+    expect(element.querySelectorAll('h1, script, iframe').length).toBe(0);
+  });
+
+  it('renders one image under /icons/tech/ per visible brick with an icon', () => {
+    const withIcon: StackBrick[] = getVisibleStackColumns(STACK_COLUMNS)
+      .flatMap((column: StackColumn) => column.bricks)
+      .filter((brick: StackBrick) => brick.icon !== undefined);
+    const images: HTMLImageElement[] = Array.from(element.querySelectorAll('img'));
+
+    expect(images.length).toBe(withIcon.length);
+    expect(images.every((image: HTMLImageElement) => image.getAttribute('src')?.startsWith('/icons/tech/'))).toBe(true);
   });
 
   it.each([1, 2, 4, 5, 9])('renders %i stack columns in order when columns has that many', async (count: number) => {

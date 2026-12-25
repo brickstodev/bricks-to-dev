@@ -72,4 +72,28 @@ describe('getVisibleStackColumns', () => {
 
     expect(columns).toEqual(snapshot);
   });
+
+  it('drops empty bricks even with an icon and keeps the icon of the rest', () => {
+    const columns: StackColumn[] = [
+      {
+        name: 'front',
+        bricks: [
+          { text: ' ', type: 'solid', icon: 'html5' },
+          { text: 'TypeScript', type: 'solid', icon: 'typescript' },
+          { text: '[Runtime]', type: 'hollow' },
+        ],
+      },
+      { name: 'back', bricks: [{ text: '', type: 'solid', icon: 'angular' }] },
+    ];
+
+    expect(getVisibleStackColumns(columns)).toEqual([
+      {
+        name: 'front',
+        bricks: [
+          { text: 'TypeScript', type: 'solid', icon: 'typescript' },
+          { text: '[Runtime]', type: 'hollow' },
+        ],
+      },
+    ]);
+  });
 });

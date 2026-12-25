@@ -1,9 +1,12 @@
+import { StackIcon } from '../types/stack-icon.types';
+
 /**
- * A stack brick: its visible text (placeholders keep their brackets) and its visual type.
+ * A stack brick: its visible text (placeholders keep their brackets), its visual type and an optional decorative icon.
  */
 export interface StackBrick {
   readonly text: string;
   readonly type: 'solid' | 'accent' | 'hollow';
+  readonly icon?: StackIcon;
 }
 
 /**

@@ -2,6 +2,11 @@
 
 <ul role="list" [attr.aria-label]="name()">
   @for (brick of bricks(); track $index) {
-    <li [class]="brick.type">{{ brick.text }}</li>
+    <li [class]="brick.type">
+      @if (brick.icon) {
+        <img [src]="STACK_ICON_PATHS[brick.icon]" alt="" aria-hidden="true" width="16" height="16" />
+      }
+      {{ brick.text }}
+    </li>
   }
 </ul>

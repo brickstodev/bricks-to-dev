@@ -33,8 +33,9 @@ ul {
   li {
     display: flex;
     align-items: center;
+    gap: 8px;
     min-height: 40px;
-    padding-inline: 12px;
+    padding-inline: 8px;
     border: 1px solid;
     border-radius: 6px;
     font-size: 0.875rem;
@@ -42,9 +43,24 @@ ul {
     line-height: 1.2;
     overflow-wrap: anywhere;
 
+    @media (min-width: 360px) {
+      padding-inline: 12px;
+    }
+
     @media (min-width: 1024px) {
       padding-inline: 16px;
       font-size: 1rem;
+    }
+
+    img {
+      flex-shrink: 0;
+      width: 14px;
+      height: 14px;
+
+      @media (min-width: 1024px) {
+        width: 16px;
+        height: 16px;
+      }
     }
 
     &:nth-child(even) {

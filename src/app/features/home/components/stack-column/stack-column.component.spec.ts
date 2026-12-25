@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { STACK_ICON_PATHS } from '../../constants/stack.constants';
 import { StackBrick } from '../../interfaces/stack-column.interface';
 import { StackColumnComponent } from './stack-column.component';
 
@@ -32,23 +33,25 @@ describe('StackColumnComponent', () => {
   }
 
   /**
-   * Collects the values a property takes in the rules that match an element, split by media query.
+   * Collects the values a property takes in the rules that match an element, outside any media query and inside the given one.
    *
    * @param target The element the rules must match.
    * @param property The CSS property to read.
+   * @param query The media condition whose rules go in `desktop`; rules inside other media queries are skipped.
    */
-  function declared(target: Element, property: string): { outside: string[]; desktop: string[] } {
+  function declared(target: Element, property: string, query = 'min-width: 1024px'): { outside: string[]; desktop: string[] } {
     const result: { outside: string[]; desktop: string[] } = { outside: [], desktop: [] };
     /**
      * Walks the rules, recording the property of the matching ones.
      *
      * @param rules The rules to search.
-     * @param inDesktop Whether the rules are inside the desktop media query.
+     * @param inDesktop Whether the rules are inside the requested media query.
      */
     const walk = (rules: CSSRuleList, inDesktop: boolean): void => {
       for (const rule of Array.from(rules)) {
-        if (rule instanceof CSSMediaRule) walk(rule.cssRules, rule.conditionText.includes('min-width: 1024px'));
-        else if (rule instanceof CSSStyleRule && target.matches(rule.selectorText)) {
+        if (rule instanceof CSSMediaRule) {
+          if (rule.conditionText.includes(query)) walk(rule.cssRules, true);
+        } else if (rule instanceof CSSStyleRule && target.matches(rule.selectorText)) {
           const value: string = rule.style.getPropertyValue(property);
           if (value !== '') (inDesktop ? result.desktop : result.outside).push(value);
         }
@@ -100,6 +103,60 @@ describe('StackColumnComponent', () => {
     ]);
   });
 
+  describe('icons', () => {
+    const ICON_BRICKS: readonly StackBrick[] = [
+      { text: 'With icon', type: 'solid', icon: 'sass' },
+      { text: 'Without icon', type: 'solid' },
+    ];
+
+    beforeEach(async () => {
+      await render('front', ICON_BRICKS);
+    });
+
+    it('renders a single decorative 16 px image as the first child of the brick with an icon', () => {
+      const brick: Element = element.querySelectorAll('li')[0];
+      const images: NodeListOf<HTMLImageElement> = brick.querySelectorAll('img');
+
+      expect(images.length).toBe(1);
+      expect(brick.firstElementChild).toBe(images[0]);
+      expect(images[0].getAttribute('alt')).toBe('');
+      expect(images[0].getAttribute('aria-hidden')).toBe('true');
+      expect(images[0].getAttribute('width')).toBe('16');
+      expect(images[0].getAttribute('height')).toBe('16');
+      expect(images[0].getAttribute('src')).toBe(STACK_ICON_PATHS.sass);
+    });
+
+    it('renders no image in the brick without an icon', () => {
+      expect(element.querySelectorAll('li')[1].querySelector('img')).toBeNull();
+    });
+
+    it('keeps the brick text as its only text', () => {
+      expect(renderedBricks().map(({ text }: { text: string }) => text)).toEqual(ICON_BRICKS.map((brick: StackBrick) => brick.text));
+    });
+
+    it('adds or removes the image when the icon input changes', async () => {
+      await render('front', [
+        { text: 'With icon', type: 'solid' },
+        { text: 'Without icon', type: 'solid', icon: 'angular' },
+      ]);
+      const [first, second]: Element[] = Array.from(element.querySelectorAll('li'));
+
+      expect(first.querySelector('img')).toBeNull();
+      expect(second.querySelector('img')?.getAttribute('src')).toBe(STACK_ICON_PATHS.angular);
+    });
+
+    it('centres the icon 8 px from the text and keeps it from shrinking, 14 px, 16 px from 1024 px', () => {
+      const brick: Element = element.querySelector('li') as Element;
+      const image: Element = brick.querySelector('img') as Element;
+
+      expect(declared(brick, 'gap').outside).toEqual(['8px']);
+      expect(declared(brick, 'align-items').outside).toEqual(['center']);
+      expect(declared(image, 'flex-shrink').outside).toEqual(['0']);
+      expect(declared(image, 'width')).toEqual({ outside: ['14px'], desktop: ['16px'] });
+      expect(declared(image, 'height')).toEqual({ outside: ['14px'], desktop: ['16px'] });
+    });
+  });
+
   it('has no links nor focusable elements', () => {
     expect(element.querySelectorAll('a, button, input, select, textarea, [tabindex]').length).toBe(0);
   });
@@ -121,14 +178,15 @@ describe('StackColumnComponent', () => {
     expect(declared(name, 'color').outside).toEqual(['var(--color-text-muted)']);
   });
 
-  it('gives every brick a 40 px minimum height, 6 px radius, weight 600 and 12/16 px side padding', () => {
+  it('gives every brick a 40 px minimum height, 6 px radius, weight 600 and 8/12/16 px side padding', () => {
     const brick: Element = element.querySelector('li') as Element;
 
     expect(declared(brick, 'min-height').outside).toEqual(['40px']);
     expect(declared(brick, 'border-radius').outside).toEqual(['6px']);
     expect(declared(brick, 'font-weight').outside).toEqual(['600']);
     expect(declared(brick, 'font-size')).toEqual({ outside: ['0.875rem'], desktop: ['1rem'] });
-    expect(declared(brick, 'padding-inline')).toEqual({ outside: ['12px'], desktop: ['16px'] });
+    expect(declared(brick, 'padding-inline')).toEqual({ outside: ['8px'], desktop: ['16px'] });
+    expect(declared(brick, 'padding-inline', 'min-width: 360px')).toEqual({ outside: ['8px'], desktop: ['12px'] });
   });
 
   it('indents even bricks 16 px, 24 px from 1024 px, and leaves odd ones flush', () => {

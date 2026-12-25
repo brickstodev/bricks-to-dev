@@ -1,5 +1,6 @@
 import { StackBrick, StackColumn } from '../interfaces/stack-column.interface';
-import { STACK_COLUMNS } from './stack.constants';
+import { StackIcon } from '../types/stack-icon.types';
+import { STACK_COLUMNS, STACK_ICON_PATHS } from './stack.constants';
 
 describe('STACK_COLUMNS', () => {
   it('has at least one column', () => {
@@ -18,5 +19,20 @@ describe('STACK_COLUMNS', () => {
     const types: string[] = STACK_COLUMNS.flatMap((column: StackColumn) => column.bricks.map((brick: StackBrick) => brick.type));
 
     expect(types.every((type: string) => ['solid', 'accent', 'hollow'].includes(type))).toBe(true);
+  });
+
+  it('uses only icons that have a path in STACK_ICON_PATHS', () => {
+    const icons: StackIcon[] = STACK_COLUMNS.flatMap((column: StackColumn) => column.bricks.flatMap((brick: StackBrick) => (brick.icon ? [brick.icon] : [])));
+
+    expect(icons.every((icon: StackIcon) => Object.hasOwn(STACK_ICON_PATHS, icon))).toBe(true);
+  });
+});
+
+describe('STACK_ICON_PATHS', () => {
+  it('points every slug to its SVG under /icons/tech/', () => {
+    const entries: [string, string][] = Object.entries(STACK_ICON_PATHS);
+
+    expect(entries.length).toBeGreaterThan(0);
+    expect(entries.every(([slug, path]: [string, string]) => path === `/icons/tech/${slug}.svg`)).toBe(true);
   });
 });
