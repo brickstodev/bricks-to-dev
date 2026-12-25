@@ -9,7 +9,7 @@ import { StackComponent } from './stack.component';
  * @param count The number of columns to build.
  */
 function createColumns(count: number): StackColumn[] {
-  return Array.from({ length: count }, (_: unknown, index: number): StackColumn => ({ name: `column ${index + 1}`, bricks: [{ text: `brick ${index + 1}`, type: 'solid' }] }));
+  return Array.from({ length: count }, (_: unknown, index: number): StackColumn => ({ name: `column ${index + 1}`, bricks: [{ text: `brick ${index + 1}`, type: 'first-tone' }] }));
 }
 
 /**
@@ -70,7 +70,7 @@ describe('StackComponent', () => {
     const visible: StackColumn[] = getVisibleStackColumns(STACK_COLUMNS);
 
     expect(element.querySelectorAll('app-stack-column').length).toBe(visible.length);
-    expect(columnNames(element)).toEqual(visible.map((column: StackColumn) => column.name));
+    expect(columnNames(element)).toEqual(visible.map((column: StackColumn) => column.name || null));
   });
 
   it('has no h1, scripts or iframes', () => {
@@ -96,6 +96,20 @@ describe('StackComponent', () => {
 
     expect(otherElement.querySelectorAll('app-stack-column').length).toBe(count);
     expect(columnNames(otherElement)).toEqual(columns.map((column: StackColumn) => column.name));
+  });
+
+  it('renders two unnamed columns, both without aria-label', async () => {
+    const columns: StackColumn[] = [
+      { name: '', bricks: [{ text: 'brick 1', type: 'first-tone' }] },
+      { name: '', bricks: [{ text: 'brick 2', type: 'second-tone' }] },
+    ];
+    const otherFixture: ComponentFixture<StackComponent> = TestBed.createComponent(StackComponent);
+    Object.assign(otherFixture.componentInstance, { columns });
+    await otherFixture.whenStable();
+    const otherElement: HTMLElement = otherFixture.nativeElement;
+
+    expect(otherElement.querySelectorAll('app-stack-column').length).toBe(2);
+    expect(columnNames(otherElement)).toEqual([null, null]);
   });
 
   describe('styles', () => {

@@ -7,21 +7,21 @@ describe('getVisibleStackColumns', () => {
       {
         name: 'front',
         bricks: [
-          { text: '', type: 'solid' },
-          { text: 'TypeScript', type: 'solid' },
-          { text: '   ', type: 'accent' },
-          { text: '\t\n', type: 'hollow' },
+          { text: '', type: 'first-tone' },
+          { text: 'TypeScript', type: 'first-tone' },
+          { text: '   ', type: 'second-tone' },
+          { text: '\t\n', type: 'third-tone' },
         ],
       },
     ];
 
-    expect(getVisibleStackColumns(columns)).toEqual([{ name: 'front', bricks: [{ text: 'TypeScript', type: 'solid' }] }]);
+    expect(getVisibleStackColumns(columns)).toEqual([{ name: 'front', bricks: [{ text: 'TypeScript', type: 'first-tone' }] }]);
   });
 
   it('drops a column left without bricks, name included', () => {
     const columns: StackColumn[] = [
-      { name: 'front', bricks: [{ text: 'TypeScript', type: 'solid' }] },
-      { name: 'back', bricks: [{ text: ' ', type: 'hollow' }] },
+      { name: 'front', bricks: [{ text: 'TypeScript', type: 'first-tone' }] },
+      { name: 'back', bricks: [{ text: ' ', type: 'third-tone' }] },
       { name: 'móvil', bricks: [] },
     ];
 
@@ -35,23 +35,23 @@ describe('getVisibleStackColumns', () => {
       {
         name: 'b',
         bricks: [
-          { text: 'Second', type: 'solid' },
-          { text: '', type: 'solid' },
-          { text: 'First', type: 'hollow' },
+          { text: 'Second', type: 'first-tone' },
+          { text: '', type: 'first-tone' },
+          { text: 'First', type: 'third-tone' },
         ],
       },
-      { name: 'a', bricks: [{ text: 'Only', type: 'accent' }] },
+      { name: 'a', bricks: [{ text: 'Only', type: 'second-tone' }] },
     ];
 
     expect(getVisibleStackColumns(columns)).toEqual([
       {
         name: 'b',
         bricks: [
-          { text: 'Second', type: 'solid' },
-          { text: 'First', type: 'hollow' },
+          { text: 'Second', type: 'first-tone' },
+          { text: 'First', type: 'third-tone' },
         ],
       },
-      { name: 'a', bricks: [{ text: 'Only', type: 'accent' }] },
+      { name: 'a', bricks: [{ text: 'Only', type: 'second-tone' }] },
     ]);
   });
 
@@ -60,11 +60,11 @@ describe('getVisibleStackColumns', () => {
       {
         name: 'front',
         bricks: [
-          { text: 'TypeScript', type: 'solid' },
-          { text: ' ', type: 'hollow' },
+          { text: 'TypeScript', type: 'first-tone' },
+          { text: ' ', type: 'third-tone' },
         ],
       },
-      { name: 'back', bricks: [{ text: '', type: 'hollow' }] },
+      { name: 'back', bricks: [{ text: '', type: 'third-tone' }] },
     ];
     const snapshot: StackColumn[] = structuredClone(columns);
 
@@ -78,22 +78,49 @@ describe('getVisibleStackColumns', () => {
       {
         name: 'front',
         bricks: [
-          { text: ' ', type: 'solid', icon: 'html5' },
-          { text: 'TypeScript', type: 'solid', icon: 'typescript' },
-          { text: '[Runtime]', type: 'hollow' },
+          { text: ' ', type: 'first-tone', icon: 'html5' },
+          { text: 'TypeScript', type: 'first-tone', icon: 'typescript' },
+          { text: '[Runtime]', type: 'third-tone' },
         ],
       },
-      { name: 'back', bricks: [{ text: '', type: 'solid', icon: 'angular' }] },
+      { name: 'back', bricks: [{ text: '', type: 'first-tone', icon: 'angular' }] },
     ];
 
     expect(getVisibleStackColumns(columns)).toEqual([
       {
         name: 'front',
         bricks: [
-          { text: 'TypeScript', type: 'solid', icon: 'typescript' },
-          { text: '[Runtime]', type: 'hollow' },
+          { text: 'TypeScript', type: 'first-tone', icon: 'typescript' },
+          { text: '[Runtime]', type: 'third-tone' },
         ],
       },
     ]);
+  });
+
+  it('returns an empty name when the name is only spaces or tabs', () => {
+    const columns: StackColumn[] = [
+      { name: '   ', bricks: [{ text: 'TypeScript', type: 'first-tone' }] },
+      { name: '\t \t', bricks: [{ text: 'Node', type: 'second-tone' }] },
+    ];
+
+    expect(getVisibleStackColumns(columns).map((column: StackColumn) => column.name)).toEqual(['', '']);
+  });
+
+  it('trims the spaces around a name', () => {
+    const columns: StackColumn[] = [{ name: '  front\t', bricks: [{ text: 'TypeScript', type: 'first-tone' }] }];
+
+    expect(getVisibleStackColumns(columns)[0].name).toBe('front');
+  });
+
+  it('does not modify the names of its input', () => {
+    const columns: StackColumn[] = [
+      { name: '  front ', bricks: [{ text: 'TypeScript', type: 'first-tone' }] },
+      { name: '\t', bricks: [{ text: 'Node', type: 'second-tone' }] },
+    ];
+    const snapshot: StackColumn[] = structuredClone(columns);
+
+    getVisibleStackColumns(columns);
+
+    expect(columns).toEqual(snapshot);
   });
 });

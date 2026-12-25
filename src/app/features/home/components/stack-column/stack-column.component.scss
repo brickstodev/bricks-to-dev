@@ -13,6 +13,7 @@
   color: var(--color-text-muted);
   font-family: var(--font-mono), monospace;
   font-size: 0.75rem;
+  min-height: 1lh;
   line-height: 1.8;
   overflow-wrap: anywhere;
 
@@ -79,23 +80,34 @@ ul {
       }
     }
 
-    &.solid {
-      border-color: var(--color-bg-inverse);
-      background: var(--color-bg-inverse);
+    &.first-tone {
+      border-color: var(--brick-border-001);
+      background: var(--brick-001);
       color: var(--color-text-on-inverse);
     }
 
-    &.accent {
-      border-color: var(--color-action-accent-bg);
-      background: var(--color-action-accent-bg);
+    &.second-tone {
+      border-color: var(--brick-border-002);
+      background: var(--brick-002);
       color: var(--color-text-on-inverse);
     }
 
-    &.hollow {
-      border-style: dashed;
-      border-color: var(--color-border-emphasis);
-      background: var(--color-bg-page);
-      color: var(--color-text-muted);
+    &.third-tone {
+      border-color: var(--brick-border-003);
+      background: var(--brick-003);
+      color: var(--color-text-on-inverse);
+    }
+
+    &.fourth-tone {
+      border-color: var(--brick-border-004);
+      background: var(--brick-004);
+      color: var(--color-text-on-inverse);
+    }
+
+    &.fifth-tone {
+      border-color: var(--brick-border-005);
+      background: var(--brick-005);
+      color: var(--color-text-on-inverse);
     }
   }
 }

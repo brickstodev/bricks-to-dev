@@ -5,7 +5,7 @@ import { StackIcon } from '../types/stack-icon.types';
  */
 export interface StackBrick {
   readonly text: string;
-  readonly type: 'solid' | 'accent' | 'hollow';
+  readonly type: 'first-tone' | 'second-tone' | 'third-tone' | 'fourth-tone' | 'fifth-tone';
   readonly icon?: StackIcon;
 }
 

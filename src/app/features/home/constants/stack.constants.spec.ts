@@ -7,18 +7,18 @@ describe('STACK_COLUMNS', () => {
     expect(STACK_COLUMNS.length).toBeGreaterThan(0);
   });
 
-  it('uses non-empty, unique column names without a slash', () => {
+  it('uses column names without a slash, unique once trimmed when not empty', () => {
     const names: string[] = STACK_COLUMNS.map((column: StackColumn) => column.name);
+    const filled: string[] = names.map((name: string) => name.trim()).filter((name: string) => name !== '');
 
-    expect(names.every((name: string) => name.trim() !== '')).toBe(true);
     expect(names.some((name: string) => name.includes('/'))).toBe(false);
-    expect(new Set(names).size).toBe(names.length);
+    expect(new Set(filled).size).toBe(filled.length);
   });
 
-  it('gives every brick a solid, accent or hollow type', () => {
+  it('gives every brick one of the five tone types', () => {
     const types: string[] = STACK_COLUMNS.flatMap((column: StackColumn) => column.bricks.map((brick: StackBrick) => brick.type));
 
-    expect(types.every((type: string) => ['solid', 'accent', 'hollow'].includes(type))).toBe(true);
+    expect(types.every((type: string) => ['first-tone', 'second-tone', 'third-tone', 'fourth-tone', 'fifth-tone'].includes(type))).toBe(true);
   });
 
   it('uses only icons that have a path in STACK_ICON_PATHS', () => {

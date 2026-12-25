@@ -3,7 +3,7 @@
   <h2 id="stack-title">Los ladrillos con los que construyo</h2>
 
   <div class="wall">
-    @for (column of columns; track column.name) {
+    @for (column of columns; track $index) {
       <app-stack-column [bricks]="column.bricks" [name]="column.name" />
     }
   </div>

@@ -1,10 +1,10 @@
-<p class="name" aria-hidden="true">{{ name() }}/</p>
+<p aria-hidden="true" class="name">{{ name() ? name() + '/' : '' }}</p>
 
-<ul role="list" [attr.aria-label]="name()">
+<ul [attr.aria-label]="name() || null" role="list">
   @for (brick of bricks(); track $index) {
     <li [class]="brick.type">
       @if (brick.icon) {
-        <img [src]="STACK_ICON_PATHS[brick.icon]" alt="" aria-hidden="true" width="16" height="16" />
+        <img [src]="STACK_ICON_PATHS[brick.icon]" alt="" aria-hidden="true" height="16" width="16" />
       }
       {{ brick.text }}
     </li>
