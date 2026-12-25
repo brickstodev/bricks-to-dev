@@ -55,6 +55,14 @@ ul {
       }
     }
 
+    &:nth-child(odd) {
+      margin-right: 16px;
+
+      @media (min-width: 1024px) {
+        margin-right: 24px;
+      }
+    }
+
     &.solid {
       border-color: var(--color-bg-inverse);
       background: var(--color-bg-inverse);

@@ -138,6 +138,13 @@ describe('StackColumnComponent', () => {
     expect(declared(odd, 'margin-left')).toEqual({ outside: [], desktop: [] });
   });
 
+  it('pulls odd bricks in 16 px from the right, 24 px from 1024 px, and leaves even ones flush', () => {
+    const [odd, even]: Element[] = Array.from(element.querySelectorAll('li'));
+
+    expect(declared(odd, 'margin-right')).toEqual({ outside: ['16px'], desktop: ['24px'] });
+    expect(declared(even, 'margin-right')).toEqual({ outside: [], desktop: [] });
+  });
+
   it('draws the hollow brick with a dashed emphasis border', () => {
     const hollow: Element = element.querySelector('li.hollow') as Element;
 

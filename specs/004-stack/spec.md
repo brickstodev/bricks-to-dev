@@ -31,7 +31,7 @@ El Stack es la sección «01 · Stack» de la portada y va justo debajo de las C
 - EL SISTEMA muestra arriba una etiqueta monoespaciada «01 · Stack», en mayúsculas solo visualmente, y debajo el titular «Los ladrillos con los que construyo» como encabezado de nivel 2 que da nombre a la sección.
 - EL SISTEMA muestra las columnas y los ladrillos definidos en los datos, en su orden, cada ladrillo con su texto y su tipo; cada columna crece hacia abajo con los ladrillos que tenga.
 - EL SISTEMA exige en los datos al menos una columna, nombres de columna no vacíos, sin barra y sin repetir, y un tipo sólido, acento o hueco en cada ladrillo.
-- EL SISTEMA alterna siempre los ladrillos en todas las columnas y anchos: los impares ocupan todo el ancho de la columna y los pares se meten hacia dentro desde la izquierda 24 px desde 1024 px y 16 px por debajo, pierden ese ancho y mantienen su borde derecho alineado con el de la columna.
+- EL SISTEMA alterna siempre los ladrillos en zigzag en todas las columnas y anchos: los impares se meten hacia dentro desde la derecha y los pares desde la izquierda, 24 px desde 1024 px y 16 px por debajo, de modo que todos miden lo mismo: el ancho de la columna menos ese desplazamiento.
 - EL SISTEMA muestra cada ladrillo con un alto mínimo de 40 px, el texto centrado en vertical y 16 px de relleno lateral desde 1024 px y 12 px por debajo, con el fondo, el borde, el radio y la tipografía de Figma en cada tema; el hueco lleva su texto entre corchetes y un borde discontinuo con un color de borde reforzado propio de cada tema.
 - EL SISTEMA expone cada columna al lector de pantalla como una lista con el nombre de la columna sin la barra (por ejemplo «front»; la barra solo se ve) y un elemento por ladrillo, que se lee con su texto tal cual, corchetes incluidos; el acento y el desplazamiento no se anuncian.
 - EL SISTEMA muestra los ladrillos solo como texto: sin enlaces, efectos al pasar el ratón ni paradas de foco.
@@ -39,7 +39,7 @@ El Stack es la sección «01 · Stack» de la portada y va justo debajo de las C
 ## Requisitos no funcionales
 
 - WCAG 2.2 AA: el texto de los tres tipos de ladrillo, la etiqueta y los nombres de columna cumplen el contraste AA en ambos temas; los bordes y rellenos son decorativos y no se les exige 3:1.
-- Coincidencia con Figma ±2 px en ambos temas a 390 px y a 1440 px, también en estas medidas (desde 1024 px / por debajo): etiqueta a titular 10/8; encabezado a muro 40/28; nombre de columna a primer ladrillo y entre ladrillos 10/8; titular 44/30 px; etiqueta y nombres de columna en monoespaciada 13/12 px; texto del ladrillo 16/14 px con peso 600; radio 6 px; discontinuo con trazo de 4 px y hueco de 4 px.
+- Coincidencia con Figma ±2 px en ambos temas a 390 px y a 1440 px, salvo la alternancia en zigzag, que se aparta de Figma a propósito; también en estas medidas (desde 1024 px / por debajo): etiqueta a titular 10/8; encabezado a muro 40/28; nombre de columna a primer ladrillo y entre ladrillos 10/8; titular 44/30 px; etiqueta y nombres de columna en monoespaciada 13/12 px; texto del ladrillo 16/14 px con peso 600; radio 6 px; discontinuo con trazo de 4 px y hueco de 4 px.
 - Entre 320 y 1439 px, y con zoom al 200 % sobre una ventana de 640 px (320 px CSS), nada se corta ni hay desplazamiento horizontal; todo se ve antes de que cargue el JavaScript, sin saltos de diseño.
 - La sección no carga nada de terceros.
 
@@ -61,7 +61,7 @@ El Stack es la sección «01 · Stack» de la portada y va justo debajo de las C
 ## Criterios de finalización
 
 - La portada muestra, bajo las Cifras y sobre su banda, la etiqueta, el titular y las columnas de los datos con sus ladrillos, en su orden y con su tipo.
-- En ambos temas, con el contenido inicial, la sección coincide con Figma ±2 px a 390 px (dos columnas) y a 1440 px (cuatro columnas), con los ladrillos alternados.
+- En ambos temas, con el contenido inicial, la sección coincide con Figma ±2 px a 390 px (dos columnas) y a 1440 px (cuatro columnas), salvo los ladrillos, que alternan en zigzag y miden todos lo mismo.
 - Cambiar los datos (añadir un ladrillo, una columna o cambiar un tipo) cambia la sección sin tocar el diseño, y los ladrillos siguen alternando.
 - Entre 320 y 1439 px, y con zoom al 200 % sobre 640 px, nada se corta ni hay desplazamiento horizontal.
 - En el árbol de accesibilidad de Chrome hay una sección con el titular como nombre y una lista con nombre por columna; AXE o Lighthouse no dan violaciones en ningún tema y la sección no añade paradas de foco; VoiceOver lo prueba el usuario.
