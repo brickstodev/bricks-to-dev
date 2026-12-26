@@ -1,5 +1,5 @@
 /**
- * Slug of a stack brick icon: the Simple Icons slug, which is also the SVG file name under /icons/tech/.
+ * Slug of a stack brick icon: the Simple Icons slug (or an own monogram), which is also the SVG file name under /icons/tech/.
  */
 export type StackIcon =
   | 'html5'
@@ -19,4 +19,24 @@ export type StackIcon =
   | 'apple'
   | 'linux'
   | 'windows'
-  | 'proxmox';
+  | 'proxmox'
+  | 'figma'
+  | 'webstorm'
+  | 'googlechrome'
+  | 'claudecode'
+  | 'googlegemini'
+  | 'postman'
+  | 'docker'
+  | 'dbeaver'
+  | 'androidstudio'
+  | 'xcode'
+  | 'virtualbox'
+  | 'debian'
+  | 'ubuntu'
+  | 'pfsense'
+  | 'kerio'
+  | 'zimbra'
+  | 'ocsinventory'
+  | 'zabbix'
+  | 'openfire'
+  | 'samba';

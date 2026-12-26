@@ -1,0 +1,6 @@
+<svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+  <rect fill="#952C8E" height="500" rx="70" width="500" />
+  <path
+    d="M250 112 L96 268 Q88 280 104 284 H178 Q192 284 192 298 V368 Q192 384 208 384 H292 Q308 384 308 368 V298 Q308 284 322 284 H396 Q412 280 404 268 Z"
+    fill="none" stroke="#EDECED" stroke-linejoin="round" stroke-width="18" />
+</svg>

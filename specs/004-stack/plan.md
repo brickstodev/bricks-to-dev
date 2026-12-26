@@ -11,7 +11,7 @@ Status: approved
 - `src/app/features/home/components/stack-column/`: `StackColumnComponent` (`app-stack-column`), la columna: pinta el nombre con la barra, o nada si está vacío, y la lista de ladrillos que recibe, con su icono si lo llevan. No filtra ni normaliza.
 - `src/app/features/home/components/stack/`: `StackComponent` (`app-stack`), la sección: banda, etiqueta, titular y el muro con una `app-stack-column` por columna visible.
 - `src/app/features/home/home.component.*`: `<app-stack />` justo después de `<app-stats />`, con su test.
-- `src/styles/_themes.scss`: `--brick-001` … `--brick-005` (fondos) y `--brick-border-001` … `--brick-border-005` (bordes) en `:root`, valores fijos sin tema.
+- `src/styles/_themes.scss`: `--brick-001` … `--brick-005` (fondos), `--brick-border-001` … `--brick-border-005` (bordes) y `--brick-dark-icon-filter`, con su valor claro en `:root, [data-theme='light']` y el oscuro en `@mixin dark-theme`. Claro: fondos `#eef3fc`, `#e3ecfb`, `#d6e3fa`, `#c7d8f8`, `#b6ccf5`; bordes `#d3def3`, `#c3d3f0`, `#b0c5ec`, `#9cb6e7`, `#86a5e0`; filtro `brightness(0)`. Oscuro: fondos `#111e36`, `#152544`, `#1a3059`, `#1f3b6e`, `#234785`; bordes `#1b2f54`, `#223b6b`, `#294a87`, `#3159a3`, `#3869bd`; filtro `none`.
 - `public/icons/tech/`: los dieciocho SVG, uno por slug y con su nombre.
 
 Iconos:
@@ -53,14 +53,16 @@ Iconos por ladrillo en los datos: en «front» HTML `html5`, «CSS - SCSS» `sas
 - Sección: `<section aria-labelledby="stack-title">` con `<p class="eyebrow">01 · Stack</p>`, `<h2 id="stack-title">` y `<div class="wall">` con las columnas.
 - Columna: `<p aria-hidden="true" class="name">{{ name() ? name() + '/' : '' }}</p>` y `<ul [attr.aria-label]="name() || null" role="list">`. Con nombre, la lista se anuncia con él sin la barra y el nombre visible no se lee dos veces; sin nombre, el párrafo queda vacío y la lista sin nombre accesible. Como el nombre llega recortado, un nombre de solo espacios se comporta igual que uno vacío.
 - Ladrillo: `<li [class]="brick.type">` con, si lo lleva, `<img [src]="STACK_ICON_PATHS[brick.icon]" alt="" aria-hidden="true" height="16" width="16" />` delante del texto, sin `<span>`. Se lee solo con su texto; el tono, el desplazamiento y el icono no se anuncian. Nada enfocable, ni enlaces ni `:hover`.
-- Estilos de la columna: `.name` en `--font-mono` 0.75rem/0.8125rem, `line-height: 1.8`, `min-height: 1lh`, `overflow-wrap: anywhere` y `--color-text-muted`. `li` con `min-height: 40px`, `padding-inline` 8/12/16 px (base, desde 360 y desde 1024 px), `border: 1px solid`, radio 6 px, texto 0.875rem/1rem con peso 600 e interlineado 1.2, `gap: 8px`, `align-items: center` y zigzag con `margin-right` en impares y `margin-left` en pares, 16/24 px. Cada tono, `.first-tone` … `.fifth-tone`, pone `background: var(--brick-00N)`, `border-color: var(--brick-border-00N)` y `color: var(--color-text-on-inverse)`, blanco en los dos temas. `img` de 14 px y 16 px desde 1024 px con `flex-shrink: 0`.
+- Estilos de la columna: `.name` en `--font-mono` 0.75rem/0.8125rem, `line-height: 1.8`, `min-height: 1lh`, `overflow-wrap: anywhere` y `--color-text-muted`. `li` con `min-height: 40px`, `padding-inline` 8/12/16 px (base, desde 360 y desde 1024 px), `border: 1px solid`, radio 6 px, texto 0.875rem/1rem con peso 600 e interlineado 1.2, `gap: 8px`, `align-items: center` y zigzag con `margin-right` en impares y `margin-left` en pares, 16/24 px. Cada tono, `.first-tone` … `.fifth-tone`, pone `background: var(--brick-00N)`, `border-color: var(--brick-border-00N)` y `color: var(--color-text-primary)`, navy-900 en claro y `#eef2f8` en oscuro. `img` de 14 px y 16 px desde 1024 px con `flex-shrink: 0`; `img[src$='/apple.svg']` e `img[src$='/linux.svg']` con `filter: var(--brick-dark-icon-filter)`, que vuelve negros la manzana blanca y Tux en el tema claro.
 - Estilos de la sección y del muro: banda con `--color-bg-surface` y `border-block` de 1 px, relleno 56/88 px, dos columnas por debajo de 1024 px y la regla `auto-fit` con 24 px desde 1024 px.
 
 ## Decisiones
 
 - Trim en `getVisibleStackColumns`, frente a un `computed` con el nombre recortado en `StackColumnComponent` o una función aparte que la plantilla llame: la utilidad ya recorre las columnas y prepara lo visible, así que basta con recortar en el mismo `map`. El `computed` metería lógica en el componente, que la regla de estructura saca a los `*.utils.ts`. Consecuencia aceptada: un nombre con espacios pasado a mano a `app-stack-column` no se recorta; hoy solo la usa la sección.
 - `track $index` en las columnas, frente a `track column.name`: con tres columnas sin nombre las claves se repiten y Angular avisa en consola de claves duplicadas. Las columnas son fijas y no se reordenan, así que el índice basta.
-- Tonos como `--brick-00N` fijos en `:root`, frente a tokens semánticos `--color-brick-*` repetidos en `@mixin dark-theme`: los tonos son iguales en los dos temas, así que un token por tema repetiría el mismo valor sin aportar nada, y el bloque `:root` ya guarda la paleta primitiva (`--slate-*`, `--navy-*`, `--coral-*`).
+- Tonos `--brick-00N` con un valor por tema en el bloque claro y en `@mixin dark-theme`, frente a dejarlos fijos en la paleta primitiva de `:root`: los ladrillos oscuros pesan demasiado sobre la página clara, y con el mismo nombre de token en los dos temas el componente no cambia.
+- Texto con `--color-text-primary`, frente a un token propio de los ladrillos: ese token ya da el contraste AA sobre los fondos de cada tema y sigue al resto de textos del sitio.
+- Manzana y Linux en negro con `filter` y un token por tema sobre `img[src$='/apple.svg']` e `img[src$='/linux.svg']`, frente a un segundo SVG negro o una máscara con `currentColor`: no añade archivos ni cambia los datos ni la plantilla, y en oscuro el filtro vale `none`.
 - Slug `apple` para iOS, frente a `ios`: es el slug de Simple Icons y el archivo se llama como su slug, igual que `html5` para HTML o `postgresql` para SQL; el test de rutas exige que coincidan.
 - Windows como dibujo propio de cuatro cuadrados, frente a otra fuente de iconos o una dependencia: no está en Simple Icons, y un camino de cuatro rectángulos no necesita nada más.
 - `nestjs.svg`, `linux.svg` y `postgresql.svg` se quedan con su peso, frente a recortar decimales del camino: el recorte arriesga la forma y los tres juntos suman menos de 17 kB servidos como assets estáticos.
@@ -68,7 +70,9 @@ Iconos por ladrillo en los datos: en «front» HTML `html5`, «CSS - SCSS» `sas
 
 ## Riesgos
 
-- Contraste de los iconos: PostgreSQL, Windows, RxJS y el violeta de Angular apenas se ven sobre los tonos más claros. Aceptado como decorativo por el usuario.
+- Contraste del texto: de 15,4:1 a 10,6:1 en claro y de 14,8:1 a 8,1:1 en oscuro, del primer al quinto tono; todo por encima de AA.
+- Contraste de los iconos: en oscuro, PostgreSQL, Windows, RxJS y el violeta de Angular apenas se ven sobre los tonos más claros; en claro, JavaScript (1,2:1), Android (1,6:1) y Tailwind (2,0:1). Aceptado como decorativo por el usuario: mantienen su color de marca.
+- El filtro depende de que los archivos se sigan llamando `apple.svg` y `linux.svg`: si cambia un slug, hay que cambiar el selector.
 - Windows es un dibujo propio que imita una marca: no es el archivo oficial de Microsoft y puede diferir algo de él a 16 px.
 - Hay tres columnas sin nombre con el mismo contenido (Figma y [Despliegue]): se ven repetidas hasta que el autor las rellene.
 - «administración de sistemas/» ocupa dos líneas por debajo de 1024 px y desalinea su fila: aceptado.
@@ -77,17 +81,17 @@ Iconos por ladrillo en los datos: en «front» HTML `html5`, «CSS - SCSS» `sas
 
 ## Tests con Vitest y TestBed
 
-Los tests no fijan valores de los datos reales: miran su forma o derivan lo esperado de ellos.
+Los tests no fijan valores de los datos reales: miran su forma o derivan lo esperado de ellos. En total, 152 tests en el proyecto.
 
 - `STACK_COLUMNS`: al menos una columna, nombres sin barra y sin repetir comparados recortados y descartando los vacíos, cada ladrillo con uno de los cinco tonos y cada icono con su ruta en `STACK_ICON_PATHS`; `STACK_ICON_PATHS` con `/icons/tech/<slug>.svg` en cada entrada.
 - `getVisibleStackColumns`: quita los ladrillos vacíos o de solo espacios, aunque lleven icono, y las columnas sin ladrillos; conserva el orden y el icono; devuelve vacío un nombre de solo espacios o tabuladores y recortado uno con espacios alrededor; no modifica la entrada.
-- `StackColumnComponent`: nombre con barra en un elemento `aria-hidden`; lista `role="list"` con `aria-label` sin barra; con nombre vacío, párrafo vacío y lista sin `aria-label`; un `<li>` por ladrillo con su texto y la clase de su tono; icono como primer hijo con `alt=""`, `aria-hidden`, 16 × 16 y `src` de `STACK_ICON_PATHS`; un test por tono con su `var(--brick-00N)`, su `var(--brick-border-00N)` y el texto blanco; medidas, relleno, zigzag e icono con `declared`; sin `:hover` ni elementos enfocables.
+- `StackColumnComponent`: nombre con barra en un elemento `aria-hidden`; lista `role="list"` con `aria-label` sin barra; con nombre vacío, párrafo vacío y lista sin `aria-label`; un `<li>` por ladrillo con su texto y la clase de su tono; icono como primer hijo con `alt=""`, `aria-hidden`, 16 × 16 y `src` de `STACK_ICON_PATHS`; un test por tono con su `var(--brick-00N)`, su `var(--brick-border-00N)` y `var(--color-text-primary)`; solo los iconos `apple.svg` y `linux.svg` con `filter: var(--brick-dark-icon-filter)`; medidas, relleno, zigzag e icono con `declared`; sin `:hover` ni elementos enfocables.
 - `StackComponent`: sección con el titular, etiqueta, una columna por columna visible con su `aria-label` o sin él, dos columnas sin nombre pintadas las dos y sin `aria-label`, un `<img>` por ladrillo visible con icono, 1, 2, 4, 5 y 9 columnas con `Object.assign`, y los estilos de la banda y del muro.
 - `HomeComponent`: `app-stack` justo después de `app-stats` y un solo `<h1>`.
 
 En el navegador, en `pnpm start` y `pnpm preview`, en los dos temas:
 
-- Los dieciocho iconos con su color (el degradado en Angular, la manzana blanca en iOS) y los cinco tonos con texto blanco.
+- Los dieciocho iconos con su color (el degradado en Angular; la manzana de iOS blanca en oscuro y negra en claro; Linux negro en claro) y los cinco tonos de cada tema con el texto principal del tema.
 - Las ocho columnas a 1440, 1024 y 390 px; las columnas sin nombre alineadas con las de nombre de su fila.
 - A 310, 320 y 359 px ninguna palabra de los datos se parte por dentro (se cuentan las líneas de `Range.getClientRects()` desde después del `<img>` y se comparan con las palabras) y no hay desplazamiento horizontal.
 - Cada `/icons/tech/<slug>.svg` responde 200, la consola no muestra 404 ni avisos de claves duplicadas y el HTML prerenderizado trae los `<img>`.

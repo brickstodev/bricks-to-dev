@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { STACK_ICON_PATHS } from '../../constants/stack.constants';
 import { StackBrick } from '../../interfaces/stack-column.interface';
+import { StackIcon } from '../../types/stack-icon.types';
 import { StackColumnComponent } from './stack-column.component';
 
 describe('StackColumnComponent', () => {
@@ -162,6 +163,18 @@ describe('StackColumnComponent', () => {
       expect(declared(image, 'width')).toEqual({ outside: ['14px'], inQuery: ['16px'] });
       expect(declared(image, 'height')).toEqual({ outside: ['14px'], inQuery: ['16px'] });
     });
+
+    it('lets the theme recolour only the white monochrome icons', async () => {
+      const recoloured: StackIcon[] = ['apple', 'linux', 'dbeaver', 'kerio', 'pfsense'];
+      await render(
+        'herramientas',
+        ([...recoloured, 'android'] as StackIcon[]).map((icon: StackIcon) => ({ text: icon, type: 'first-tone', icon })),
+      );
+      const images: Element[] = Array.from(element.querySelectorAll('img'));
+
+      recoloured.forEach((_: StackIcon, index: number) => expect(declared(images[index], 'filter').outside).toEqual(['var(--brick-dark-icon-filter)']));
+      expect(declared(images[recoloured.length], 'filter').outside).toEqual([]);
+    });
   });
 
   it('has no links nor focusable elements', () => {
@@ -220,13 +233,13 @@ describe('StackColumnComponent', () => {
     ['third-tone', '003'],
     ['fourth-tone', '004'],
     ['fifth-tone', '005'],
-  ])('paints the %s brick with its own background and border tokens and white text', async (tone: string, step: string) => {
+  ])('paints the %s brick with its own background and border tokens and the primary text colour', async (tone: string, step: string) => {
     await render('front', [{ text: 'Tone', type: tone as StackBrick['type'] }]);
     const brick: Element = element.querySelector(`li.${tone}`) as Element;
 
     expect(declared(brick, 'background').outside).toContain(`var(--brick-${step})`);
     expect(declared(brick, 'border-color').outside).toContain(`var(--brick-border-${step})`);
-    expect(declared(brick, 'color').outside).toEqual(['var(--color-text-on-inverse)']);
+    expect(declared(brick, 'color').outside).toEqual(['var(--color-text-primary)']);
   });
 
   it('has no hover rules', () => {

@@ -62,6 +62,14 @@ ul {
         width: 16px;
         height: 16px;
       }
+
+      &[src$='/apple.svg'],
+      &[src$='/linux.svg'],
+      &[src$='/dbeaver.svg'],
+      &[src$='/kerio.svg'],
+      &[src$='/pfsense.svg'] {
+        filter: var(--brick-dark-icon-filter);
+      }
     }
 
     &:nth-child(even) {
@@ -83,31 +91,31 @@ ul {
     &.first-tone {
       border-color: var(--brick-border-001);
       background: var(--brick-001);
-      color: var(--color-text-on-inverse);
+      color: var(--color-text-primary);
     }
 
     &.second-tone {
       border-color: var(--brick-border-002);
       background: var(--brick-002);
-      color: var(--color-text-on-inverse);
+      color: var(--color-text-primary);
     }
 
     &.third-tone {
       border-color: var(--brick-border-003);
       background: var(--brick-003);
-      color: var(--color-text-on-inverse);
+      color: var(--color-text-primary);
     }
 
     &.fourth-tone {
       border-color: var(--brick-border-004);
       background: var(--brick-004);
-      color: var(--color-text-on-inverse);
+      color: var(--color-text-primary);
     }
 
     &.fifth-tone {
       border-color: var(--brick-border-005);
       background: var(--brick-005);
-      color: var(--color-text-on-inverse);
+      color: var(--color-text-primary);
     }
   }
 }
