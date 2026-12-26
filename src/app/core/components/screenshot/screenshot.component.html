@@ -1,0 +1,9 @@
+<div class="screenshot">
+  @if (text()) {
+    <span aria-hidden="true">{{ text() }}</span>
+  }
+
+  @if (showImage()) {
+    <img #image (error)="failed.set(true)" [alt]="text()" [height]="height()" [src]="src()" [width]="width()" decoding="async" loading="lazy" />
+  }
+</div>

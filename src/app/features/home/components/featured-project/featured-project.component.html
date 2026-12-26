@@ -1,0 +1,27 @@
+<article>
+  <app-screenshot [height]="436" [src]="project().image" [text]="project().imageText ?? ''" [width]="527" />
+
+  <div class="content">
+    <ul class="tags" role="list">
+      <li class="soft">Destacado</li>
+
+      @for (tag of project().tags; track $index) {
+        <li class="outline">{{ tag }}</li>
+      }
+    </ul>
+
+    <h3>{{ project().name }}</h3>
+
+    @if (project().description) {
+      <p>{{ project().description }}</p>
+    }
+
+    @if (project().points?.length) {
+      <ul class="points" role="list">
+        @for (point of project().points; track $index) {
+          <li>{{ point }}</li>
+        }
+      </ul>
+    }
+  </div>
+</article>

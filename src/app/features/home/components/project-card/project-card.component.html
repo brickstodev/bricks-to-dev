@@ -1,0 +1,15 @@
+<article>
+  <app-screenshot [height]="324" [src]="project().image" [text]="project().imageText ?? ''" [width]="556" />
+
+  <div class="content">
+    @if (project().meta) {
+      <p class="meta">{{ project().meta }}</p>
+    }
+
+    <h3>{{ project().name }}</h3>
+
+    @if (project().description) {
+      <p class="description">{{ project().description }}</p>
+    }
+  </div>
+</article>

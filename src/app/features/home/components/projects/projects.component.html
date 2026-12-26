@@ -1,0 +1,32 @@
+@if (section; as section) {
+  <section aria-labelledby="projects-title" id="proyectos">
+    <div class="heading">
+      <div>
+        <p class="eyebrow">02 · Proyectos</p>
+        <h2 id="projects-title">Obras terminadas</h2>
+      </div>
+
+      @if (section.allProjectsUrl) {
+        <a class="all top" [href]="section.allProjectsUrl">Ver todos los proyectos <span aria-hidden="true">→</span></a>
+      }
+    </div>
+
+    @if (section.featured) {
+      <app-featured-project [project]="section.featured" />
+    }
+
+    @if (section.others.length) {
+      <ul class="cards" role="list">
+        @for (project of section.others; track $index) {
+          <li>
+            <app-project-card [project]="project" />
+          </li>
+        }
+      </ul>
+    }
+
+    @if (section.allProjectsUrl) {
+      <a class="all bottom" [href]="section.allProjectsUrl">Ver todos los proyectos <span aria-hidden="true">→</span></a>
+    }
+  </section>
+}

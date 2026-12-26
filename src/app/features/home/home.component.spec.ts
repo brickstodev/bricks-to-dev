@@ -25,4 +25,9 @@ describe('HomeComponent', () => {
     expect(element.querySelector('app-stats')?.nextElementSibling?.tagName).toBe('APP-STACK');
     expect(element.querySelectorAll('h1').length).toBe(1);
   });
+
+  it('should render the projects right after the stack keeping a single h1', () => {
+    expect(element.querySelector('app-stack')?.nextElementSibling?.tagName).toBe('APP-PROJECTS');
+    expect(element.querySelectorAll('h1').length).toBe(1);
+  });
 });
