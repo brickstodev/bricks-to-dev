@@ -1,3 +1,5 @@
+@use '../../../../../styles/section-heading';
+
 :host {
   display: block;
 }
@@ -13,28 +15,11 @@ section {
   }
 
   .eyebrow {
-    color: var(--color-text-muted);
-    font-family: var(--font-mono), monospace;
-    font-size: 0.75rem;
-    line-height: 1.4;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-
-    @media (min-width: 1024px) {
-      font-size: var(--font-size-eyebrow);
-    }
+    @include section-heading.eyebrow;
   }
 
   h2 {
-    margin-top: 8px;
-    font-size: 1.875rem;
-    line-height: 1.12;
-
-    @media (min-width: 1024px) {
-      margin-top: 10px;
-      font-size: 2.75rem;
-      line-height: 1.1;
-    }
+    @include section-heading.title;
   }
 
   .wall {
