@@ -1,0 +1,13 @@
+<article>
+  <p class="category">{{ post().label }}</p>
+
+  <h3>
+    @if (post().url; as url) {
+      <a [href]="url">{{ post().title }}</a>
+    } @else {
+      {{ post().title }}
+    }
+  </h3>
+
+  <p class="meta">{{ post().meta }}</p>
+</article>

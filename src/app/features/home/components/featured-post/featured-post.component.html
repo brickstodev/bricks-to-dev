@@ -1,0 +1,19 @@
+<article>
+  <div class="text">
+    <p class="label">{{ post().label }}</p>
+
+    <h3>
+      @if (post().url; as url) {
+        <a [href]="url">{{ post().title }}</a>
+      } @else {
+        {{ post().title }}
+      }
+    </h3>
+
+    @if (post().summary) {
+      <p class="summary">{{ post().summary }}</p>
+    }
+  </div>
+
+  <p class="meta">{{ post().meta }}</p>
+</article>

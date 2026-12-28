@@ -1,0 +1,40 @@
+@if (section(); as section) {
+  <section aria-labelledby="blog-title" id="blog">
+    <div class="heading">
+      <div>
+        <p class="eyebrow">03 · Blog</p>
+        <h2 id="blog-title">Diario de obra</h2>
+      </div>
+
+      @if (section.allPostsUrl) {
+        <a class="all top" [href]="section.allPostsUrl">Ver todas las entradas <span aria-hidden="true">→</span></a>
+      }
+    </div>
+
+    <app-post-filters [options]="section.filters" (filterChange)="filter.set($event)" />
+
+    @if (section.featured) {
+      <app-featured-post [post]="section.featured" />
+    }
+
+    @if (section.cards.length) {
+      <ul class="cards" role="list">
+        @for (post of section.cards; track $index) {
+          <li>
+            <app-post-card [post]="post" />
+          </li>
+        }
+      </ul>
+    }
+
+    <p class="status" role="status">
+      @if (section.empty) {
+        Todavía no hay entradas de esta categoría.
+      }
+    </p>
+
+    @if (section.allPostsUrl) {
+      <a class="all bottom" [href]="section.allPostsUrl">Ver todas las entradas <span aria-hidden="true">→</span></a>
+    }
+  </section>
+}

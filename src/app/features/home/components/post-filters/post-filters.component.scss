@@ -1,0 +1,41 @@
+:host {
+  display: block;
+}
+
+div {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px;
+  margin: -4px;
+  scroll-padding-inline: 4px;
+
+  @media (min-width: 1024px) {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  button {
+    flex: none;
+    padding: 10px 14px;
+    border: 1px solid var(--color-border-default);
+    border-radius: 999px;
+    background-color: var(--color-bg-page);
+    color: var(--color-text-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+
+    @media (min-width: 1024px) {
+      padding: 10px 16px;
+    }
+
+    &[aria-pressed='true'] {
+      border-color: transparent;
+      background-color: var(--color-action-primary-bg);
+      color: var(--color-action-primary-fg);
+    }
+  }
+}

@@ -30,4 +30,9 @@ describe('HomeComponent', () => {
     expect(element.querySelector('app-stack')?.nextElementSibling?.tagName).toBe('APP-PROJECTS');
     expect(element.querySelectorAll('h1').length).toBe(1);
   });
+
+  it('should render the blog right after the projects keeping a single h1', () => {
+    expect(element.querySelector('app-projects')?.nextElementSibling?.tagName).toBe('APP-BLOG');
+    expect(element.querySelectorAll('h1').length).toBe(1);
+  });
 });
