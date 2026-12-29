@@ -40,4 +40,9 @@ describe('HomeComponent', () => {
     expect(element.querySelector('app-blog')?.nextElementSibling?.tagName).toBe('APP-ABOUT');
     expect(element.querySelectorAll('h1').length).toBe(1);
   });
+
+  it('should render the contact section right after the about section keeping a single h1', () => {
+    expect(element.querySelector('app-about')?.nextElementSibling?.tagName).toBe('APP-CONTACT');
+    expect(element.querySelectorAll('h1').length).toBe(1);
+  });
 });

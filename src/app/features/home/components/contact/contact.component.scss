@@ -1,0 +1,109 @@
+:host {
+  display: block;
+}
+
+section {
+  padding-inline: var(--page-gutter);
+  padding-bottom: 56px;
+
+  @media (min-width: 1024px) {
+    padding-bottom: 96px;
+  }
+
+  .block {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 28px 22px;
+    border: 1px solid var(--color-border-inverse);
+    border-radius: 18px;
+    background-color: var(--color-bg-inverse);
+
+    @media (min-width: 1024px) {
+      gap: 18px;
+      padding: 56px;
+      border-radius: 20px;
+    }
+  }
+
+  .prompt {
+    color: var(--color-code-prompt);
+    font-family: var(--font-mono), monospace;
+    font-size: 0.75rem;
+    line-height: 1.8;
+
+    @media (min-width: 1024px) {
+      font-size: 0.8125rem;
+    }
+  }
+
+  .flag {
+    white-space: nowrap;
+  }
+
+  h2 {
+    margin: 0;
+    color: var(--color-text-on-inverse);
+    font-size: 1.875rem;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+
+    @media (min-width: 1024px) {
+      font-size: 2.75rem;
+      line-height: 1.08;
+    }
+  }
+
+  .text {
+    max-width: 70ch;
+    color: var(--color-text-on-inverse-muted);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+
+    @media (min-width: 1024px) {
+      font-size: 1.0625rem;
+    }
+  }
+
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    @media (min-width: 1024px) {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+  }
+
+  .write {
+    display: inline-flex;
+    justify-content: center;
+    padding: 16px 24px;
+    border-radius: 10px;
+    background-color: var(--color-action-accent-bg);
+    color: var(--color-action-accent-fg);
+    text-decoration: none;
+
+    &:hover {
+      background-color: var(--color-action-accent-bg-hover);
+    }
+
+    @media (min-width: 1024px) {
+      flex: none;
+    }
+  }
+
+  .email {
+    color: var(--color-text-on-inverse);
+    font-family: var(--font-mono), monospace;
+    font-size: 0.875rem;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+
+    @media (min-width: 1024px) {
+      font-size: 0.9375rem;
+    }
+  }
+}

@@ -1,0 +1,14 @@
+<section aria-labelledby="contact-title" id="contacto">
+  <div class="block">
+    <p class="prompt">$ bricks build <span class="flag">--idea</span> tuya</p>
+    <h2 id="contact-title">{{ CONTACT.title }}</h2>
+    <p class="text">{{ CONTACT.text }}</p>
+
+    @if (email) {
+      <div class="actions">
+        <a aria-label="Escríbeme por correo" class="write text-label" href="mailto:{{ email }}">Escríbeme</a>
+        <p class="email">{{ email }}</p>
+      </div>
+    }
+  </div>
+</section>
