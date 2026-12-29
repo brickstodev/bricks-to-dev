@@ -4,6 +4,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Event, isActive, Router, RouterLink, Scroll } from '@angular/router';
 import { SuiThemeToggleComponent } from '@brickstodev/smooth-ui';
 import { filter, SubscriptionLike } from 'rxjs';
+import { NAV_LINKS } from '../../core/constants/nav-links.constants';
+import { NavLink } from '../../core/interfaces/nav-link.interface';
 import { SocialLinksComponent } from '../../core/components/social-links/social-links.component';
 import { isPlainClick } from './utils/link-click.utils';
 
@@ -25,12 +27,7 @@ export class HeaderComponent {
   private _scrollBeforeMenu: [number, number] | null = null;
   private _scrollToRestore: [number, number] | null = null;
   private readonly _isHome: Signal<boolean> = isActive('/', this._router, { paths: 'exact', queryParams: 'exact', fragment: 'ignored', matrixParams: 'ignored' });
-  protected readonly NAV_LINKS: readonly { label: string; path: string }[] = [
-    { label: 'Proyectos', path: '/projects' },
-    { label: 'Blog', path: '/blog' },
-    { label: 'Sobre mí', path: '/about-me' },
-    { label: 'Ahora', path: '/in-progress' },
-  ];
+  protected readonly NAV_LINKS: readonly NavLink[] = NAV_LINKS;
   readonly menuOpen: ModelSignal<boolean> = model<boolean>(false);
   protected readonly menuButtonLabel: Signal<string> = computed(() => (this.menuOpen() ? 'Cerrar menú' : 'Abrir menú'));
   protected readonly menuOpenAttr: Signal<'' | null> = computed(() => (this.menuOpen() ? '' : null));

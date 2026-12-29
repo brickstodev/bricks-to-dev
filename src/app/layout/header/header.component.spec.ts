@@ -4,6 +4,8 @@ import { ApplicationRef, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Event, NavigationSkipped, provideRouter, Router, withInMemoryScrolling } from '@angular/router';
 import { SUI_THEME, SuiThemeService } from '@brickstodev/smooth-ui';
+import { NAV_LINKS } from '../../core/constants/nav-links.constants';
+import { NavLink } from '../../core/interfaces/nav-link.interface';
 import { SOCIAL_LINKS } from '../../core/constants/social-links.constants';
 import { HeaderComponent } from './header.component';
 
@@ -68,12 +70,7 @@ describe('HeaderComponent', () => {
 
   it('should list the main navigation links', () => {
     const links = Array.from(element.querySelectorAll('nav[aria-label="Principal"] a'));
-    expect(links.map((link) => [link.textContent?.trim(), link.getAttribute('href')])).toEqual([
-      ['Proyectos', '/projects'],
-      ['Blog', '/blog'],
-      ['Sobre mí', '/about-me'],
-      ['Ahora', '/in-progress'],
-    ]);
+    expect(links.map((link: Element) => [link.textContent?.trim(), link.getAttribute('href')])).toEqual(NAV_LINKS.map((link: NavLink) => [link.label, link.path]));
   });
 
   it('should link "Hablemos" to the contact section of the home page', () => {
@@ -120,12 +117,7 @@ describe('HeaderComponent', () => {
     const opened = await openMenu();
 
     const links = Array.from(opened.querySelectorAll('nav[aria-label="Menú"] a'));
-    expect(links.map((link) => [link.textContent?.replace('→', '').trim(), link.getAttribute('href')])).toEqual([
-      ['Proyectos', '/projects'],
-      ['Blog', '/blog'],
-      ['Sobre mí', '/about-me'],
-      ['Ahora', '/in-progress'],
-    ]);
+    expect(links.map((link: Element) => [link.textContent?.replace('→', '').trim(), link.getAttribute('href')])).toEqual(NAV_LINKS.map((link: NavLink) => [link.label, link.path]));
     expect(opened.querySelector('button, [role="switch"], sui-theme-toggle, app-theme-toggle')).toBeNull();
     const talk = Array.from(opened.querySelectorAll('a')).find((link) => link.textContent?.trim() === 'Hablemos');
     expect(talk?.getAttribute('href')).toBe('/#contacto');
@@ -295,8 +287,8 @@ describe('HeaderComponent', () => {
     expect(Array.from(footer.children).map((child) => child.tagName.toLowerCase())).toEqual(['a', 'app-social-links']);
     expect(footer.firstElementChild?.classList.contains('menu-talk')).toBe(true);
     const links = Array.from(footer.querySelectorAll('app-social-links a'));
-    expect(links.map((link) => link.getAttribute('href'))).toEqual(SOCIAL_LINKS.map((link) => link.url));
-    expect(links.map((link) => link.textContent?.split('(')[0].trim())).toEqual(SOCIAL_LINKS.map((link) => link.label));
+    expect(links.map((link: Element) => link.getAttribute('href'))).toEqual(SOCIAL_LINKS.map((link) => link.url));
+    expect(links.map((link: Element) => link.textContent?.split('(')[0].trim())).toEqual(SOCIAL_LINKS.map((link) => link.label));
   });
 
   it('should close the menu with a single history back and focus the menu button on a plain social link click', async () => {

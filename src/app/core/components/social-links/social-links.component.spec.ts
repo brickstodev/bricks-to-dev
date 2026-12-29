@@ -48,4 +48,77 @@ describe('SocialLinksComponent', () => {
 
     expect(emitted).toEqual([click]);
   });
+
+  describe('custom properties', () => {
+    /**
+     * Collects the values of a property declared by the stylesheet rules matching an element, skipping pseudo-element rules and media queries.
+     *
+     * @param target The element whose matching rules are read.
+     * @param property The CSS property to read.
+     */
+    function declared(target: Element, property: string): string[] {
+      const result: string[] = [];
+      /**
+       * Walks the rules, recording the property of the matching ones.
+       *
+       * @param rules The rules to search.
+       */
+      const walk = (rules: CSSRuleList): void => {
+        for (const rule of Array.from(rules)) {
+          if (rule instanceof CSSStyleRule && !rule.selectorText.includes('::') && !rule.selectorText.includes(':') && target.matches(rule.selectorText)) {
+            const value: string = rule.style.getPropertyValue(property);
+            if (value !== '') result.push(value);
+          }
+        }
+      };
+      Array.from(document.styleSheets).forEach((sheet: CSSStyleSheet) => walk(sheet.cssRules));
+      return result;
+    }
+
+    /**
+     * Gives the computed line height of an element divided by its computed font size, since jsdom resolves both to pixels.
+     *
+     * @param target The element to measure.
+     */
+    function lineHeightRatio(target: Element): number {
+      const style: CSSStyleDeclaration = getComputedStyle(target);
+      return parseFloat(style.lineHeight) / parseFloat(style.fontSize);
+    }
+
+    it('keeps the current link color, font family and line height by default', () => {
+      expect(declared(links[0], 'color')).toEqual(['var(--social-links-color, var(--color-text-muted))']);
+      expect(declared(links[0], 'font-family')).toEqual(['var(--social-links-font-family, var(--font-mono), monospace)']);
+      expect(declared(links[0], 'line-height')).toEqual(['var(--social-links-line-height, 1.8)']);
+    });
+
+    it('keeps the current underline by default', () => {
+      expect(getComputedStyle(links[0]).textDecorationLine).toBe('underline');
+    });
+
+    it('takes the text decoration given from outside', () => {
+      element.style.setProperty('--social-links-text-decoration', 'none');
+
+      expect(getComputedStyle(links[0]).textDecorationLine).toBe('none');
+    });
+
+    it('keeps the current list direction by default', () => {
+      const list: Element = element.querySelector('ul')!;
+
+      expect(declared(list, 'flex-direction')).toEqual(['var(--social-links-direction, row)']);
+      expect(getComputedStyle(list).flexDirection).toBe('row');
+      expect(lineHeightRatio(links[0])).toBeCloseTo(1.8);
+    });
+
+    it('takes the values given from outside', () => {
+      element.style.setProperty('--social-links-color', 'rgb(1, 2, 3)');
+      element.style.setProperty('--social-links-font-family', 'serif');
+      element.style.setProperty('--social-links-line-height', '1.6');
+      element.style.setProperty('--social-links-direction', 'column');
+
+      expect(getComputedStyle(links[0]).color).toBe('rgb(1, 2, 3)');
+      expect(getComputedStyle(links[0]).fontFamily).toBe('serif');
+      expect(lineHeightRatio(links[0])).toBeCloseTo(1.6);
+      expect(getComputedStyle(element.querySelector('ul')!).flexDirection).toBe('column');
+    });
+  });
 });

@@ -2,16 +2,18 @@
 
 ul {
   display: flex;
+  flex-direction: var(--social-links-direction, row);
   flex-wrap: wrap;
   gap: var(--social-links-gap, 20px);
 
   a {
     display: block;
     min-height: 24px;
-    color: var(--color-text-muted);
-    font-family: var(--font-mono), monospace;
+    color: var(--social-links-color, var(--color-text-muted));
+    font-family: var(--social-links-font-family, var(--font-mono), monospace);
     font-size: var(--social-links-font-size, 0.875rem);
-    line-height: 1.8;
+    line-height: var(--social-links-line-height, 1.8);
+    text-decoration: var(--social-links-text-decoration, underline);
     text-decoration-thickness: from-font;
     text-underline-position: from-font;
 
