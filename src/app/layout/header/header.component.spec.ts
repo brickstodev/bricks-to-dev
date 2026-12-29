@@ -371,6 +371,8 @@ describe('HeaderComponent with in-memory scrolling', () => {
   let router: Router;
   let location: SpyLocation;
   let scrollToPosition: ReturnType<typeof vi.spyOn>;
+  let scrollToAnchor: ReturnType<typeof vi.spyOn>;
+  let setOffset: ReturnType<typeof vi.spyOn>;
 
   beforeEach(async () => {
     vi.stubGlobal(
@@ -387,6 +389,8 @@ describe('HeaderComponent with in-memory scrolling', () => {
     const scroller: ViewportScroller = TestBed.inject(ViewportScroller);
     scrollToPosition = vi.spyOn(scroller, 'scrollToPosition').mockImplementation(() => undefined);
     vi.spyOn(scroller, 'getScrollPosition').mockReturnValue([0, 600]);
+    scrollToAnchor = vi.spyOn(scroller, 'scrollToAnchor').mockImplementation(() => undefined);
+    setOffset = vi.spyOn(scroller, 'setOffset');
     router = TestBed.inject(Router);
     location = TestBed.inject(Location) as SpyLocation;
     appRef = TestBed.inject(ApplicationRef);
@@ -436,6 +440,55 @@ describe('HeaderComponent with in-memory scrolling', () => {
     await settle();
 
     expect(scrollToPosition).toHaveBeenCalledWith([0, 0]);
+    expect(scrollToPosition).not.toHaveBeenCalledWith([0, 600]);
+  });
+
+  const talkLink = (root: ParentNode): HTMLAnchorElement => Array.from(root.querySelectorAll('a')).find((link) => link.textContent?.trim() === 'Hablemos') as HTMLAnchorElement;
+  const header = (): HeaderComponent => appRef.components[0].instance as HeaderComponent;
+
+  it('should offset the router scroll by the current header height after rendering', () => {
+    const offset = setOffset.mock.lastCall?.[0] as () => [number, number];
+    Object.defineProperty(host, 'offsetHeight', { configurable: true, value: 77 });
+    expect(offset()).toEqual([0, 77]);
+
+    Object.defineProperty(host, 'offsetHeight', { configurable: true, value: 69 });
+    expect(offset()).toEqual([0, 69]);
+  });
+
+  it('should scroll to the contact section on every desktop "Hablemos" click with the URL already on it', async () => {
+    await router.navigateByUrl('/#contacto');
+    await settle();
+    scrollToAnchor.mockClear();
+
+    talkLink(host.querySelector('header') as HTMLElement).click();
+    await settle();
+    talkLink(host.querySelector('header') as HTMLElement).click();
+    await settle();
+
+    expect(router.url).toBe('/#contacto');
+    expect(scrollToAnchor).toHaveBeenCalledTimes(2);
+    expect(scrollToAnchor).toHaveBeenNthCalledWith(1, 'contacto');
+    expect(scrollToAnchor).toHaveBeenNthCalledWith(2, 'contacto');
+  });
+
+  it.each(['/blog', '/#contacto'])('should close the menu and then scroll to the contact section when its "Hablemos" is chosen from %s', async (start: string) => {
+    await router.navigateByUrl(start);
+    await settle();
+    menuButton().click();
+    await settle();
+    scrollToAnchor.mockClear();
+    scrollToPosition.mockClear();
+    const menuOpenOnScroll: boolean[] = [];
+    scrollToAnchor.mockImplementation(() => menuOpenOnScroll.push(header().menuOpen()));
+
+    talkLink(host.querySelector('#menu-mobile') as HTMLElement).click();
+    await settle();
+
+    expect(header().menuOpen()).toBe(false);
+    expect(host.querySelector('#menu-mobile')).toBeNull();
+    expect(router.url).toBe('/#contacto');
+    expect(scrollToAnchor).toHaveBeenLastCalledWith('contacto');
+    expect(menuOpenOnScroll.at(-1)).toBe(false);
     expect(scrollToPosition).not.toHaveBeenCalledWith([0, 600]);
   });
 });

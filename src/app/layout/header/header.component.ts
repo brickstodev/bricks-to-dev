@@ -20,6 +20,7 @@ export class HeaderComponent {
   private readonly _location: Location = inject(Location);
   private readonly _router: Router = inject(Router);
   private readonly _destroyRef: DestroyRef = inject(DestroyRef);
+  private readonly _host: ElementRef<HTMLElement> = inject<ElementRef<HTMLElement>>(ElementRef);
   private _historyPushed = false;
   private _scrollBeforeMenu: [number, number] | null = null;
   private _scrollToRestore: [number, number] | null = null;
@@ -62,9 +63,12 @@ export class HeaderComponent {
       });
 
     /**
-     * Browser only: closes the menu when the viewport reaches the desktop breakpoint (1024 px).
+     * Browser only: offsets the router anchor scroll by the current header height, read on every scroll,
+     * and closes the menu when the viewport reaches the desktop breakpoint (1024 px).
      */
     afterNextRender(() => {
+      this._viewportScroller.setOffset((): [number, number] => [0, this._host.nativeElement.offsetHeight]);
+
       try {
         const wide: MediaQueryList = matchMedia('(min-width: 1024px)');
         const onChange: (event: { matches: boolean }) => void = (event: { matches: boolean }) => {
