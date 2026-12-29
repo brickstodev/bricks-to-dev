@@ -1,0 +1,36 @@
+<footer>
+  <div class="brand">
+    <p class="wordmark">BricksTo<span class="dev">.dev</span></p>
+
+    <div class="signature">
+      <p>{{ FOOTER.tagline }}</p>
+      <p>{{ FOOTER.copyright }}</p>
+    </div>
+  </div>
+
+  @if (webLinks.length || SOCIAL_LINKS.length) {
+    <div class="columns">
+      @if (webLinks.length) {
+        <nav aria-labelledby="footer-web-title">
+          <p class="title" id="footer-web-title">{{ FOOTER.webTitle }}</p>
+
+          <ul role="list">
+            @for (link of webLinks; track link.path) {
+              <li>
+                <a [routerLink]="link.path">{{ link.label }}</a>
+              </li>
+            }
+          </ul>
+        </nav>
+      }
+
+      @if (SOCIAL_LINKS.length) {
+        <nav aria-labelledby="footer-social-title">
+          <p class="title" id="footer-social-title">{{ FOOTER.socialTitle }}</p>
+
+          <app-social-links />
+        </nav>
+      }
+    </div>
+  }
+</footer>
