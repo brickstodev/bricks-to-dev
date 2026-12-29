@@ -35,4 +35,9 @@ describe('HomeComponent', () => {
     expect(element.querySelector('app-projects')?.nextElementSibling?.tagName).toBe('APP-BLOG');
     expect(element.querySelectorAll('h1').length).toBe(1);
   });
+
+  it('should render the about section right after the blog keeping a single h1', () => {
+    expect(element.querySelector('app-blog')?.nextElementSibling?.tagName).toBe('APP-ABOUT');
+    expect(element.querySelectorAll('h1').length).toBe(1);
+  });
 });

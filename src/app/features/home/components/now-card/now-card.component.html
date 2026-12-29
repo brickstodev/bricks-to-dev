@@ -1,0 +1,18 @@
+<div class="card">
+  <div class="head">
+    <h3>/ahora</h3>
+
+    @if (card().updated; as updated) {
+      <p class="updated"><span aria-hidden="true">act. </span><span class="visually-hidden">actualizado </span>{{ updated }}</p>
+    }
+  </div>
+
+  <dl>
+    @for (item of card().items; track $index) {
+      <div class="row">
+        <dt>{{ item.label }}</dt>
+        <dd>{{ item.value }}</dd>
+      </div>
+    }
+  </dl>
+</div>

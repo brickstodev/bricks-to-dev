@@ -1,0 +1,29 @@
+<section aria-labelledby="about-title" id="sobre-mi">
+  <div class="main">
+    <div class="heading">
+      <p class="eyebrow">04 · Sobre mí</p>
+      <h2 id="about-title">Bases sólidas, piezas que encajan</h2>
+    </div>
+
+    <p class="story">{{ section.story }}</p>
+
+    @if (section.stages.length) {
+      <ul class="stages" role="list" aria-label="Trayectoria">
+        @for (stage of section.stages; track $index) {
+          <li>
+            <span class="title">{{ stage.title }}</span>
+            <span class="years">{{ stage.years }}</span>
+          </li>
+        }
+      </ul>
+    }
+
+    @if (section.cvUrl; as cvUrl) {
+      <a class="cv" [href]="cvUrl" download>Descargar CV (PDF) <span aria-hidden="true">→</span></a>
+    }
+  </div>
+
+  @if (section.now; as now) {
+    <app-now-card [card]="now" />
+  }
+</section>

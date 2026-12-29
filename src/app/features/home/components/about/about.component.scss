@@ -1,0 +1,117 @@
+@use '../../../../../styles/section-heading';
+
+:host {
+  display: block;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-block: 56px;
+  padding-inline: var(--page-gutter);
+
+  @media (min-width: 1024px) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 48px;
+    padding-block: 96px;
+  }
+
+  &:not(:has(app-now-card)) .story {
+    @media (min-width: 1024px) {
+      max-width: 70ch;
+    }
+  }
+
+  .main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    @media (min-width: 1024px) {
+      flex: 1 1 0;
+      min-width: 0;
+      gap: 24px;
+    }
+  }
+
+  .eyebrow {
+    @include section-heading.eyebrow;
+  }
+
+  h2 {
+    @include section-heading.title;
+  }
+
+  .story {
+    color: var(--color-text-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+
+    @media (min-width: 1024px) {
+      font-size: 1.125rem;
+    }
+  }
+
+  .stages {
+    border-top: 1px solid var(--color-border-default);
+
+    li {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-block: 14px;
+      border-bottom: 1px solid var(--color-border-default);
+
+      @media (min-width: 1024px) {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        column-gap: 16px;
+        padding-block: 18px;
+      }
+    }
+
+    .title {
+      color: var(--color-text-primary);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+
+      @media (min-width: 1024px) {
+        flex: 1 1 16rem;
+        min-width: 0;
+        font-size: 1rem;
+      }
+    }
+
+    .years {
+      color: var(--color-text-muted);
+      font-family: var(--font-mono), monospace;
+      font-size: 0.8125rem;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+
+      @media (min-width: 1024px) {
+        flex: none;
+        font-size: 0.875rem;
+        white-space: nowrap;
+      }
+    }
+  }
+
+  .cv {
+    @include section-heading.section-link;
+    align-self: flex-start;
+  }
+
+  app-now-card {
+    @media (min-width: 1024px) {
+      flex: none;
+      width: 380px;
+    }
+  }
+}
