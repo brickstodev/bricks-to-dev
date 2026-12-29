@@ -34,20 +34,7 @@ section {
   }
 
   .all {
-    display: inline-flex;
-    align-items: center;
-    column-gap: 0.25em;
-    min-height: 24px;
-    color: var(--color-text-accent);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    line-height: 1.2;
-    text-decoration: none;
-    overflow-wrap: break-word;
-
-    @media (min-width: 1024px) {
-      font-size: 1rem;
-    }
+    @include section-heading.section-link;
 
     &.top {
       display: none;
