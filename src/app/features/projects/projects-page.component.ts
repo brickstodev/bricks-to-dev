@@ -6,8 +6,9 @@ import { ProjectCardComponent } from '../../core/components/project-card/project
 import { PROJECT_CATEGORIES, PROJECTS } from '../../core/constants/projects.constants';
 import { Project, ProjectCategory } from '../../core/interfaces/project.interface';
 import { InProgressComponent } from './components/in-progress/in-progress.component';
-import { ProjectContactComponent } from './components/project-contact/project-contact.component';
-import { PROJECTS_PAGE, SITE_TITLE } from './constants/projects-page.constants';
+import { ProjectContactComponent } from '../../core/components/project-contact/project-contact.component';
+import { SITE_TITLE } from '../../core/constants/site.constants';
+import { PROJECTS_PAGE } from './constants/projects-page.constants';
 import { ProjectsPageTexts, ProjectsPageView } from './interfaces/projects-page.interface';
 import { ProjectsFilter } from './types/projects-filter.types';
 import { getProjectsPage } from './utils/projects-page.utils';

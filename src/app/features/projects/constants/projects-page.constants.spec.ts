@@ -1,5 +1,5 @@
 import { isValidUrl } from '../../../core/utils/url.utils';
-import { PROJECTS_PAGE, SITE_TITLE } from './projects-page.constants';
+import { PROJECTS_PAGE } from './projects-page.constants';
 
 /**
  * Collects every string of a value, walking objects and arrays.
@@ -21,11 +21,5 @@ describe('PROJECTS_PAGE', () => {
   it('uses an empty, internal or http(s) address for the in-progress link', () => {
     expect(typeof PROJECTS_PAGE.inProgress.url).toBe('string');
     expect(isValidUrl(PROJECTS_PAGE.inProgress.url)).toBe(true);
-  });
-});
-
-describe('SITE_TITLE', () => {
-  it('is not empty once trimmed', () => {
-    expect(SITE_TITLE.trim()).not.toBe('');
   });
 });

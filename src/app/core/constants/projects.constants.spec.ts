@@ -1,6 +1,7 @@
 import { Project, ProjectCategory } from '../interfaces/project.interface';
 import { hasValidCategories, isValidSlug } from '../utils/project-data.utils';
-import { PROJECT_CATEGORIES, PROJECTS } from './projects.constants';
+import { isExternalUrl } from '../utils/url.utils';
+import { PROJECT_CATEGORIES, PROJECT_PAGE_LINK_LABEL, PROJECTS } from './projects.constants';
 
 describe('PROJECTS', () => {
   it('gives every project a name that is not empty once trimmed', () => {
@@ -28,6 +29,30 @@ describe('PROJECTS', () => {
 
     expect(slugs.every(isValidSlug)).toBe(true);
     expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  it('does not repeat names', () => {
+    const names: string[] = PROJECTS.map((project: Project) => project.name.trim());
+
+    expect(new Set(names).size).toBe(names.length);
+  });
+
+  it('uses texts for the summary and the platforms', () => {
+    const texts: unknown[] = PROJECTS.flatMap((project: Project) => [project.summary, project.platforms].filter((text: unknown) => text !== undefined));
+
+    expect(texts.every((text: unknown) => typeof text === 'string')).toBe(true);
+  });
+
+  it('leaves the demo, GitHub and store addresses empty or http(s)', () => {
+    const urls: unknown[] = PROJECTS.flatMap((project: Project) => [project.demoUrl, project.githubUrl, project.appStoreUrl, project.googlePlayUrl].filter((url: unknown) => url !== undefined));
+
+    expect(urls.every((url: unknown) => typeof url === 'string' && isExternalUrl(url))).toBe(true);
+  });
+});
+
+describe('PROJECT_PAGE_LINK_LABEL', () => {
+  it('is a text that is not empty once trimmed', () => {
+    expect(PROJECT_PAGE_LINK_LABEL.trim()).not.toBe('');
   });
 });
 

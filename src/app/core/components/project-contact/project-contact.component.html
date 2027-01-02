@@ -1,7 +1,10 @@
 <section aria-labelledby="project-contact-title">
   <div class="block">
     <div class="copy">
-      <p aria-hidden="true" class="prompt">{{ texts().prompt }}</p>
+      @if (prompt()) {
+        <p aria-hidden="true" class="prompt">{{ prompt() }}</p>
+      }
+
       <h2 id="project-contact-title">{{ texts().title }}</h2>
       <p class="text">{{ texts().text }}</p>
     </div>

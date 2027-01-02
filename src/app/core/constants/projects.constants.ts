@@ -10,6 +10,11 @@ export const PROJECT_CATEGORIES: readonly ProjectCategory[] = [
 ];
 
 /**
+ * Text of the link to a project's own page.
+ */
+export const PROJECT_PAGE_LINK_LABEL = 'Ver el proyecto';
+
+/**
  * Projects in display order. The first one marked as featured becomes the big card.
  * Placeholders keep their brackets until the author fills them.
  */
@@ -26,6 +31,12 @@ export const PROJECTS: readonly Project[] = [
     role: '[ROL]',
     stack: '[STACK]',
     year: '[AÑO]',
+    summary: '[Resumen del proyecto en 2–3 frases: qué es, para quién y qué lo hace distinto.]',
+    platforms: '[PLATAFORMAS]',
+    demoUrl: '',
+    githubUrl: '',
+    appStoreUrl: '',
+    googlePlayUrl: '',
   },
   {
     name: '[Proyecto 2]',

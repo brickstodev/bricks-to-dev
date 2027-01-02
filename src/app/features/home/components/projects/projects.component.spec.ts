@@ -85,10 +85,13 @@ describe('ProjectsComponent', () => {
     });
 
     it('builds the "see all" links with the router, to the data address', () => {
-      const links: HTMLAnchorElement[] = fixture.debugElement.queryAll(By.directive(RouterLink)).map((link) => link.nativeElement as HTMLAnchorElement);
+      const links: HTMLAnchorElement[] = fixture.debugElement
+        .queryAll(By.directive(RouterLink))
+        .map((link) => link.nativeElement as HTMLAnchorElement)
+        .filter((link: HTMLAnchorElement) => link.matches('a.all'));
 
       expect(links.length).toBe(expected?.allProjectsUrl ? 2 : 0);
-      expect(links.every((link: HTMLAnchorElement) => link.matches('a.all') && link.getAttribute('href') === ALL_PROJECTS_URL.trim())).toBe(true);
+      expect(links.every((link: HTMLAnchorElement) => link.getAttribute('href') === ALL_PROJECTS_URL.trim())).toBe(true);
     });
 
     it('has no h1, scripts or iframes', () => {
@@ -130,7 +133,7 @@ describe('ProjectsComponent', () => {
   it('renders no "see all" link without an address', async () => {
     await render({ ...SECTION, allProjectsUrl: null });
 
-    expect(element.querySelectorAll('a').length).toBe(0);
+    expect(element.querySelectorAll('a.all').length).toBe(0);
   });
 
   it('renders two "see all" links with the same address, one after the heading and one closing the section', async () => {

@@ -1,0 +1,72 @@
+# Tareas 011 — Detalle de proyecto
+
+Cada tarea empieza por sus tests (en rojo) y termina con `pnpm test` en verde.
+
+- [x] **Datos nuevos y reglas de dirección.** Hecho cuando:
+  - `Project` suma `summary`, `platforms`, `demoUrl`, `githubUrl`, `appStoreUrl` y `googlePlayUrl`;
+  - `PROJECTS` lleva en el destacado los marcadores de resumen y plataformas del plan, con las cuatro direcciones vacías;
+  - `PROJECT_PAGE_LINK_LABEL` vale «Ver el proyecto»;
+  - `isExternalUrl` y `getProjectPath` tienen tests con casos válidos e inválidos;
+  - los tests de datos comprueban las direcciones con `isExternalUrl`, que el resumen y las plataformas son texto y que los nombres son únicos.
+- [x] **Lógica y textos del detalle.** Hecho cuando:
+  - `ProjectDetailTexts`, `ProjectDetailView`, `ProjectLink`, `ProjectPagerLink`, `PROJECT_DETAIL` y `getProjectDetail` existen en `features/project-detail/`, y `getProjectPages` en `core/utils/project-data.utils.ts`, junto a `getProjectPath`;
+  - el test de `PROJECT_DETAIL` comprueba que los textos no están vacíos;
+  - los tests de los utils, con datos inventados, cubren:
+    - el orden con el destacado primero y solo los proyectos con página;
+    - `null` con un identificador desconocido o con mayúsculas;
+    - el subtítulo, con su respaldo y `null`;
+    - la ficha sin valores vacíos ni con solo espacios;
+    - los enlaces en su orden y solo con dirección;
+    - anterior y siguiente sin dar la vuelta, y ninguno con un solo proyecto.
+- [x] **Contacto en `core/`.** Hecho cuando:
+  - `ProjectContactTexts` y `ProjectContactComponent` viven en `core/` y la carpeta antigua ya no existe;
+  - el indicador solo sale con `prompt`;
+  - desde 1024 px el SCSS lee `--project-contact-padding`, `--project-contact-title-size` y `--project-contact-gap`, con los valores de hoy por defecto;
+  - los tests lo comprueban, los tests existentes siguen en verde con los imports nuevos y «/projects» no cambia.
+- [x] **Ruta, 404 y esqueleto del detalle.** Hecho cuando:
+  - `projects/:slug` carga `ProjectDetailComponent` con un `canMatch` que solo acepta proyectos con página, y se prerenderiza con `getPrerenderParams` a partir de `getProjectPages`;
+  - «no encontrada» fija el 404 en `RESPONSE_INIT`, que viene de `@angular/core` y se inyecta como opcional;
+  - el detalle pone el título `<nombre> · ${SITE_TITLE}` y la meta con el subtítulo, los cambia al navegar a otro proyecto y los restaura al salir;
+  - tests con `RouterTestingHarness` comprueban todo eso, que una dirección desconocida o con mayúsculas lleva a «no encontrada» y que el estado 404 se fija con un `RESPONSE_INIT` falso.
+- [x] **Cabecera y captura.** Hecho cuando:
+  - el detalle muestra la miga en un `nav` con su nombre de los datos, con el enlace a `/projects`, la flecha y la barra en `aria-hidden` y el nombre con `aria-current="page"`;
+  - muestra las etiquetas con contorno, un solo `h1` con el nombre y el subtítulo;
+  - muestra la captura con la imagen y el texto del proyecto, a 220 px en móvil y en 16:9 desde 1024 px;
+  - sin etiquetas ni subtítulo, esa parte no deja hueco;
+  - las medidas del plan se comprueban con `document.styleSheets`.
+- [x] **Botones de enlace y mixin de botones.** Hecho cuando:
+  - `_buttons.scss` da `button`, `button-primary` y `button-secondary`, y «En obra» usa `button-secondary` con sus tests en verde y sin cambios a la vista;
+  - el detalle muestra la demo (primario), GitHub y las tiendas (secundarios) en su orden y solo con dirección, cada uno con `target="_blank"`, `rel="noopener noreferrer"` y el aviso oculto;
+  - en móvil van a todo el ancho y las tiendas en una fila a partes iguales, o una sola a todo el ancho;
+  - todo con tests.
+- [x] **Ficha.** Hecho cuando:
+  - `ProjectFactsComponent` muestra un `dl` con Rol, Año, Stack y Plataformas que tengan valor, y no muestra nada si no hay ninguno;
+  - desde 1024 px, las celdas se reparten el ancho con separadores; por debajo, una columna sin separadores;
+  - las medidas del plan se comprueban con `document.styleSheets`, y el detalle la coloca tras los botones.
+- [x] **Anterior, siguiente y contacto en el detalle.** Hecho cuando:
+  - `ProjectPagerComponent` muestra una lista sin landmark con los enlaces que haya, con los nombres accesibles «Anterior: <nombre>» y «Siguiente: <nombre>» y la flecha decorativa;
+  - cada enlace se queda en su mitad desde 1024 px y el siguiente va alineado a la derecha; con un solo proyecto no sale nada;
+  - el detalle termina con el contacto sin indicador y con las tres variables de escritorio del plan;
+  - todo con tests.
+- [x] **Acceso desde el listado.** Hecho cuando:
+  - en la tarjeta y en el destacado, el nombre es un enlace a `/projects/<id>` solo con identificador válido, y el resto de la tarjeta no es enlace;
+  - el destacado muestra el botón con `PROJECT_PAGE_LINK_LABEL` y `button-primary`, a todo el ancho en móvil;
+  - los tests «renders no link or button» y «ignores tags and points and renders no links» se sustituyen por los casos con y sin identificador;
+  - el test de la portada que contaba cero enlaces solo cuenta los `a.all`;
+  - todos los tests siguen en verde.
+- [x] **Verificación final.** Hecho cuando:
+  - se han quitado los comentarios de los archivos tocados, salvo los bloques `/** … */` de varias líneas;
+  - pasan limpios `pnpm test` (con código de salida 0), `pnpm lint`, `pnpm exec tsc -p tsconfig.app.json --noEmit`, `pnpm exec tsc -p tsconfig.spec.json --noEmit` y `pnpm build`, este último sin avisos de presupuesto;
+  - el CSS de cada componente tocado queda por debajo de 4 kB;
+  - `pnpm exec prettier --check .` queda limpio;
+  - el HTML prerenderizado de cada identificador válido trae el título, la meta, el `h1`, la miga con `aria-current`, y anterior y siguiente;
+  - «/projects» y la portada no cambian salvo los enlaces nuevos;
+  - en `pnpm preview`, `curl -I` da 200 con un identificador válido y 404 con uno desconocido, con uno con mayúsculas y con un proyecto sin identificador.
+- [x] **Revisión en el navegador.** Hecho cuando, en `pnpm start` y `pnpm preview` y en claro y oscuro:
+  - el detalle coincide con Figma ±2 px a 390 y 1440 px, con las excepciones aprobadas;
+  - entre 320 y 1439 px y con zoom al 200 % sobre 640 px nada se corta ni hay desplazamiento horizontal;
+  - los botones abren una pestaña nueva con el aviso anunciado;
+  - anterior y siguiente son correctos en los dos extremos;
+  - el título y la meta cambian al pasar de proyecto y se restauran al salir;
+  - Lighthouse no da violaciones en los dos temas;
+  - la portada y «/projects» muestran «Ver el proyecto» y los nombres enlazados.

@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { ProjectsPageTexts } from '../../interfaces/projects-page.interface';
+import { ProjectContactTexts } from '../../interfaces/project-contact.interface';
 import { ProjectContactComponent } from './project-contact.component';
 
 /**
@@ -35,7 +35,7 @@ function declared(target: Element, property: string, query = 'min-width: 1024px'
 describe('ProjectContactComponent', () => {
   let fixture: ComponentFixture<ProjectContactComponent>;
   let element: HTMLElement;
-  const TEXTS: ProjectsPageTexts['contact'] = { prompt: '$ test prompt', title: 'Test contact title', text: 'Test contact text', linkLabel: 'Test talk' };
+  const TEXTS: ProjectContactTexts = { prompt: '$ test prompt', title: 'Test contact title', text: 'Test contact text', linkLabel: 'Test talk' };
 
   beforeEach(async () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
@@ -62,6 +62,26 @@ describe('ProjectContactComponent', () => {
     expect(prompt?.getAttribute('aria-hidden')).toBe('true');
   });
 
+  it('shows the prompt trimmed', async () => {
+    fixture.componentRef.setInput('texts', { ...TEXTS, prompt: '  $ padded prompt  ' });
+    await fixture.whenStable();
+
+    expect(element.querySelector('p.prompt')?.textContent).toBe('$ padded prompt');
+  });
+
+  it('shows no prompt when the texts have none or only spaces', async () => {
+    fixture.componentRef.setInput('texts', { ...TEXTS, prompt: undefined });
+    await fixture.whenStable();
+
+    expect(element.querySelector('.prompt')).toBeNull();
+
+    fixture.componentRef.setInput('texts', { ...TEXTS, prompt: '   ' });
+    await fixture.whenStable();
+
+    expect(element.querySelector('.prompt')).toBeNull();
+    expect(element.querySelector('h2')?.textContent?.trim()).toBe(TEXTS.title);
+  });
+
   it('links to the contact section of the home page with the router', () => {
     const link: HTMLAnchorElement | null = element.querySelector('a.talk');
 
@@ -78,26 +98,26 @@ describe('ProjectContactComponent', () => {
       expect(declared(section, 'padding-inline').outside).toEqual(['var(--page-gutter)']);
     });
 
-    it('stacks the inverse block 14 px apart with 28 × 22 px padding, and spreads it in a row with 48 × 56 px from 1024 px', () => {
+    it('stacks the inverse block 14 px apart with 28 × 22 px padding, and spreads it in a row with 48 × 56 px by default from 1024 px', () => {
       const block: Element = element.querySelector('.block') as Element;
 
       expect(declared(block, 'background-color').outside).toEqual(['var(--color-bg-inverse)']);
       expect(declared(block, 'border-radius')).toEqual({ outside: ['18px'], inQuery: ['20px'] });
       expect(declared(block, 'flex-direction')).toEqual({ outside: ['column'], inQuery: ['row'] });
       expect(declared(block, 'gap').outside).toEqual(['14px']);
-      expect(declared(block, 'padding')).toEqual({ outside: ['28px 22px'], inQuery: ['48px 56px'] });
+      expect(declared(block, 'padding')).toEqual({ outside: ['28px 22px'], inQuery: ['var(--project-contact-padding, 48px 56px)'] });
       expect(declared(block, 'justify-content').inQuery).toEqual(['space-between']);
     });
 
-    it('keeps the prompt, the title and the text 14 px apart, 12 px from 1024 px', () => {
-      expect(declared(element.querySelector('.copy') as Element, 'gap')).toEqual({ outside: ['14px'], inQuery: ['12px'] });
+    it('keeps the prompt, the title and the text 14 px apart, 12 px by default from 1024 px', () => {
+      expect(declared(element.querySelector('.copy') as Element, 'gap')).toEqual({ outside: ['14px'], inQuery: ['var(--project-contact-gap, 12px)'] });
     });
 
-    it('sizes the title 28 px, 36 px from 1024 px, and the text 15 px, 17 px from 1024 px, in inverse colors', () => {
+    it('sizes the title 28 px, 36 px by default from 1024 px, and the text 15 px, 17 px from 1024 px, in inverse colors', () => {
       const title: Element = element.querySelector('h2') as Element;
       const text: Element = element.querySelector('p.text') as Element;
 
-      expect(declared(title, 'font-size')).toEqual({ outside: ['1.75rem'], inQuery: ['2.25rem'] });
+      expect(declared(title, 'font-size')).toEqual({ outside: ['1.75rem'], inQuery: ['var(--project-contact-title-size, 2.25rem)'] });
       expect(declared(title, 'color').outside).toEqual(['var(--color-text-on-inverse)']);
       expect(declared(text, 'font-size')).toEqual({ outside: ['0.9375rem'], inQuery: ['1.0625rem'] });
       expect(declared(text, 'color').outside).toEqual(['var(--color-text-on-inverse-muted)']);

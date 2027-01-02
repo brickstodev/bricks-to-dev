@@ -1,0 +1,21 @@
+@if (hasLinks()) {
+  <ul role="list">
+    @if (previous(); as previous) {
+      <li class="previous">
+        <a [attr.aria-label]="previousName()" [routerLink]="previous.path">
+          <span class="label"><span aria-hidden="true">← </span>{{ previousLabel() }}</span>
+          <span class="name">{{ previous.name }}</span>
+        </a>
+      </li>
+    }
+
+    @if (next(); as next) {
+      <li class="next">
+        <a [attr.aria-label]="nextName()" [routerLink]="next.path">
+          <span class="label">{{ nextLabel() }}<span aria-hidden="true"> →</span></span>
+          <span class="name">{{ next.name }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+}

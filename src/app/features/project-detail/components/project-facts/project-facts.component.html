@@ -1,0 +1,10 @@
+@if (facts().length) {
+  <dl>
+    @for (fact of facts(); track $index) {
+      <div>
+        <dt>{{ fact.label }}</dt>
+        <dd>{{ fact.value }}</dd>
+      </div>
+    }
+  </dl>
+}

@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { Project } from '../../interfaces/project.interface';
 import { ProjectCardComponent } from './project-card.component';
 
@@ -15,6 +16,10 @@ describe('ProjectCardComponent', () => {
     tags: ['Alpha', 'Beta'],
     points: ['First point', 'Second point'],
   };
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+  });
 
   /**
    * Creates the component with the given project and waits for it to render.
@@ -93,11 +98,26 @@ describe('ProjectCardComponent', () => {
     expect(element.querySelector('h3')).toBeNull();
   });
 
-  it('ignores tags and points and renders no links', async () => {
+  it('ignores tags and points and renders no links without a valid slug', async () => {
     await render(PROJECT);
     expect(element.querySelector('a')).toBeNull();
     expect(element.querySelector('ul, ol, li')).toBeNull();
     (PROJECT.tags ?? []).concat(PROJECT.points ?? []).forEach((value: string) => expect(element.textContent).not.toContain(value));
+
+    fixture.componentRef.setInput('project', { ...PROJECT, slug: 'Not Valid' });
+    await fixture.whenStable();
+    expect(element.querySelector('a')).toBeNull();
+    expect(text(element.querySelector('h3.name'))).toBe(PROJECT.name);
+  });
+
+  it('links only the name, inside its heading, to the page of a project with a valid slug', async () => {
+    await render({ ...PROJECT, slug: ' test-card ' });
+    const links: HTMLAnchorElement[] = Array.from(element.querySelectorAll('a'));
+
+    expect(links.length).toBe(1);
+    expect(links[0].parentElement?.matches('h3.name')).toBe(true);
+    expect(links[0].getAttribute('href')).toBe('/projects/test-card');
+    expect(text(links[0])).toBe(PROJECT.name);
   });
 
   it('renders neither meta nor description when the project has none', async () => {
@@ -167,6 +187,20 @@ describe('ProjectCardComponent', () => {
       expect(declared(description, 'font-size').outside).toEqual(['1rem']);
       expect(declared(description, 'line-height').outside).toEqual(['1.6']);
       expect(declared(description, 'color').outside).toEqual(['var(--color-text-body)']);
+    });
+
+    it('lets the name link inherit the heading color without underline, underlined on hover', async () => {
+      fixture.componentRef.setInput('project', { ...PROJECT, slug: 'test-card' });
+      await fixture.whenStable();
+      const link: Element = element.querySelector('.name a') as Element;
+      const hover: string[] = Array.from(document.styleSheets)
+        .flatMap((sheet: CSSStyleSheet) => Array.from(sheet.cssRules))
+        .filter((rule: CSSRule): rule is CSSStyleRule => rule instanceof CSSStyleRule && ['.name', ' a', ':hover'].every((fragment: string) => rule.selectorText.includes(fragment)))
+        .map((rule: CSSStyleRule) => rule.style.getPropertyValue('text-decoration-line'));
+
+      expect(declared(link, 'color').outside).toEqual(['inherit']);
+      expect(declared(link, 'text-decoration').outside).toEqual(['none']);
+      expect(hover).toEqual(['underline']);
     });
   });
 });

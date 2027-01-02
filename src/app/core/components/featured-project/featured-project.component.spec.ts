@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { PROJECT_PAGE_LINK_LABEL } from '../../constants/projects.constants';
 import { Project, ProjectFact } from '../../interfaces/project.interface';
 import { FeaturedProjectComponent } from './featured-project.component';
 
@@ -19,6 +21,10 @@ describe('FeaturedProjectComponent', () => {
     { label: 'Stack', value: 'Test stack' },
     { label: 'Year', value: '2026' },
   ];
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+  });
 
   /**
    * Creates the component with the given project and waits for it to render.
@@ -149,9 +155,40 @@ describe('FeaturedProjectComponent', () => {
     expect(points).toEqual(PROJECT.points);
   });
 
-  it('renders no link or button', async () => {
+  it('renders no link or button without a valid slug', async () => {
     await render(PROJECT);
     expect(element.querySelector('a, button')).toBeNull();
+
+    fixture.componentRef.setInput('project', { ...PROJECT, slug: '   ' });
+    await fixture.whenStable();
+    expect(element.querySelector('a, button')).toBeNull();
+  });
+
+  it('links the name inside its heading and adds the project page button with a valid slug', async () => {
+    await render({ ...PROJECT, slug: 'test-project' });
+    const links: HTMLAnchorElement[] = Array.from(element.querySelectorAll('a'));
+    const button: HTMLAnchorElement | null = element.querySelector('a.button');
+
+    expect(links.length).toBe(2);
+    expect(element.querySelector('h3.name > a')?.getAttribute('href')).toBe('/projects/test-project');
+    expect(text(element.querySelector('h3.name > a'))).toBe(PROJECT.name);
+    expect(button?.getAttribute('href')).toBe('/projects/test-project');
+    expect(text(button)).toBe(PROJECT_PAGE_LINK_LABEL);
+    expect(element.querySelector('button')).toBeNull();
+  });
+
+  it('puts the button after the fact sheet, or after the description without facts, and before the points', async () => {
+    await render({ ...PROJECT, slug: 'test-project' });
+    fixture.componentRef.setInput('facts', FACTS);
+    await fixture.whenStable();
+
+    expect(element.querySelector('a.button')?.previousElementSibling?.matches('dl.facts')).toBe(true);
+    expect(element.querySelector('a.button')?.nextElementSibling?.matches('ul.points')).toBe(true);
+
+    fixture.componentRef.setInput('facts', []);
+    await fixture.whenStable();
+
+    expect(element.querySelector('a.button')?.previousElementSibling?.matches('p')).toBe(true);
   });
 
   it('renders only "Destacado" without own tags', async () => {
@@ -282,6 +319,30 @@ describe('FeaturedProjectComponent', () => {
 
       expect(bullets.length).toBe(1);
       expect(bullets[0].replace(/"/g, "'")).toBe("'• ' / ''");
+    });
+
+    it('styles the project page button as the primary button, full width below 1024 px', async () => {
+      fixture.componentRef.setInput('project', { ...PROJECT, slug: 'test-project' });
+      await fixture.whenStable();
+      const button: Element = element.querySelector('a.button') as Element;
+
+      expect(declared(button, 'background-color').outside).toEqual(['var(--color-action-primary-bg)']);
+      expect(declared(button, 'color').outside).toEqual(['var(--color-action-primary-fg)']);
+      expect(declared(button, 'padding').outside).toEqual(['16px 24px']);
+      expect(declared(button, 'border-radius').outside).toEqual(['10px']);
+      expect(declared(button, 'font-weight').outside).toEqual(['600']);
+      expect(declared(button, 'width')).toEqual({ outside: ['100%'], inQuery: ['auto'] });
+      expect(declared(button, 'align-self').inQuery).toEqual(['flex-start']);
+    });
+
+    it('lets the name link inherit the heading color without underline, underlined on hover', async () => {
+      fixture.componentRef.setInput('project', { ...PROJECT, slug: 'test-project' });
+      await fixture.whenStable();
+      const link: Element = element.querySelector('.name a') as Element;
+
+      expect(declared(link, 'color').outside).toEqual(['inherit']);
+      expect(declared(link, 'text-decoration').outside).toEqual(['none']);
+      expect(declaredBySelector(['.name', ' a', ':hover'], 'text-decoration-line')).toEqual(['underline']);
     });
   });
 });

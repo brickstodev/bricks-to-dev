@@ -8,7 +8,8 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { RenderMode, ServerRoute } from '@angular/ssr';
 import { routes } from '../../app.routes';
 import { serverRoutes } from '../../app.routes.server';
-import { PROJECTS_PAGE, SITE_TITLE } from './constants/projects-page.constants';
+import { SITE_TITLE } from '../../core/constants/site.constants';
+import { PROJECTS_PAGE } from './constants/projects-page.constants';
 import { ProjectsPageView } from './interfaces/projects-page.interface';
 import { ProjectsFilter } from './types/projects-filter.types';
 import { getProjectsPage } from './utils/projects-page.utils';
@@ -263,6 +264,7 @@ describe('ProjectsPageComponent', () => {
     expect(inProgress?.previousElementSibling?.matches('ul.cards')).toBe(true);
     expect(element.querySelector('.list')?.nextElementSibling).toBe(contact);
     expect(contact?.querySelector('h2')?.textContent?.trim()).toBe(PROJECTS_PAGE.contact.title);
+    expect(contact?.querySelector('.prompt')?.textContent?.trim()).toBe(PROJECTS_PAGE.contact.prompt.trim());
     expect(inProgress?.querySelector('p.text')?.textContent?.trim() ?? '').toBe(PROJECTS_PAGE.inProgress.text.trim());
   });
 

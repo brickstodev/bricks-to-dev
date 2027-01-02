@@ -1,0 +1,63 @@
+@if (view(); as view) {
+  <header class="intro">
+    <nav [attr.aria-label]="PROJECT_DETAIL.breadcrumbLabel">
+      <ol role="list">
+        <li>
+          <a routerLink="/projects"><span aria-hidden="true">← </span>{{ PROJECT_DETAIL.breadcrumbParent }}</a>
+        </li>
+
+        <li aria-hidden="true">/</li>
+
+        <li>
+          <span aria-current="page">{{ view.project.name }}</span>
+        </li>
+      </ol>
+    </nav>
+
+    @if (tags().length) {
+      <ul class="tags" role="list">
+        @for (tag of tags(); track $index) {
+          <li>{{ tag }}</li>
+        }
+      </ul>
+    }
+
+    <h1>{{ view.project.name }}</h1>
+
+    @if (view.subtitle) {
+      <p class="subtitle">{{ view.subtitle }}</p>
+    }
+
+    @if (view.links.length) {
+      <ul class="links" role="list">
+        @for (link of buttons(); track link.url) {
+          <li>
+            <a class="button" [class]="link.kind" [href]="link.url" rel="noopener noreferrer" target="_blank">
+              {{ link.label }}
+              <span class="visually-hidden"> (abre en una pestaña nueva)</span>
+            </a>
+          </li>
+        }
+
+        @if (stores().length) {
+          <li class="stores">
+            @for (link of stores(); track link.url) {
+              <a class="button secondary" [href]="link.url" rel="noopener noreferrer" target="_blank">
+                {{ link.label }}
+                <span class="visually-hidden"> (abre en una pestaña nueva)</span>
+              </a>
+            }
+          </li>
+        }
+      </ul>
+    }
+  </header>
+
+  <app-project-facts [facts]="view.facts" />
+
+  <app-screenshot [height]="640" [src]="view.project.image" [text]="view.project.imageText ?? ''" [width]="1136" />
+
+  <app-project-pager [next]="view.next" [nextLabel]="PROJECT_DETAIL.nextLabel" [previous]="view.previous" [previousLabel]="PROJECT_DETAIL.previousLabel" />
+
+  <app-project-contact [texts]="PROJECT_DETAIL.contact" />
+}
