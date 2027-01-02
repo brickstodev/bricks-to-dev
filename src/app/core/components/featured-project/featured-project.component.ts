@@ -1,6 +1,6 @@
 import { Component, input, InputSignal } from '@angular/core';
-import { ScreenshotComponent } from '../../../../core/components/screenshot/screenshot.component';
-import { Project } from '../../interfaces/project.interface';
+import { ScreenshotComponent } from '../screenshot/screenshot.component';
+import { Project, ProjectFact } from '../../interfaces/project.interface';
 
 @Component({
   selector: 'app-featured-project',
@@ -10,4 +10,8 @@ import { Project } from '../../interfaces/project.interface';
 })
 export class FeaturedProjectComponent {
   readonly project: InputSignal<Project> = input.required<Project>();
+
+  readonly headingLevel: InputSignal<2 | 3> = input<2 | 3>(3);
+
+  readonly facts: InputSignal<readonly ProjectFact[]> = input<readonly ProjectFact[]>([]);
 }

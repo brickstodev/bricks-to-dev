@@ -1,4 +1,4 @@
-<div aria-label="Filtrar entradas por categoría" role="group">
+<div role="group" [attr.aria-label]="label()">
   @for (option of options(); track option.id) {
     <button #pill type="button" [attr.aria-pressed]="option.pressed" (click)="filterChange.emit(option.id)" (focus)="pill.scrollIntoView({ block: 'nearest', inline: 'nearest' })">
       {{ option.label }}

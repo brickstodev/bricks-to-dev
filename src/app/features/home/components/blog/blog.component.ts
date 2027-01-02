@@ -5,10 +5,10 @@ import { BlogFilter } from '../../types/post-category.types';
 import { getBlogSection } from '../../utils/blog.utils';
 import { FeaturedPostComponent } from '../featured-post/featured-post.component';
 import { PostCardComponent } from '../post-card/post-card.component';
-import { PostFiltersComponent } from '../post-filters/post-filters.component';
+import { FilterPillsComponent } from '../../../../core/components/filter-pills/filter-pills.component';
 
 @Component({
-  imports: [FeaturedPostComponent, PostCardComponent, PostFiltersComponent],
+  imports: [FeaturedPostComponent, PostCardComponent, FilterPillsComponent],
   selector: 'app-blog',
   styleUrl: './blog.component.scss',
   templateUrl: './blog.component.html',

@@ -11,7 +11,7 @@
       }
     </div>
 
-    <app-post-filters [options]="section.filters" (filterChange)="filter.set($event)" />
+    <app-filter-pills label="Filtrar entradas por categoría" [options]="section.filters" (filterChange)="filter.set($event)" />
 
     @if (section.featured) {
       <app-featured-post [post]="section.featured" />

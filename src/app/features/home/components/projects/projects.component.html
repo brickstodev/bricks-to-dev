@@ -7,7 +7,7 @@
       </div>
 
       @if (section.allProjectsUrl) {
-        <a class="all top" [href]="section.allProjectsUrl">Ver todos los proyectos <span aria-hidden="true">→</span></a>
+        <a class="all top" [routerLink]="section.allProjectsUrl">Ver todos los proyectos <span aria-hidden="true">→</span></a>
       }
     </div>
 
@@ -26,7 +26,7 @@
     }
 
     @if (section.allProjectsUrl) {
-      <a class="all bottom" [href]="section.allProjectsUrl">Ver todos los proyectos <span aria-hidden="true">→</span></a>
+      <a class="all bottom" [routerLink]="section.allProjectsUrl">Ver todos los proyectos <span aria-hidden="true">→</span></a>
     }
   </section>
 }

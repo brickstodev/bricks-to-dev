@@ -82,6 +82,17 @@ describe('ProjectCardComponent', () => {
     expect(text(element.querySelector('p.description'))).toBe(PROJECT.description);
   });
 
+  it('renders the name as an h3 by default and as an h2 with the same style class when the heading level is 2', async () => {
+    await render(PROJECT);
+    expect(element.querySelector('h3.name')).not.toBeNull();
+    expect(element.querySelector('h2')).toBeNull();
+
+    fixture.componentRef.setInput('headingLevel', 2);
+    await fixture.whenStable();
+    expect(text(element.querySelector('h2.name'))).toBe(PROJECT.name);
+    expect(element.querySelector('h3')).toBeNull();
+  });
+
   it('ignores tags and points and renders no links', async () => {
     await render(PROJECT);
     expect(element.querySelector('a')).toBeNull();
@@ -128,6 +139,16 @@ describe('ProjectCardComponent', () => {
       expect(declared(content, 'gap').outside).toEqual(['10px']);
       expect(declared(content, 'display').outside).toEqual(['flex']);
       expect(declared(content, 'flex-direction').outside).toEqual(['column']);
+    });
+
+    it('styles an h2 name like the default h3', async () => {
+      fixture.componentRef.setInput('headingLevel', 2);
+      await fixture.whenStable();
+      const title: Element = element.querySelector('h2') as Element;
+
+      expect(declared(title, 'font-size').outside).toEqual(['1.375rem']);
+      expect(declared(title, 'line-height').outside).toEqual(['1.25']);
+      expect(declared(title, 'letter-spacing').outside).toEqual(['-0.01em']);
     });
 
     it('styles the meta line, the title and the description with their sizes and tokens', () => {

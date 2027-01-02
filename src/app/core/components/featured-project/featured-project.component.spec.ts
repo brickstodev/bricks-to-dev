@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Project } from '../../interfaces/project.interface';
+import { Project, ProjectFact } from '../../interfaces/project.interface';
 import { FeaturedProjectComponent } from './featured-project.component';
 
 describe('FeaturedProjectComponent', () => {
@@ -14,6 +14,11 @@ describe('FeaturedProjectComponent', () => {
     tags: ['Alpha', 'Beta'],
     points: ['First point', 'Second point', 'Third point'],
   };
+  const FACTS: readonly ProjectFact[] = [
+    { label: 'Role', value: 'Test role' },
+    { label: 'Stack', value: 'Test stack' },
+    { label: 'Year', value: '2026' },
+  ];
 
   /**
    * Creates the component with the given project and waits for it to render.
@@ -95,6 +100,37 @@ describe('FeaturedProjectComponent', () => {
     expect(element.textContent).toContain(PROJECT.description);
   });
 
+  it('renders the name as an h3 by default and as an h2 with the same style class when the heading level is 2', async () => {
+    await render(PROJECT);
+    expect(element.querySelector('h3.name')).not.toBeNull();
+    expect(element.querySelector('h2')).toBeNull();
+
+    fixture.componentRef.setInput('headingLevel', 2);
+    await fixture.whenStable();
+    expect(text(element.querySelector('h2.name'))).toBe(PROJECT.name);
+    expect(element.querySelector('h3')).toBeNull();
+  });
+
+  it('renders no fact sheet when facts are empty, as by default', async () => {
+    await render(PROJECT);
+    expect(element.querySelector('dl')).toBeNull();
+  });
+
+  it('renders the fact sheet as a dl with one dt and dd pair per fact, in order', async () => {
+    await render(PROJECT);
+    fixture.componentRef.setInput('facts', FACTS);
+    await fixture.whenStable();
+    const pairs: HTMLDivElement[] = Array.from(element.querySelectorAll('dl.facts > div'));
+
+    expect(pairs.length).toBe(FACTS.length);
+    pairs.forEach((pair: HTMLDivElement, index: number) => {
+      expect(pair.querySelectorAll('dt').length).toBe(1);
+      expect(pair.querySelectorAll('dd').length).toBe(1);
+      expect(text(pair.querySelector('dt'))).toBe(FACTS[index].label);
+      expect(text(pair.querySelector('dd'))).toBe(FACTS[index].value);
+    });
+  });
+
   it('renders "Destacado" first with the soft class, then one outline tag per tag', async () => {
     await render(PROJECT);
     const tags: HTMLLIElement[] = Array.from(element.querySelectorAll('ul.tags li'));
@@ -148,8 +184,38 @@ describe('FeaturedProjectComponent', () => {
 
       expect(declared(card, 'display')).toEqual({ outside: ['flex'], inQuery: ['grid'] });
       expect(declared(card, 'flex-direction').outside).toEqual(['column']);
-      expect(declared(card, 'grid-template-columns').inQuery).toEqual(['527fr 607fr']);
-      expect(declared(screenshot, '--screenshot-height')).toEqual({ outside: ['220px'], inQuery: ['436px'] });
+      expect(declared(card, 'grid-template-columns').inQuery).toEqual(['var(--featured-project-columns, 527fr 607fr)']);
+      expect(declared(screenshot, '--screenshot-height')).toEqual({ outside: ['220px'], inQuery: ['var(--featured-project-screenshot-height, 436px)'] });
+    });
+
+    it('lays the fact sheet in a wrapping row with a 20 px gap, and 32 px from 1024 px', async () => {
+      fixture.componentRef.setInput('facts', FACTS);
+      await fixture.whenStable();
+      const sheet: Element = element.querySelector('dl.facts') as Element;
+      const pair: Element = element.querySelector('dl.facts > div') as Element;
+
+      expect(declared(sheet, 'display').outside).toEqual(['flex']);
+      expect(declared(sheet, 'flex-wrap').outside).toEqual(['wrap']);
+      expect(declared(sheet, 'gap')).toEqual({ outside: ['20px'], inQuery: ['32px'] });
+      expect(declared(pair, 'display').outside).toEqual(['flex']);
+      expect(declared(pair, 'flex-direction').outside).toEqual(['column']);
+      expect(declared(pair, 'gap').outside).toEqual(['4px']);
+    });
+
+    it('styles the fact labels in muted mono 12 px and the values in primary SemiBold 15 px', async () => {
+      fixture.componentRef.setInput('facts', FACTS);
+      await fixture.whenStable();
+      const label: Element = element.querySelector('dl.facts dt') as Element;
+      const value: Element = element.querySelector('dl.facts dd') as Element;
+
+      expect(declared(label, 'font-family').outside).toEqual(['var(--font-mono), monospace']);
+      expect(declared(label, 'font-size').outside).toEqual(['0.75rem']);
+      expect(declared(label, 'line-height').outside).toEqual(['1.8']);
+      expect(declared(label, 'color').outside).toEqual(['var(--color-text-muted)']);
+      expect(declared(value, 'font-size').outside).toEqual(['0.9375rem']);
+      expect(declared(value, 'font-weight').outside).toEqual(['600']);
+      expect(declared(value, 'line-height').outside).toEqual(['1.2']);
+      expect(declared(value, 'color').outside).toEqual(['var(--color-text-primary)']);
     });
 
     it('pads the content 22 px, and 40 px from 1024 px, with 14/18 px between blocks', () => {
@@ -158,6 +224,16 @@ describe('FeaturedProjectComponent', () => {
       expect(declared(content, 'padding')).toEqual({ outside: ['22px'], inQuery: ['40px'] });
       expect(declared(content, 'gap')).toEqual({ outside: ['14px'], inQuery: ['18px'] });
       expect(declared(content, 'min-width').outside).toEqual(['0px']);
+    });
+
+    it('sizes an h2 name like the default h3', async () => {
+      fixture.componentRef.setInput('headingLevel', 2);
+      await fixture.whenStable();
+      const name: Element = element.querySelector('h2') as Element;
+
+      expect(declared(name, 'font-size')).toEqual({ outside: ['1.75rem'], inQuery: ['2.25rem'] });
+      expect(declared(name, 'line-height').outside).toEqual(['1.1']);
+      expect(declared(name, 'letter-spacing').outside).toEqual(['-0.035em']);
     });
 
     it('sizes the name 28 px, and 36 px from 1024 px, with tight line height and spacing', () => {

@@ -63,7 +63,7 @@ describe('BlogComponent', () => {
    * Returns the filter buttons in DOM order.
    */
   function buttons(): HTMLButtonElement[] {
-    return Array.from(element.querySelectorAll('app-post-filters button'));
+    return Array.from(element.querySelectorAll('app-filter-pills button'));
   }
 
   /**
@@ -131,6 +131,10 @@ describe('BlogComponent', () => {
       expect(buttons().map((button: HTMLButtonElement) => button.textContent?.trim())).toEqual(expected?.filters.map((option) => option.label));
       expect(buttons().map((button: HTMLButtonElement) => button.getAttribute('aria-pressed'))).toEqual(expected?.filters.map((option) => String(option.pressed)));
       expect(titles()).toEqual(expectedTitles(expected));
+    });
+
+    it('names the filter group for screen readers', () => {
+      expect(element.querySelector('app-filter-pills [role="group"]')?.getAttribute('aria-label')).toBe('Filtrar entradas por categoría');
     });
 
     it('renders an empty live region on load', () => {

@@ -10,10 +10,25 @@
       }
     </ul>
 
-    <h3>{{ project().name }}</h3>
+    @if (headingLevel() === 2) {
+      <h2 class="name">{{ project().name }}</h2>
+    } @else {
+      <h3 class="name">{{ project().name }}</h3>
+    }
 
     @if (project().description) {
       <p>{{ project().description }}</p>
+    }
+
+    @if (facts().length) {
+      <dl class="facts">
+        @for (fact of facts(); track $index) {
+          <div>
+            <dt>{{ fact.label }}</dt>
+            <dd>{{ fact.value }}</dd>
+          </div>
+        }
+      </dl>
     }
 
     @if (project().points?.length) {

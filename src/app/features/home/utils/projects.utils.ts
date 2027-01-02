@@ -1,4 +1,5 @@
-import { Project, ProjectsSection } from '../interfaces/project.interface';
+import { Project } from '../../../core/interfaces/project.interface';
+import { ProjectsSection } from '../interfaces/project.interface';
 
 /**
  * Trims an address and treats an empty or blank one as missing.

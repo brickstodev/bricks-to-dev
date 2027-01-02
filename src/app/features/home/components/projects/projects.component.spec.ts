@@ -1,6 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
+import { provideRouter, RouterLink } from '@angular/router';
 import { ProjectsSection } from '../../interfaces/project.interface';
-import { ALL_PROJECTS_URL, PROJECTS } from '../../constants/projects.constants';
+import { PROJECTS } from '../../../../core/constants/projects.constants';
+import { ALL_PROJECTS_URL } from '../../constants/projects.constants';
 import { getProjectsSection } from '../../utils/projects.utils';
 import { ProjectsComponent } from './projects.component';
 
@@ -41,6 +44,7 @@ describe('ProjectsComponent', () => {
    * @param section The section to render instead of the one built from the data, when given.
    */
   async function render(section?: ProjectsSection | null): Promise<void> {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
     fixture = TestBed.createComponent(ProjectsComponent);
     element = fixture.nativeElement;
     if (section !== undefined) {
@@ -78,6 +82,13 @@ describe('ProjectsComponent', () => {
 
     it('renders one "see all" link per position only when the data has an address', () => {
       expect(element.querySelectorAll('a.all').length).toBe(expected?.allProjectsUrl ? 2 : 0);
+    });
+
+    it('builds the "see all" links with the router, to the data address', () => {
+      const links: HTMLAnchorElement[] = fixture.debugElement.queryAll(By.directive(RouterLink)).map((link) => link.nativeElement as HTMLAnchorElement);
+
+      expect(links.length).toBe(expected?.allProjectsUrl ? 2 : 0);
+      expect(links.every((link: HTMLAnchorElement) => link.matches('a.all') && link.getAttribute('href') === ALL_PROJECTS_URL.trim())).toBe(true);
     });
 
     it('has no h1, scripts or iframes', () => {

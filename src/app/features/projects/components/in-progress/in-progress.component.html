@@ -1,0 +1,12 @@
+@if (text()) {
+  <div class="in-progress">
+    <div class="copy">
+      <p class="eyebrow">{{ texts().eyebrow }}</p>
+      <p class="text">{{ text() }}</p>
+    </div>
+
+    @if (url()) {
+      <a class="button secondary" [href]="url()">{{ texts().linkLabel }} <span aria-hidden="true">→</span></a>
+    }
+  </div>
+}

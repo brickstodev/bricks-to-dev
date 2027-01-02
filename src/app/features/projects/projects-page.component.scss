@@ -1,0 +1,97 @@
+@use '../../../styles/section-heading';
+
+:host {
+  display: block;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 40px;
+  padding-bottom: 32px;
+  padding-inline: var(--page-gutter);
+
+  @media (min-width: 1024px) {
+    gap: 20px;
+    padding-top: 80px;
+    padding-bottom: 48px;
+  }
+
+  .eyebrow {
+    @include section-heading.eyebrow;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+
+    @media (min-width: 1024px) {
+      font-size: 4rem;
+    }
+  }
+
+  .intro {
+    max-width: 760px;
+    color: var(--color-text-body);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+
+    @media (min-width: 1024px) {
+      font-size: 1.25rem;
+    }
+  }
+}
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  @media (min-width: 1024px) {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+  }
+
+  app-filter-pills {
+    min-width: 0;
+  }
+
+  .count {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono), monospace;
+    font-size: 0.875rem;
+    line-height: 1.8;
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 56px;
+  padding-inline: var(--page-gutter);
+
+  @media (min-width: 1024px) {
+    gap: 24px;
+    padding-bottom: 96px;
+  }
+
+  app-featured-project {
+    --featured-project-screenshot-height: 100%;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+
+    @media (min-width: 1024px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+  }
+}

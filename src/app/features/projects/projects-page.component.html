@@ -1,0 +1,37 @@
+<section aria-labelledby="projects-page-title">
+  <p class="eyebrow">{{ PROJECTS_PAGE.eyebrow }}</p>
+  <h1 id="projects-page-title">{{ PROJECTS_PAGE.title }}</h1>
+  <p class="intro">{{ PROJECTS_PAGE.intro }}</p>
+
+  @if (view(); as view) {
+    <div class="toolbar">
+      @if (view.filters.length) {
+        <app-filter-pills label="Filtrar proyectos por categoría" [options]="view.filters" (filterChange)="filter.set($event)" />
+      }
+
+      <p class="count" role="status">{{ view.count }}</p>
+    </div>
+  }
+</section>
+
+<div class="list">
+  @if (view(); as view) {
+    @if (view.featured) {
+      <app-featured-project [facts]="view.facts" [headingLevel]="2" [project]="view.featured" />
+    }
+
+    @if (view.others.length) {
+      <ul class="cards" role="list">
+        @for (project of view.others; track project.name) {
+          <li>
+            <app-project-card [headingLevel]="2" [project]="project" />
+          </li>
+        }
+      </ul>
+    }
+  }
+
+  <app-in-progress [texts]="PROJECTS_PAGE.inProgress" />
+</div>
+
+<app-project-contact [texts]="PROJECTS_PAGE.contact" />

@@ -1,16 +1,18 @@
 import { Mock } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { BlogFilterOption } from '../../interfaces/post.interface';
-import { BlogFilter } from '../../types/post-category.types';
-import { PostFiltersComponent } from './post-filters.component';
+import { FilterOption } from '../../interfaces/filter-option.interface';
+import { FilterPillsComponent } from './filter-pills.component';
 
-describe('PostFiltersComponent', () => {
-  let fixture: ComponentFixture<PostFiltersComponent>;
+type TestFilter = 'all' | 'alpha' | 'beta';
+
+describe('FilterPillsComponent', () => {
+  let fixture: ComponentFixture<FilterPillsComponent<TestFilter>>;
   let element: HTMLElement;
-  const OPTIONS: readonly BlogFilterOption[] = [
-    { id: 'all', label: 'Every test post', pressed: false },
-    { id: 'news', label: 'Test news', pressed: true },
-    { id: 'notes', label: 'Test notes', pressed: false },
+  const LABEL = 'Filter test items';
+  const OPTIONS: readonly FilterOption<TestFilter>[] = [
+    { id: 'all', label: 'Every test item', pressed: false },
+    { id: 'alpha', label: 'Test alpha', pressed: true },
+    { id: 'beta', label: 'Test beta', pressed: false },
   ];
 
   /**
@@ -18,9 +20,10 @@ describe('PostFiltersComponent', () => {
    *
    * @param options The filter options the component receives.
    */
-  async function render(options: readonly BlogFilterOption[]): Promise<void> {
-    fixture = TestBed.createComponent(PostFiltersComponent);
+  async function render(options: readonly FilterOption<TestFilter>[]): Promise<void> {
+    fixture = TestBed.createComponent<FilterPillsComponent<TestFilter>>(FilterPillsComponent);
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('label', LABEL);
     fixture.componentRef.setInput('options', options);
     await fixture.whenStable();
   }
@@ -61,26 +64,26 @@ describe('PostFiltersComponent', () => {
     return result;
   }
 
-  it('wraps the buttons in a group named for screen readers', async () => {
+  it('wraps the buttons in a group named from the label input', async () => {
     await render(OPTIONS);
     const group: Element | null = element.querySelector('[role="group"]');
-    expect(group?.getAttribute('aria-label')).toBe('Filtrar entradas por categoría');
+    expect(group?.getAttribute('aria-label')).toBe(LABEL);
     expect(group?.querySelectorAll('button').length).toBe(OPTIONS.length);
   });
 
   it('renders one native button per option, in order, with its text and pressed state', async () => {
     await render(OPTIONS);
     expect(buttons().map((button: HTMLButtonElement) => button.getAttribute('type'))).toEqual(OPTIONS.map(() => 'button'));
-    expect(buttons().map((button: HTMLButtonElement) => button.textContent?.trim())).toEqual(OPTIONS.map((option: BlogFilterOption) => option.label));
-    expect(buttons().map((button: HTMLButtonElement) => button.getAttribute('aria-pressed'))).toEqual(OPTIONS.map((option: BlogFilterOption) => String(option.pressed)));
+    expect(buttons().map((button: HTMLButtonElement) => button.textContent?.trim())).toEqual(OPTIONS.map((option: FilterOption<TestFilter>) => option.label));
+    expect(buttons().map((button: HTMLButtonElement) => button.getAttribute('aria-pressed'))).toEqual(OPTIONS.map((option: FilterOption<TestFilter>) => String(option.pressed)));
   });
 
   it('emits the id of the clicked option through filterChange', async () => {
     await render(OPTIONS);
-    const emitted: BlogFilter[] = [];
-    fixture.componentInstance.filterChange.subscribe((id: BlogFilter) => emitted.push(id));
+    const emitted: TestFilter[] = [];
+    fixture.componentInstance.filterChange.subscribe((id: TestFilter) => emitted.push(id));
     buttons().forEach((button: HTMLButtonElement) => button.click());
-    expect(emitted).toEqual(OPTIONS.map((option: BlogFilterOption) => option.id));
+    expect(emitted).toEqual(OPTIONS.map((option: FilterOption<TestFilter>) => option.id));
   });
 
   it('scrolls the focused button fully into the lane, without moving the page more than needed', async () => {
@@ -107,8 +110,8 @@ describe('PostFiltersComponent', () => {
     });
 
     it('colours the pressed and the unpressed buttons with their tokens', () => {
-      const pressed: Element = buttons()[OPTIONS.findIndex((option: BlogFilterOption) => option.pressed)];
-      const unpressed: Element = buttons()[OPTIONS.findIndex((option: BlogFilterOption) => !option.pressed)];
+      const pressed: Element = buttons()[OPTIONS.findIndex((option: FilterOption<TestFilter>) => option.pressed)];
+      const unpressed: Element = buttons()[OPTIONS.findIndex((option: FilterOption<TestFilter>) => !option.pressed)];
 
       expect(declared(unpressed, 'background-color').outside).toEqual(['var(--color-bg-page)']);
       expect(declared(unpressed, 'border').outside).toEqual(['1px solid var(--color-border-default)']);

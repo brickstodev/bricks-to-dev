@@ -8,14 +8,14 @@ article {
 
   @media (min-width: 1024px) {
     display: grid;
-    grid-template-columns: 527fr 607fr;
+    grid-template-columns: var(--featured-project-columns, 527fr 607fr);
   }
 
   app-screenshot {
     --screenshot-height: 220px;
 
     @media (min-width: 1024px) {
-      --screenshot-height: 436px;
+      --screenshot-height: var(--featured-project-screenshot-height, 436px);
     }
   }
 
@@ -71,7 +71,7 @@ article {
     }
   }
 
-  h3 {
+  .name {
     font-size: 1.75rem;
     line-height: 1.1;
     letter-spacing: -0.035em;
@@ -79,6 +79,37 @@ article {
 
     @media (min-width: 1024px) {
       font-size: 2.25rem;
+    }
+  }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    @media (min-width: 1024px) {
+      gap: 32px;
+    }
+
+    div {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    dt {
+      color: var(--color-text-muted);
+      font-family: var(--font-mono), monospace;
+      font-size: 0.75rem;
+      line-height: 1.8;
+    }
+
+    dd {
+      color: var(--color-text-primary);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.2;
+      overflow-wrap: break-word;
     }
   }
 
