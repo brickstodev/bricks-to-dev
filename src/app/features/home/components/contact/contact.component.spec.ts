@@ -92,6 +92,14 @@ describe('ContactComponent', () => {
       expect(sections[0].getAttribute('aria-labelledby')).toBe(heading?.id);
     });
 
+    it('lets the section take the focus from code, outside the tab order', () => {
+      const section: HTMLElement = element.querySelector('section') as HTMLElement;
+
+      expect(section.getAttribute('tabindex')).toBe('-1');
+      section.focus();
+      expect(document.activeElement).toBe(section);
+    });
+
     it('renders the prompt before the heading with the "--idea" flag', () => {
       const children: Element[] = blockChildren();
       const prompt: Element | null = element.querySelector('.block .prompt');
@@ -143,6 +151,10 @@ describe('ContactComponent', () => {
   describe('styles', () => {
     beforeEach(async () => {
       await render(getContactEmail('ana@example.com'));
+    });
+
+    it('draws no outline when the section takes the focus', () => {
+      expect(declarationsBySelector(['section', ':focus'], 'outline-style')).toEqual([{ value: 'none', media: null }]);
     });
 
     it('pads the section with the page gutter inline, nothing on top and 56 px below, 96 px from 1024 px', () => {

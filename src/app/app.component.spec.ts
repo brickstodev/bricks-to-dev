@@ -120,6 +120,14 @@ describe('AppComponent', () => {
     expect(document.activeElement).toBe(element.querySelector('#contacto'));
   });
 
+  it('should focus the contact section of the home page after navigating to its fragment', async () => {
+    await setup(routes);
+    await navigate('/proyectos');
+
+    await navigate('/#contacto');
+    expect(document.activeElement).toBe(element.querySelector('app-contact section#contacto'));
+  });
+
   it('should render the footer right after the main content on the home page and on the not found page', async () => {
     await setup(routes);
 

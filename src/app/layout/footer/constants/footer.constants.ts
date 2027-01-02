@@ -8,5 +8,11 @@ export const FOOTER: Footer = {
   tagline: 'Hecho ladrillo a ladrillo con [TU STACK].',
   copyright: '© 2026 Alex Brito de las Cuevas.',
   webTitle: 'WEB',
+  moreTitle: 'MÁS',
   socialTitle: 'REDES',
+  contactLabel: 'Contacto',
+  contactFragment: 'contacto',
+  rssLabel: 'RSS',
+  rssUrl: '',
+  cvLabel: 'CV (PDF)',
 };

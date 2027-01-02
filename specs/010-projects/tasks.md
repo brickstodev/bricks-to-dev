@@ -1,0 +1,83 @@
+# Tareas 010 — Página de proyectos
+
+Cada tarea empieza por sus tests (en rojo) y termina con `pnpm test` en verde.
+
+- [x] **Datos de proyectos en `core/`.** Hecho cuando:
+  - `ProjectCategoryId`, `Project` (con `slug`, `categories`, `role`, `stack` y `year` opcionales), `ProjectCategory`, `ProjectFact`, `PROJECTS` y `PROJECT_CATEGORIES` (Web, Móvil y Open source) viven en `core/`;
+  - `PROJECTS` lleva los marcadores del plan;
+  - `isValidSlug` y `hasValidCategories`, en `core/utils/`, tienen tests con casos válidos e inválidos;
+  - el `.spec.ts` de `core/` recoge los tests de datos que había en la portada y suma categorías válidas y sin repetir, e identificadores válidos y únicos;
+  - en la portada solo quedan `ProjectsSection` y `ALL_PROJECTS_URL`, que sigue vacío;
+  - todos los tests existentes siguen en verde con los imports nuevos y la portada no cambia.
+- [x] **Tarjeta y destacado en `core/` con nivel de encabezado.** Hecho cuando:
+  - `ProjectCardComponent` y `FeaturedProjectComponent` se han movido a `core/components/` con sus tests y las carpetas antiguas de la portada ya no existen;
+  - los dos tienen `headingLevel` (3 por defecto), y un test comprueba un `h3` por defecto y un `h2` con 2;
+  - todos los tests existentes siguen en verde con los imports nuevos y la portada no cambia.
+- [x] **Ficha y variables del destacado.** Hecho cuando:
+  - `FeaturedProjectComponent` acepta `facts` y muestra un `dl` con un `dt` y un `dd` por par, y no lo muestra si `facts` está vacío;
+  - la ficha va en fila con 32 px de hueco desde 1024 px y con salto de línea y 20 px por debajo, con los tamaños y colores del plan;
+  - desde 1024 px el SCSS lee `--featured-project-columns` (por defecto `527fr 607fr`) y `--featured-project-screenshot-height` (por defecto 436 px);
+  - los tests comprueban todo esto con `document.styleSheets` y la portada no cambia.
+- [x] **Filtros comunes en `core/`.** Hecho cuando:
+  - `FilterOption<T>` y `FilterPillsComponent<T>` (`app-filter-pills`) viven en `core/`, con el HTML y el SCSS de los filtros del blog y el nombre del grupo como input `label`;
+  - la carpeta antigua de los filtros del blog ya no existe;
+  - el blog usa `app-filter-pills` con «Filtrar entradas por categoría» y sus tests buscan el selector nuevo;
+  - un test comprueba el nombre del grupo desde `label`;
+  - todos los tests existentes siguen en verde y la portada no cambia.
+- [x] **Datos y lógica de la página.** Hecho cuando:
+  - `ProjectsFilter`, `ProjectsPageTexts`, `ProjectsPageView`, `PROJECTS_PAGE` (textos de Figma, con la dirección de «En obra» vacía), `SITE_TITLE`, `getProjectsPage` y `formatProjectCount` existen en `features/projects/`;
+  - el test de las constantes comprueba que los textos no están vacíos y que la dirección es válida;
+  - los tests de los utils, con datos inventados, cubren:
+    - `null` sin proyectos;
+    - los filtros en su orden y sin categorías vacías;
+    - la lista de filtros vacía sin categorías, con una común a todos y con un solo proyecto;
+    - `pressed`;
+    - el filtrado, con los proyectos sin categoría solo en «Todos»;
+    - el destacado: el primero marcado, que desaparece si el filtro no lo incluye y va sin puntos;
+    - la ficha sin vacíos;
+    - el recuento con el destacado incluido, en singular y en plural;
+    - que la entrada no cambia.
+- [x] **Ruta, prerender, título y cabecera.** Hecho cuando:
+  - `/projects` carga `ProjectsPageComponent` con `loadComponent` antes de `**`, y está en `serverRoutes` con `Prerender`;
+  - la página muestra la etiqueta, el `h1` y la entradilla con los estilos del plan;
+  - fija el título «Proyectos · BricksToDev» y la meta description con la entradilla, y al destruirse vuelve a `SITE_TITLE` sin meta, todo con tests;
+  - `ALL_PROJECTS_URL` vale `/projects` y los dos «Ver todos» de la portada usan `routerLink` con su `@if`, con tests que comparan el `href` generado.
+- [x] **Filtros, recuento y listado.** Hecho cuando:
+  - la página muestra `app-filter-pills` con «Filtrar proyectos por categoría» solo si hay filtros;
+  - el recuento va en un `role="status"`, a la derecha y arriba desde 1024 px y debajo por debajo;
+  - el listado lleva el destacado con nivel 2, la ficha y las variables a mitad y a todo el alto, y las tarjetas con nivel 2 en dos columnas o una, con los huecos del plan;
+  - los tests comprueban que al pulsar un filtro cambian `aria-pressed`, los proyectos y el recuento, y el foco se queda en el botón;
+  - pulsar el filtro activo no cambia el texto, y no hay filtros en los casos límite.
+- [x] **«En obra» y contacto.** Hecho cuando:
+  - `InProgressComponent` no se muestra sin texto, no muestra el botón sin dirección y con dirección lleva el `href` de los datos sin `target`; el texto es un párrafo; el estilo es el del plan;
+  - `ProjectContactComponent` es una sección nombrada por su `h2`, con el indicador en `aria-hidden` y «Hablemos» con `href` a `/#contacto`;
+  - los dos van en la página tras el listado, con tests.
+- [x] **Foco en la sección de contacto.** Hecho cuando: la sección `#contacto` de la portada tiene `tabindex="-1"` y no muestra contorno al recibir el foco, como el `<main>`, y un test comprueba que recibe el foco con `focus()`.
+- [x] **Enlace activo del encabezado.** Hecho cuando:
+  - en `/projects` y en `/projects/x`, «Proyectos» lleva la clase `active` y `aria-current="page"` en la barra y en el menú, y los demás enlaces no; en `/` no lo lleva ninguno;
+  - una sola regla `a.active` da el color de acento y el peso 600;
+  - los tests existentes siguen en verde;
+  - el CSS compilado y comprimido del encabezado queda por debajo de 4 kB, recortado como dice el plan si hiciera falta.
+- [x] **Columna «MÁS» del pie.** Hecho cuando:
+  - `CV_URL` vive en `core/` y `ABOUT.cvUrl` lo lee sin cambiar sus tests;
+  - `Footer` y `FOOTER` suman el título «MÁS», los textos de Contacto, RSS y CV, el fragmento de Contacto y la dirección de RSS vacía, con tests de forma;
+  - el pie muestra el `nav` «MÁS» entre «WEB» y «REDES»: Contacto con `href` a `/#contacto`, RSS y CV solo con dirección y el CV con `download`, y sin enlaces no hay columna;
+  - los tests existentes del pie siguen en verde.
+- [x] **Verificación final.** Hecho cuando:
+  - se han quitado los comentarios de los archivos tocados, salvo los bloques `/** … */` de varias líneas;
+  - pasan limpios `pnpm test` (con código de salida 0), `pnpm lint`, `pnpm exec tsc -p tsconfig.app.json --noEmit`, `pnpm exec tsc -p tsconfig.spec.json --noEmit` y `pnpm build`, este último sin avisos de presupuesto nuevos;
+  - el CSS de cada componente, también el del encabezado, queda por debajo de 4 kB;
+  - `pnpm exec prettier --check .` solo avisa de lo que ya avisaba;
+  - el HTML prerenderizado de `/projects` trae el título, la meta, el `h1`, los filtros con «Todos» pulsado y todos los proyectos;
+  - el de la portada sigue igual salvo los dos «Ver todos».
+- [x] **Ajustes de Figma tras la revisión.** Hecho cuando: los tests con `document.styleSheets` comprueban, desde 1024 px, el destacado de la página sin `--featured-project-columns` (queda `527fr 607fr`) y con la captura al 100 %, la barra de filtros con `align-items: center` y `padding-top: 12px` (sin relleno por debajo), 6 px entre la etiqueta y el texto de «En obra» (10 por debajo) y 12 px entre el indicador, el título y el texto del contacto (14 por debajo).
+- [x] **Mejoras de la validación.** Hecho cuando: la plantilla de «En obra» solo lee el texto y la dirección ya recortados en su `.ts`, sin `.trim()`; las tarjetas de la página usan `track project.name`; y un test comprueba que al cambiar de filtro la tarjeta que sigue visible es el mismo elemento del DOM.
+- [x] **Revisión en el navegador.** Hecho cuando, en `pnpm start` y `pnpm preview` y en claro y oscuro:
+  - la página coincide con Figma ±2 px a 390 y 1440 px, con las excepciones de la spec;
+  - entre 320 y 1439 px y con zoom al 200 % sobre 640 px nada se corta ni hay desplazamiento horizontal, salvo el carril de filtros;
+  - los filtros y el recuento funcionan y se anuncian;
+  - «Proyectos» se ve en acento y tiene `aria-current`;
+  - «MÁS» solo muestra Contacto;
+  - el título y la meta cambian al entrar y se restauran al salir;
+  - Lighthouse no da violaciones en los dos temas;
+  - la portada y su blog se ven igual que antes.

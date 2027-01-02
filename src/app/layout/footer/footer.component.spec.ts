@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { NAV_LINKS } from '../../core/constants/nav-links.constants';
 import { NavLink } from '../../core/interfaces/nav-link.interface';
+import { CV_URL } from '../../core/constants/cv.constants';
 import { FOOTER } from './constants/footer.constants';
 import { FooterComponent } from './footer.component';
 
@@ -115,12 +116,12 @@ describe('FooterComponent', () => {
       expect(texts).toContain(FOOTER.copyright.trim());
     });
 
-    it('renders two navs named by their visible titles, different from the header ones, and no headings', () => {
+    it('renders the web, more and social navs in that order, named by their visible titles, different from the header ones, and no headings', () => {
       const navs: NodeListOf<HTMLElement> = element.querySelectorAll('footer nav');
       const names: (string | undefined)[] = Array.from(navs).map((nav: HTMLElement) => element.querySelector(`[id="${nav.getAttribute('aria-labelledby')}"]`)?.textContent?.trim());
 
-      expect(navs.length).toBe(2);
-      expect(names).toEqual([FOOTER.webTitle, FOOTER.socialTitle]);
+      expect(navs.length).toBe(3);
+      expect(names).toEqual([FOOTER.webTitle, FOOTER.moreTitle, FOOTER.socialTitle]);
       expect(names).not.toContain('Principal');
       expect(names).not.toContain('Menú');
       expect(Array.from(navs).every((nav: HTMLElement) => !nav.hasAttribute('aria-label'))).toBe(true);
@@ -142,6 +143,18 @@ describe('FooterComponent', () => {
       NAV_LINKS.filter((link: NavLink) => !link.inFooter).forEach((link: NavLink) => expect(hrefs).not.toContain(link.path));
     });
 
+    it('renders in the more column the contact link to the home fragment, and RSS and CV only with an address', () => {
+      const links: HTMLAnchorElement[] = Array.from(navByTitle(FOOTER.moreTitle)?.querySelectorAll('a') ?? []);
+      const expected: string[] = [FOOTER.contactLabel, ...(FOOTER.rssUrl.trim() ? [FOOTER.rssLabel] : []), ...(CV_URL.trim() ? [FOOTER.cvLabel] : [])];
+
+      expect(links.map((link: HTMLAnchorElement) => link.textContent?.trim())).toEqual(expected);
+      expect(links[0].getAttribute('href')).toBe(`/#${FOOTER.contactFragment}`);
+    });
+
+    it('marks no link as the current page', () => {
+      expect(element.querySelector('footer [aria-current], footer a.active')).toBeNull();
+    });
+
     it('renders the social links component in the social column', () => {
       expect(navByTitle(FOOTER.socialTitle)?.querySelectorAll('app-social-links').length).toBe(1);
     });
@@ -157,8 +170,9 @@ describe('FooterComponent', () => {
 
       expect(navByTitle(FOOTER.webTitle)).toBeNull();
       expect(element.querySelector(`[id="footer-web-title"]`)).toBeNull();
+      expect(navByTitle(FOOTER.moreTitle)).not.toBeNull();
       expect(navByTitle(FOOTER.socialTitle)).not.toBeNull();
-      expect(element.querySelectorAll('footer nav').length).toBe(1);
+      expect(element.querySelectorAll('footer nav').length).toBe(2);
     });
 
     it('removes the social nav when there are no social links', async () => {
@@ -167,11 +181,38 @@ describe('FooterComponent', () => {
       expect(navByTitle(FOOTER.socialTitle)).toBeNull();
       expect(element.querySelector('app-social-links')).toBeNull();
       expect(navByTitle(FOOTER.webTitle)).not.toBeNull();
-      expect(element.querySelectorAll('footer nav').length).toBe(1);
+      expect(element.querySelectorAll('footer nav').length).toBe(2);
     });
 
-    it('leaves only the brand when both columns are empty', async () => {
-      await render({ webLinks: [], SOCIAL_LINKS: [] });
+    it('renders the contact, RSS and CV links in order, the CV as a download, all in the same tab', async () => {
+      await render({ FOOTER: { ...FOOTER, rssUrl: ' https://example.com/rss.xml ' }, CV_URL: ' /files/test-cv.pdf ' });
+      const links: HTMLAnchorElement[] = Array.from(navByTitle(FOOTER.moreTitle)?.querySelectorAll('a') ?? []);
+
+      expect(links.map((link: HTMLAnchorElement) => [link.textContent?.trim(), link.getAttribute('href')])).toEqual([
+        [FOOTER.contactLabel, `/#${FOOTER.contactFragment}`],
+        [FOOTER.rssLabel, 'https://example.com/rss.xml'],
+        [FOOTER.cvLabel, '/files/test-cv.pdf'],
+      ]);
+      expect(links.map((link: HTMLAnchorElement) => link.hasAttribute('download'))).toEqual([false, false, true]);
+      expect(links.every((link: HTMLAnchorElement) => !link.hasAttribute('target'))).toBe(true);
+    });
+
+    it('leaves out the RSS and CV links with blank addresses', async () => {
+      await render({ FOOTER: { ...FOOTER, rssUrl: '   ' }, CV_URL: '   ' });
+
+      expect(Array.from(navByTitle(FOOTER.moreTitle)?.querySelectorAll('a') ?? []).map((link: HTMLAnchorElement) => link.textContent?.trim())).toEqual([FOOTER.contactLabel]);
+    });
+
+    it('removes the more nav when none of its links has an address', async () => {
+      await render({ FOOTER: { ...FOOTER, contactFragment: ' ', rssUrl: '' }, CV_URL: '' });
+
+      expect(navByTitle(FOOTER.moreTitle)).toBeNull();
+      expect(element.querySelector('[id="footer-more-title"]')).toBeNull();
+      expect(element.querySelectorAll('footer nav').length).toBe(2);
+    });
+
+    it('leaves only the brand when every column is empty', async () => {
+      await render({ webLinks: [], SOCIAL_LINKS: [], FOOTER: { ...FOOTER, contactFragment: '', rssUrl: '' }, CV_URL: '' });
 
       const children: Element[] = Array.from(element.querySelector('footer')?.children ?? []);
 
@@ -304,7 +345,7 @@ describe('FooterComponent', () => {
     it('sets the column titles in mono at 12 px with a 1.8 line height in the muted colour, without changing their case', () => {
       const titles: Element[] = Array.from(element.querySelectorAll('.title'));
 
-      expect(titles.length).toBe(2);
+      expect(titles.length).toBe(element.querySelectorAll('.columns nav').length);
       titles.forEach((title: Element) => {
         expect(declarations(title, 'font-family')).toEqual([{ value: 'var(--font-mono), monospace', media: null }]);
         expect(declarations(title, 'font-size')).toEqual([{ value: '0.75rem', media: null }]);

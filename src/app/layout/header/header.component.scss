@@ -187,3 +187,8 @@ header {
     }
   }
 }
+
+:is(header, #menu-mobile nav) a.active {
+  color: var(--color-text-accent);
+  font-weight: 600;
+}

@@ -1,7 +1,7 @@
 import { Location, ViewportScroller } from '@angular/common';
 import { afterNextRender, Component, computed, DestroyRef, ElementRef, inject, model, ModelSignal, Signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Event, isActive, Router, RouterLink, Scroll } from '@angular/router';
+import { Event, isActive, Router, RouterLink, RouterLinkActive, Scroll } from '@angular/router';
 import { SuiThemeToggleComponent } from '@brickstodev/smooth-ui';
 import { filter, SubscriptionLike } from 'rxjs';
 import { NAV_LINKS } from '../../core/constants/nav-links.constants';
@@ -10,7 +10,7 @@ import { SocialLinksComponent } from '../../core/components/social-links/social-
 import { isPlainClick } from './utils/link-click.utils';
 
 @Component({
-  imports: [RouterLink, SocialLinksComponent, SuiThemeToggleComponent],
+  imports: [RouterLink, RouterLinkActive, SocialLinksComponent, SuiThemeToggleComponent],
   selector: 'app-header',
   host: { '[attr.data-menu-open]': 'menuOpenAttr()', '(document:keydown.escape)': 'onEscape()' },
   styleUrl: './header.component.scss',

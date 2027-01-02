@@ -9,7 +9,7 @@
       <ul role="list">
         @for (link of NAV_LINKS; track link.path) {
           <li>
-            <a [routerLink]="link.path">{{ link.label }}</a>
+            <a [routerLink]="link.path" [routerLinkActiveOptions]="{ exact: false }" ariaCurrentWhenActive="page" routerLinkActive="active">{{ link.label }}</a>
           </li>
         }
       </ul>
@@ -39,7 +39,7 @@
       <ul role="list">
         @for (link of NAV_LINKS; track link.path) {
           <li>
-            <a (click)="onNavigate(link.path)" [replaceUrl]="true" [routerLink]="link.path">
+            <a (click)="onNavigate(link.path)" [replaceUrl]="true" [routerLink]="link.path" [routerLinkActiveOptions]="{ exact: false }" ariaCurrentWhenActive="page" routerLinkActive="active">
               {{ link.label }}
               <span aria-hidden="true" class="arrow">→</span>
             </a>

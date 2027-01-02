@@ -8,7 +8,7 @@
     </div>
   </div>
 
-  @if (webLinks.length || SOCIAL_LINKS.length) {
+  @if (webLinks.length || moreLinks().length || SOCIAL_LINKS.length) {
     <div class="columns">
       @if (webLinks.length) {
         <nav aria-labelledby="footer-web-title">
@@ -18,6 +18,30 @@
             @for (link of webLinks; track link.path) {
               <li>
                 <a [routerLink]="link.path">{{ link.label }}</a>
+              </li>
+            }
+          </ul>
+        </nav>
+      }
+
+      @if (moreLinks().length) {
+        <nav aria-labelledby="footer-more-title">
+          <p class="title" id="footer-more-title">{{ FOOTER.moreTitle }}</p>
+
+          <ul role="list">
+            @for (link of moreLinks(); track link.kind) {
+              <li>
+                @switch (link.kind) {
+                  @case ('contact') {
+                    <a [fragment]="link.url" routerLink="/">{{ link.label }}</a>
+                  }
+                  @case ('cv') {
+                    <a [href]="link.url" download>{{ link.label }}</a>
+                  }
+                  @default {
+                    <a [href]="link.url">{{ link.label }}</a>
+                  }
+                }
               </li>
             }
           </ul>

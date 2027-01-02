@@ -1,8 +1,9 @@
+import { CV_URL } from '../../../core/constants/cv.constants';
 import { About } from '../interfaces/about.interface';
 
 /**
  * Content of the "about me" section, the only place to edit it. Placeholders keep their brackets until the author
- * fills them; `cvUrl` takes an internal path to a `.pdf` file.
+ * fills them; `cvUrl` comes from CV_URL, shared with the footer.
  */
 export const ABOUT: About = {
   story: '[Tu historia en 3–4 líneas: cómo empezaste, qué te gusta construir y para quién trabajas.]',
@@ -19,5 +20,5 @@ export const ABOUT: About = {
       { label: 'Leyendo', value: '[Libro]' },
     ],
   },
-  cvUrl: '',
+  cvUrl: CV_URL,
 };

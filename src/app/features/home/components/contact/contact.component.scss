@@ -10,6 +10,10 @@ section {
     padding-bottom: 96px;
   }
 
+  &:focus {
+    outline: none;
+  }
+
   .block {
     display: flex;
     flex-direction: column;

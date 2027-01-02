@@ -78,6 +78,50 @@ describe('HeaderComponent', () => {
     expect(talk?.getAttribute('href')).toBe('/#contacto');
   });
 
+  /**
+   * Returns the links of a navigation landmark that are marked as the current page.
+   *
+   * @param label The accessible name of the navigation landmark.
+   */
+  const currentLinks = (label: string): { text: string; active: boolean }[] =>
+    Array.from(element.querySelectorAll(`nav[aria-label="${label}"] a[aria-current="page"]`)).map((link: Element) => ({
+      text: link.textContent?.replace('→', '').trim() ?? '',
+      active: link.classList.contains('active'),
+    }));
+
+  it('should mark no navigation link as the current page on the home page', async () => {
+    await router.navigateByUrl('/');
+    await fixture.whenStable();
+    expect(currentLinks('Principal')).toEqual([]);
+    expect(element.querySelectorAll('a.active').length).toBe(0);
+  });
+
+  it.each(NAV_LINKS.map((link: NavLink) => [link.label, link]))('should mark only "%s" as the current page in the bar and the menu, also below its path', async (_label: string, link: NavLink) => {
+    for (const url of [link.path, `${link.path}/x`]) {
+      await router.navigateByUrl(url);
+      await fixture.whenStable();
+      expect(currentLinks('Principal')).toEqual([{ text: link.label, active: true }]);
+      expect(element.querySelectorAll('nav[aria-label="Principal"] a.active').length).toBe(1);
+
+      const opened: HTMLElement = await openMenu();
+      expect(currentLinks('Menú')).toEqual([{ text: link.label, active: true }]);
+      expect(opened.querySelectorAll('a.active').length).toBe(1);
+      menuButton().click();
+      await fixture.whenStable();
+    }
+  });
+
+  it('should mark the current page with one accent, semibold rule and no hover or focus rules of its own', () => {
+    const rules: CSSStyleRule[] = Array.from(document.styleSheets)
+      .flatMap((sheet: CSSStyleSheet) => Array.from(sheet.cssRules))
+      .filter((rule: CSSRule): rule is CSSStyleRule => rule instanceof CSSStyleRule && rule.selectorText.includes('.active'));
+
+    expect(rules.length).toBe(1);
+    expect(rules[0].selectorText).not.toMatch(/:hover|:focus/);
+    expect(rules[0].style.getPropertyValue('color')).toBe('var(--color-text-accent)');
+    expect(rules[0].style.getPropertyValue('font-weight')).toBe('600');
+  });
+
   const themeButton = (): HTMLButtonElement => element.querySelector('sui-theme-toggle button') as HTMLButtonElement;
 
   it('should render a single theme button, the library one', () => {
